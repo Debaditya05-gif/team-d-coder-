@@ -237,9 +237,21 @@ interface FileExplorerProps {
     onDuplicateFile?: (path: string) => void;
     onDeleteFile?: (path: string) => void;
     onRenameFile?: (oldPath: string, newPath: string) => void;
+    onCloneResult?: (result: {
+        url: string;
+        title: string;
+        source: string;
+        analysis?: {
+            proposition?: string;
+            strengths?: string[];
+            weaknesses?: string[];
+            gaps?: string[];
+            improvements?: string[];
+        };
+    }) => void;
 }
 
-export default function FileExplorer({ activeFile, onFileClick, files, onAddFile, onAddFileWithContent, onDuplicateFile, onDeleteFile, onRenameFile }: FileExplorerProps) {
+export default function FileExplorer({ activeFile, onFileClick, files, onAddFile, onAddFileWithContent, onDuplicateFile, onDeleteFile, onRenameFile, onCloneResult }: FileExplorerProps) {
     const [searchQuery, setSearchQuery] = useState("");
     const [isCreating, setIsCreating] = useState(false);
     const [createMode, setCreateMode] = useState<"file" | "folder">("file");
@@ -294,6 +306,12 @@ export default function FileExplorer({ activeFile, onFileClick, files, onAddFile
 
             const source = data.source ? ` via ${data.source}` : "";
             setCloneStatus(`✓ Cloned ${data.title || "site"}${source}`);
+            onCloneResult?.({
+                url: data.url || url,
+                title: data.title || "Cloned site",
+                source: data.source || "direct",
+                analysis: data.analysis,
+            });
             setCloneUrl("");
             setTimeout(() => setCloneStatus(null), 4000);
         } catch (err: any) {

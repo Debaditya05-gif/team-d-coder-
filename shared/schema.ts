@@ -14,5 +14,12 @@ export const insertUserSchema = createInsertSchema(users).pick({
   password: true,
 });
 
+export const chatMessageSchema = z.object({
+  message: z.string().trim().min(1).max(4000),
+  model: z.string().trim().min(1).max(100).optional(),
+  outputLanguage: z.enum(["en", "bn"]).default("en"),
+});
+
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+export type ChatMessageInput = z.infer<typeof chatMessageSchema>;

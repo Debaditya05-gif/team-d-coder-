@@ -97,39 +97,46 @@ const TerminalPanel = forwardRef<TerminalPanelHandle>(function TerminalPanel(_pr
         fitAddon.current = fit;
 
         // Connect to WebSocket
-        const wsProtocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-        const token = getAuthToken();
-        const tokenQuery = token ? `?token=${encodeURIComponent(token)}` : "";
-        const wsUrl = `${wsProtocol}//${window.location.host}/ws/terminal${tokenQuery}`;
+        let ws: WebSocket | null = null;
+        
+        try {
+            const wsProtocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+            const token = getAuthToken();
+            const tokenQuery = token ? `?token=${encodeURIComponent(token)}` : "";
+            const wsUrl = `${wsProtocol}//${window.location.host}/ws/terminal${tokenQuery}`;
 
-        const ws = new WebSocket(wsUrl);
-        wsRef.current = ws;
+            ws = new WebSocket(wsUrl);
+            wsRef.current = ws;
 
-        ws.onopen = () => {
-            setIsConnected(true);
-            term.writeln("\x1b[1;32m✓ Terminal connected\x1b[0m");
-            term.writeln("");
-            term.focus();
-        };
+            ws.onopen = () => {
+                setIsConnected(true);
+                term.writeln("\x1b[1;32m✓ Terminal connected\x1b[0m");
+                term.writeln("");
+                term.focus();
+            };
 
-        ws.onmessage = (event) => {
-            term.write(event.data);
-        };
+            ws.onmessage = (event) => {
+                term.write(event.data);
+            };
 
-        ws.onclose = () => {
+            ws.onclose = () => {
+                setIsConnected(false);
+                term.writeln("");
+                term.writeln("\x1b[1;31m✗ Terminal disconnected\x1b[0m");
+            };
+
+            ws.onerror = () => {
+                setIsConnected(false);
+                term.writeln("\x1b[1;31m✗ Connection error (click refresh to retry)\x1b[0m");
+            };
+        } catch (error) {
             setIsConnected(false);
-            term.writeln("");
-            term.writeln("\x1b[1;31m✗ Terminal disconnected\x1b[0m");
-        };
-
-        ws.onerror = () => {
-            setIsConnected(false);
-            term.writeln("\x1b[1;31m✗ Connection error\x1b[0m");
-        };
+            term.writeln("\x1b[1;31m✗ Failed to connect to terminal\x1b[0m");
+        }
 
         // Send terminal input to WebSocket
         term.onData((data) => {
-            if (ws.readyState === WebSocket.OPEN) {
+            if (ws && ws.readyState === WebSocket.OPEN) {
                 ws.send(data);
             }
         });
@@ -138,7 +145,7 @@ const TerminalPanel = forwardRef<TerminalPanelHandle>(function TerminalPanel(_pr
         const resizeObserver = new ResizeObserver(() => {
             try {
                 fit.fit();
-                if (ws.readyState === WebSocket.OPEN) {
+                if (ws && ws.readyState === WebSocket.OPEN) {
                     ws.send(JSON.stringify({
                         type: "resize",
                         cols: term.cols,
@@ -158,10 +165,13 @@ const TerminalPanel = forwardRef<TerminalPanelHandle>(function TerminalPanel(_pr
     };
 
     useEffect(() => {
-        const cleanup = connectTerminal();
+        // Small delay to ensure server is ready before attempting WebSocket connection
+        const timer = setTimeout(() => {
+            connectTerminal();
+        }, 500);
 
         return () => {
-            cleanup?.();
+            clearTimeout(timer);
             if (wsRef.current) {
                 wsRef.current.close();
                 wsRef.current = null;

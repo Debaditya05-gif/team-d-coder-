@@ -2,7 +2,7 @@ import { useState } from "react";
 import {
     Play, Eye, Settings, Share2, ChevronDown, PanelLeftClose, PanelLeft,
     LayoutDashboard, LogOut, Check, X, Loader2, Copy, Download, ExternalLink,
-    Sun, Moon, Monitor, Terminal, Code2, FolderOpen
+    Sun, Moon, Monitor, Terminal, Code2, FolderOpen, Brain, Camera
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
@@ -29,6 +29,42 @@ interface TopBarProps {
     onRunProject?: () => void;
     onPreviewProject?: () => void;
     isPreviewOpen?: boolean;
+    tokenEstimate?: number;
+    learningMode?: boolean;
+    onToggleLearningMode?: () => void;
+    onUploadScreenshot?: () => void;
+    chatwootConfig?: {
+        chatwootUrl: string;
+        websiteToken: string;
+    } | null;
+}
+
+function escapeJsString(input: string): string {
+    return input.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+}
+
+function buildChatwootSnippet(chatwootUrl: string, websiteToken: string): string {
+    const url = escapeJsString(chatwootUrl.trim().replace(/\/+$/, ""));
+    const token = escapeJsString(websiteToken.trim());
+    return `<script>\n(function(d,t) {\n  var BASE_URL='${url}';\n  var g=d.createElement(t),s=d.getElementsByTagName(t)[0];\n  g.src=BASE_URL+'/packs/js/sdk.js';\n  g.defer=true; g.async=true;\n  s.parentNode.insertBefore(g,s);\n  g.onload=function(){\n    window.chatwootSDK.run({websiteToken:'${token}',baseUrl:BASE_URL})\n  }\n})(document,'script');\n</script>`;
+}
+
+function injectChatwootSnippetIfNeeded(content: string, filePath: string, chatwootConfig?: { chatwootUrl: string; websiteToken: string } | null): string {
+    const normalized = filePath.toLowerCase();
+    const isIndexHtml = normalized.endsWith("/index.html") || normalized === "index.html";
+    if (!isIndexHtml || !chatwootConfig?.chatwootUrl || !chatwootConfig?.websiteToken) {
+        return content;
+    }
+
+    if (/chatwootsdk\.run|\/packs\/js\/sdk\.js/i.test(content)) {
+        return content;
+    }
+
+    const snippet = buildChatwootSnippet(chatwootConfig.chatwootUrl, chatwootConfig.websiteToken);
+    if (/<\/body>/i.test(content)) {
+        return content.replace(/<\/body>/i, `${snippet}\n</body>`);
+    }
+    return `${content}\n${snippet}`;
 }
 
 export default function TopBar({
@@ -41,6 +77,11 @@ export default function TopBar({
     onRunProject,
     onPreviewProject,
     isPreviewOpen = false,
+    tokenEstimate = 0,
+    learningMode = false,
+    onToggleLearningMode,
+    onUploadScreenshot,
+    chatwootConfig,
 }: TopBarProps) {
     const [, navigate] = useLocation();
     const [isEditing, setIsEditing] = useState(false);
@@ -104,10 +145,11 @@ export default function TopBar({
             let content = `# ${project.name}\n# Exported from Synapse Builder\n\n`;
             for (const [path, file] of Object.entries(project.files)) {
                 const f = file as { content: string; language: string };
+                const exportedContent = injectChatwootSnippetIfNeeded(f.content, path, chatwootConfig);
                 content += `${"=".repeat(60)}\n`;
                 content += `# File: ${path}\n`;
                 content += `${"=".repeat(60)}\n\n`;
-                content += f.content;
+                content += exportedContent;
                 content += "\n\n";
             }
 
@@ -189,6 +231,23 @@ export default function TopBar({
 
             {/* Center: Actions */}
             <div className="flex items-center gap-2">
+                <div className="hidden lg:flex items-center gap-1 rounded-md border border-[hsl(240,5%,15%)] bg-[hsl(240,10%,7%)] px-2 py-1 text-[10px] text-muted-foreground">
+                    <Code2 className="w-3 h-3" />
+                    <span>~{tokenEstimate} tokens</span>
+                </div>
+                <button
+                    type="button"
+                    onClick={onToggleLearningMode}
+                    className={`h-7 px-2.5 rounded-md border text-[10px] transition-colors flex items-center gap-1.5 ${learningMode
+                        ? "border-primary/40 bg-primary/15 text-primary"
+                        : "border-[hsl(240,5%,15%)] bg-[hsl(240,10%,7%)] text-muted-foreground hover:text-foreground"
+                        }`}
+                    title="Toggle learning mode"
+                >
+                    <Brain className="w-3 h-3" />
+                    <span>Learning</span>
+                    {learningMode && <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />}
+                </button>
                 <Button
                     size="sm"
                     className="h-7 px-3 text-xs bg-primary/20 text-primary hover:bg-primary/30 border border-primary/30"
@@ -210,6 +269,16 @@ export default function TopBar({
                 >
                     <Eye className="w-3 h-3 mr-1.5" />
                     Preview
+                </Button>
+                <Button
+                    size="sm"
+                    variant="ghost"
+                    className="h-7 px-3 text-xs text-muted-foreground hover:text-foreground"
+                    onClick={onUploadScreenshot}
+                    title="Upload screenshot"
+                >
+                    <Camera className="w-3 h-3 mr-1.5" />
+                    Upload Screenshot
                 </Button>
             </div>
 

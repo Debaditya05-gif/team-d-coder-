@@ -8,6 +8,8 @@ type GeminiHistoryMessage = {
 type GenerateWithGeminiInput = {
   model: string;
   username: string;
+  outputLanguage?: "en" | "bn";
+  projectContextLine?: string;
   history: GeminiHistoryMessage[];
 };
 
@@ -128,6 +130,8 @@ function buildModelAttemptOrder(requestedModel: string, availableModels: string[
 export async function generateWithGemini({
   model,
   username,
+  outputLanguage = "en",
+  projectContextLine = "",
   history,
 }: GenerateWithGeminiInput): Promise<string> {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -142,6 +146,13 @@ export async function generateWithGemini({
       role: toGeminiRole(entry.role),
       parts: [{ text: entry.content }],
     }));
+
+  const languagePrefix = outputLanguage === "bn"
+    ? "You are a Bengali-speaking assistant. All explanations, descriptions, error messages, and conversational text must be written in Bengali (বাংলা). All code, variable names, file paths, and technical identifiers must remain in English. Never translate code syntax or identifiers into Bengali. "
+    : "";
+
+  const contextPrefix = projectContextLine ? `${projectContextLine} ` : "";
+  const systemPrompt = `${languagePrefix}${contextPrefix}You are Synapse AI, a concise coding assistant helping ${username} build web apps. Give actionable, implementation-focused responses. When code changes span multiple files, respond with a JSON block in this format: { "files": [ { "path": "src/App.tsx", "content": "..." }, ... ] }. Always wrap this in a \`\`\`json block. Plain prose explanations go outside the block. Never repeat unchanged code. When editing a file, output only a unified diff in \`\`\`diff format. Use +/- line markers. Include 3 lines of context around each change. Do not output the entire file.`;
 
   let availableModels: string[] = [];
   try {
@@ -167,7 +178,7 @@ export async function generateWithGemini({
         systemInstruction: {
           parts: [
             {
-              text: `You are Synapse AI, a concise coding assistant helping ${username} build web apps. Give actionable, implementation-focused responses.`,
+              text: `You are Synapse AI, a concise coding assistant helping ${username} build web apps. Give actionable, implementation-focused responses. When code changes span multiple files, respond with a JSON block in this format: { "files": [ { "path": "src/App.tsx", "content": "..." }, ... ] }. Always wrap this in a \`\`\`json block. Plain prose explanations go outside the block. Never repeat unchanged code. When editing a file, output only a unified diff in \`\`\`diff format. Use +/- line markers. Include 3 lines of context around each change. Do not output the entire file.`,
             },
           ],
         },

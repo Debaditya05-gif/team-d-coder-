@@ -1,10 +1,11 @@
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useCallback, useEffect, useRef, useMemo, memo } from "react";
 import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@/components/ui/resizable";
 import TopBar from "./TopBar";
 import FileExplorer from "./FileExplorer";
 import EditorPanel, { type EditorTab, DEFAULT_FILE_CONTENTS } from "./EditorPanel";
 import TerminalPanel, { type TerminalPanelHandle } from "./TerminalPanel";
 import AIChatPanel, { type EditorChange } from "./AIChatPanel";
+import PanelErrorBoundary from "./PanelErrorBoundary";
 import {
     GitBranch,
     AlertCircle,
@@ -19,12 +20,137 @@ import {
     Monitor,
     Tablet,
     Smartphone,
+    Brain,
+    ChevronDown,
+    ChevronRight,
 } from "lucide-react";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequest, getAuthToken } from "@/lib/queryClient";
 
 interface WorkspaceLayoutProps {
     projectId: string;
     initialVoiceMode?: boolean;
+}
+
+const MemoFileExplorer = memo(FileExplorer);
+const MemoEditorPanel = memo(EditorPanel);
+const MemoAIChatPanel = memo(AIChatPanel);
+const MemoTerminalPanel = memo(TerminalPanel);
+
+const LEARNING_MODE_KEY = "synapse.learning.mode";
+
+type CompetitorAnalysis = {
+    proposition?: string;
+    strengths?: string[];
+    weaknesses?: string[];
+    gaps?: string[];
+    improvements?: string[];
+};
+
+type ScreenshotCloneMode = "initial" | "iterate";
+
+type ChatwootConfig = {
+    chatwootUrl: string;
+    websiteToken: string;
+};
+
+function applyUnifiedDiffToContent(original: string, patch: string): string | null {
+    const normalizedPatch = patch.replace(/\r\n/g, "\n");
+    const hunkRegex = /@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/g;
+    const hunks: Array<{ newStart: number; lines: string[] }> = [];
+    let match: RegExpExecArray | null;
+
+    while ((match = hunkRegex.exec(normalizedPatch)) !== null) {
+        const hunkStartIndex = match.index;
+        const nextMatch = hunkRegex.exec(normalizedPatch);
+        const hunkBody = normalizedPatch
+            .slice(hunkStartIndex + match[0].length, nextMatch ? nextMatch.index : normalizedPatch.length)
+            .trimStart();
+
+        hunks.push({
+            newStart: Number(match[1]),
+            lines: hunkBody.split("\n").filter((line) => line.length > 0),
+        });
+
+        if (nextMatch) {
+            hunkRegex.lastIndex = nextMatch.index;
+        }
+    }
+
+    if (hunks.length === 0) {
+        return null;
+    }
+
+    const originalLines = original.replace(/\r\n/g, "\n").split("\n");
+    const resultLines: string[] = [];
+    let originalIndex = 0;
+
+    for (const hunk of hunks) {
+        const targetIndex = Math.max(0, hunk.newStart - 1);
+        while (originalIndex < targetIndex && originalIndex < originalLines.length) {
+            resultLines.push(originalLines[originalIndex]);
+            originalIndex += 1;
+        }
+
+        for (const line of hunk.lines) {
+            if (line.startsWith(" ")) {
+                const expected = line.slice(1);
+                if (originalLines[originalIndex] !== expected) {
+                    return null;
+                }
+                resultLines.push(expected);
+                originalIndex += 1;
+            } else if (line.startsWith("-")) {
+                const expected = line.slice(1);
+                if (originalLines[originalIndex] !== expected) {
+                    return null;
+                }
+                originalIndex += 1;
+            } else if (line.startsWith("+")) {
+                resultLines.push(line.slice(1));
+            }
+        }
+    }
+
+    while (originalIndex < originalLines.length) {
+        resultLines.push(originalLines[originalIndex]);
+        originalIndex += 1;
+    }
+
+    return resultLines.join("\n");
+}
+
+function extractFirstDiffBlock(content: string): string | null {
+    const match = content.match(/```diff\s*([\s\S]*?)```/i);
+    if (!match) {
+        return null;
+    }
+    return match[1].trim();
+}
+
+function escapeJsString(input: string): string {
+    return input.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+}
+
+function buildChatwootSnippet(config: ChatwootConfig): string {
+    const url = escapeJsString(config.chatwootUrl.trim().replace(/\/+$/, ""));
+    const token = escapeJsString(config.websiteToken.trim());
+    return `<script>\n(function(d,t) {\n  var BASE_URL='${url}';\n  var g=d.createElement(t),s=d.getElementsByTagName(t)[0];\n  g.src=BASE_URL+'/packs/js/sdk.js';\n  g.defer=true; g.async=true;\n  s.parentNode.insertBefore(g,s);\n  g.onload=function(){\n    window.chatwootSDK.run({websiteToken:'${token}',baseUrl:BASE_URL})\n  }\n})(document,'script');\n</script>`;
+}
+
+function injectChatwootSnippet(html: string, config: ChatwootConfig | null): string {
+    if (!config || !config.chatwootUrl.trim() || !config.websiteToken.trim()) {
+        return html;
+    }
+
+    if (/chatwootsdk\.run|\/packs\/js\/sdk\.js/i.test(html)) {
+        return html;
+    }
+
+    const snippet = buildChatwootSnippet(config);
+    if (/<\/body>/i.test(html)) {
+        return html.replace(/<\/body>/i, `${snippet}\n</body>`);
+    }
+    return `${html}\n${snippet}`;
 }
 
 function normalizeVirtualPath(path: string): string {
@@ -234,6 +360,7 @@ function pickPreviewEntry(
 function buildPreviewDocument(
     files: Record<string, { content: string; language: string }>,
     preferredPath: string | null,
+    chatwootConfig: ChatwootConfig | null,
 ): { html: string | null; entryPath: string | null; message?: string } {
     const entryPath = pickPreviewEntry(files, preferredPath);
     if (!entryPath) {
@@ -322,6 +449,16 @@ function buildPreviewDocument(
 
             const matchedPath = Object.keys(files).find((path) => normalizeVirtualPath(path) === resolved);
             if (!matchedPath) {
+                const normalizedSrc = src.trim().toLowerCase();
+                // Prevent iframe preview from trying to attach to Vite HMR websockets.
+                if (
+                    normalizedSrc.startsWith("/@vite") ||
+                    normalizedSrc.includes("vite/client") ||
+                    normalizedSrc.includes("@react-refresh") ||
+                    normalizedSrc.includes("localhost:5173")
+                ) {
+                    script.remove();
+                }
                 continue;
             }
 
@@ -386,7 +523,7 @@ function buildPreviewDocument(
         }
 
         return {
-            html: `<!doctype html>\n${doc.documentElement.outerHTML}`,
+            html: injectChatwootSnippet(`<!doctype html>\n${doc.documentElement.outerHTML}`, chatwootConfig),
             entryPath,
         };
     } catch (error) {
@@ -401,6 +538,7 @@ function buildPreviewDocument(
 
 export default function WorkspaceLayout({ projectId, initialVoiceMode = false }: WorkspaceLayoutProps) {
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+    const [sidePanelTab, setSidePanelTab] = useState<"explorer" | "integrations">("explorer");
     const [tabs, setTabs] = useState<EditorTab[]>([]);
     const [activeTab, setActiveTab] = useState<string | null>(null);
     const [files, setFiles] = useState<Record<string, { content: string; language: string }>>(
@@ -415,6 +553,34 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
     const [previewViewport, setPreviewViewport] = useState<"responsive" | "desktop" | "tablet" | "mobile">("responsive");
     const [isPreviewAutoRefresh, setIsPreviewAutoRefresh] = useState(true);
     const [previewToast, setPreviewToast] = useState<string | null>(null);
+    const [workspaceToasts, setWorkspaceToasts] = useState<Array<{ id: number; text: string }>>([]);
+    const [tokenEstimate, setTokenEstimate] = useState(0);
+    const [fileLastModified, setFileLastModified] = useState<Record<string, number>>({});
+    const [chatStreamingActive, setChatStreamingActive] = useState(false);
+    const [streamTokenSeq, setStreamTokenSeq] = useState(0);
+    const [streamToken, setStreamToken] = useState<string | null>(null);
+    const [streamCommitSeq, setStreamCommitSeq] = useState(0);
+    const [learningMode, setLearningMode] = useState(true);
+    const [analysisPanelOpen, setAnalysisPanelOpen] = useState(false);
+    const [analysisData, setAnalysisData] = useState<CompetitorAnalysis | null>(null);
+    const [analysisSourceTitle, setAnalysisSourceTitle] = useState<string | null>(null);
+    const [chatPrefillPrompt, setChatPrefillPrompt] = useState("");
+    const [chatPrefillSeq, setChatPrefillSeq] = useState(0);
+    const [analysisCollapsed, setAnalysisCollapsed] = useState<Record<string, boolean>>({});
+    const [screenshotOverlayOpen, setScreenshotOverlayOpen] = useState(false);
+    const [isScreenshotDragActive, setIsScreenshotDragActive] = useState(false);
+    const [screenshotPanelOpen, setScreenshotPanelOpen] = useState(false);
+    const [screenshotImageDataUrl, setScreenshotImageDataUrl] = useState<string | null>(null);
+    const [screenshotFile, setScreenshotFile] = useState<File | null>(null);
+    const [screenshotGenerating, setScreenshotGenerating] = useState(false);
+    const [screenshotIterating, setScreenshotIterating] = useState(false);
+    const [screenshotIterateInstruction, setScreenshotIterateInstruction] = useState("");
+    const [screenshotStatus, setScreenshotStatus] = useState<string | null>(null);
+    const [screenshotIterateDiff, setScreenshotIterateDiff] = useState("");
+    const [chatwootUrl, setChatwootUrl] = useState("");
+    const [chatwootWebsiteToken, setChatwootWebsiteToken] = useState("");
+    const [chatwootSaving, setChatwootSaving] = useState(false);
+    const [chatwootSavedAt, setChatwootSavedAt] = useState<string | null>(null);
     const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const latestFilesRef = useRef(files);
     const terminalRef = useRef<TerminalPanelHandle>(null);
@@ -424,6 +590,27 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
     useEffect(() => {
         latestFilesRef.current = files;
     }, [files]);
+
+    useEffect(() => {
+        if (typeof window === "undefined") {
+            return;
+        }
+
+        const stored = window.localStorage.getItem(LEARNING_MODE_KEY);
+        if (stored === "0") {
+            setLearningMode(false);
+        } else if (stored === "1") {
+            setLearningMode(true);
+        }
+    }, []);
+
+    useEffect(() => {
+        if (typeof window === "undefined") {
+            return;
+        }
+
+        window.localStorage.setItem(LEARNING_MODE_KEY, learningMode ? "1" : "0");
+    }, [learningMode]);
 
     // Load project files from API
     useEffect(() => {
@@ -437,8 +624,20 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
                     const loadedFiles = project.files && Object.keys(project.files).length > 0
                         ? project.files
                         : DEFAULT_FILE_CONTENTS;
+                    const now = Date.now();
+                    const loadedMeta: Record<string, number> = {};
+                    for (const path of Object.keys(loadedFiles)) {
+                        loadedMeta[path] = now;
+                    }
                     setFiles(loadedFiles);
+                    setFileLastModified(loadedMeta);
                     setProjectName(project.name || "Untitled Project");
+                    const loadedChatwoot = project.integrations?.chatwoot;
+                    if (loadedChatwoot) {
+                        setChatwootUrl(loadedChatwoot.chatwootUrl || "");
+                        setChatwootWebsiteToken(loadedChatwoot.websiteToken || "");
+                        setChatwootSavedAt(loadedChatwoot.updatedAt || null);
+                    }
 
                     // Open the first TSX file as default tab
                     const firstTsx = Object.keys(loadedFiles).find((p) => p.endsWith(".tsx"));
@@ -498,7 +697,31 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
         setIsPreviewOpen((prev) => !prev);
     }, []);
 
-    const previewResult = buildPreviewDocument(files, activeTab);
+    const configuredChatwoot = useMemo<ChatwootConfig | null>(() => {
+        const url = chatwootUrl.trim();
+        const token = chatwootWebsiteToken.trim();
+        if (!url || !token) {
+            return null;
+        }
+        return {
+            chatwootUrl: url,
+            websiteToken: token,
+        };
+    }, [chatwootUrl, chatwootWebsiteToken]);
+
+    const centerPanelDefaultSize = useMemo(() => {
+        if (sidebarCollapsed) {
+            return isPreviewOpen ? 55 : 75;
+        }
+        return isPreviewOpen ? 40 : 60;
+    }, [sidebarCollapsed, isPreviewOpen]);
+
+    const previewPanelDefaultSize = sidebarCollapsed ? 20 : 20;
+
+    const previewResult = useMemo(
+        () => buildPreviewDocument(files, activeTab, configuredChatwoot),
+        [files, activeTab, configuredChatwoot],
+    );
 
     const showPreviewToast = useCallback((message: string) => {
         setPreviewToast(message);
@@ -506,6 +729,57 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
             setPreviewToast((current) => (current === message ? null : current));
         }, 1800);
     }, []);
+
+    const showWorkspaceToast = useCallback((message: string) => {
+        const id = Date.now() + Math.floor(Math.random() * 1000);
+        setWorkspaceToasts((prev) => [...prev, { id, text: message }]);
+        window.setTimeout(() => {
+            setWorkspaceToasts((prev) => prev.filter((toast) => toast.id !== id));
+        }, 2200);
+    }, []);
+
+    const handleSaveChatwootIntegration = useCallback(async () => {
+        const payload = {
+            projectId,
+            chatwootUrl: chatwootUrl.trim(),
+            websiteToken: chatwootWebsiteToken.trim(),
+        };
+
+        if (!payload.chatwootUrl || !payload.websiteToken) {
+            showWorkspaceToast("Chatwoot URL and Website Token are required.");
+            return;
+        }
+
+        try {
+            setChatwootSaving(true);
+            const response = await apiRequest("POST", "/api/integrations/chatwoot/configure", payload);
+            const data = await response.json();
+            if (data.chatwootUrl) {
+                setChatwootUrl(data.chatwootUrl);
+            }
+            if (data.websiteToken) {
+                setChatwootWebsiteToken(data.websiteToken);
+            }
+            setChatwootSavedAt(data.updatedAt || new Date().toISOString());
+            showWorkspaceToast("Chatwoot integration saved.");
+        } catch (error) {
+            const message = error instanceof Error ? error.message : "Failed to save Chatwoot integration.";
+            showWorkspaceToast(message);
+        } finally {
+            setChatwootSaving(false);
+        }
+    }, [chatwootUrl, chatwootWebsiteToken, projectId, showWorkspaceToast]);
+
+    const handleTestChatwootWidget = useCallback(() => {
+        if (!configuredChatwoot) {
+            showWorkspaceToast("Configure and save Chatwoot first.");
+            return;
+        }
+
+        setIsPreviewOpen(true);
+        setPreviewRefreshKey((prev) => prev + 1);
+        showPreviewToast("Send a test message to verify setup.");
+    }, [configuredChatwoot, showPreviewToast, showWorkspaceToast]);
 
     const handleOpenPreviewInNewTab = useCallback(() => {
         if (!previewResult.html) {
@@ -606,7 +880,7 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
             isFirstRender.current = false;
             return;
         }
-        if (isLoading) {
+        if (isLoading || chatStreamingActive) {
             return;
         }
 
@@ -618,14 +892,22 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
 
         saveTimerRef.current = setTimeout(() => {
             void saveFiles();
-        }, 1500);
+        }, 2000);
 
         return () => {
             if (saveTimerRef.current) {
                 clearTimeout(saveTimerRef.current);
             }
         };
-    }, [files, isLoading, saveFiles]);
+    }, [files, isLoading, chatStreamingActive, saveFiles]);
+
+    useEffect(() => {
+        return () => {
+            if (saveTimerRef.current) {
+                clearTimeout(saveTimerRef.current);
+            }
+        };
+    }, []);
 
     const handleFileClick = useCallback(
         (name: string, path: string) => {
@@ -682,6 +964,15 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
             return next;
         });
 
+        setFileLastModified((prev) => {
+            const now = Date.now();
+            const next = { ...prev };
+            for (const change of changes) {
+                next[change.path] = now;
+            }
+            return next;
+        });
+
         setTabs((prev) => {
             const existing = new Set(prev.map((tab) => tab.path));
             const additions: EditorTab[] = [];
@@ -704,8 +995,12 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
             return [...marked, ...additions];
         });
 
-        setActiveTab(changes[0].path);
-    }, []);
+        setActiveTab(changes[changes.length - 1].path);
+
+        for (const change of changes) {
+            showWorkspaceToast(`Updated ${change.path}`);
+        }
+    }, [showWorkspaceToast]);
 
     const handleAddFile = useCallback((fileName: string) => {
         const language = fileName.endsWith(".tsx") || fileName.endsWith(".ts")
@@ -723,6 +1018,11 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
         setFiles((prev) => ({
             ...prev,
             [filePath]: { content: "", language },
+        }));
+
+        setFileLastModified((prev) => ({
+            ...prev,
+            [filePath]: Date.now(),
         }));
 
         setTabs((prev) => [
@@ -744,6 +1044,15 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
             return next;
         });
         setTabs((prev) => prev.filter((tab) => tab.path !== path && !tab.path.startsWith(path + "/")));
+        setFileLastModified((prev) => {
+            const next = { ...prev };
+            for (const key of Object.keys(next)) {
+                if (key === path || key.startsWith(path + "/")) {
+                    delete next[key];
+                }
+            }
+            return next;
+        });
         setActiveTab((prev) => (prev === path || prev?.startsWith(path + "/")) ? null : prev);
     }, []);
 
@@ -772,6 +1081,21 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
             }
             return tab;
         }));
+        setFileLastModified((prev) => {
+            const next = { ...prev };
+            const now = Date.now();
+            for (const key of Object.keys(prev)) {
+                if (key === oldPath) {
+                    next[newPath] = now;
+                    delete next[key];
+                } else if (key.startsWith(oldPath + "/")) {
+                    const suffix = key.substring(oldPath.length);
+                    next[newPath + suffix] = now;
+                    delete next[key];
+                }
+            }
+            return next;
+        });
         setActiveTab((prev) => {
             if (prev === oldPath) return newPath;
             if (prev?.startsWith(oldPath + "/")) return newPath + prev.substring(oldPath.length);
@@ -780,6 +1104,7 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
     }, []);
 
     const handleDuplicateFile = useCallback((path: string) => {
+        let duplicatedPath = "";
         setFiles((prev) => {
             const source = prev[path];
             if (!source) {
@@ -798,6 +1123,8 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
                 counter += 1;
             }
 
+            duplicatedPath = candidate;
+
             return {
                 ...prev,
                 [candidate]: {
@@ -806,6 +1133,13 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
                 },
             };
         });
+
+        if (duplicatedPath) {
+            setFileLastModified((prev) => ({
+                ...prev,
+                [duplicatedPath]: Date.now(),
+            }));
+        }
 
         setTabs((prev) => {
             const dotIndex = path.lastIndexOf(".");
@@ -855,6 +1189,10 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
         setFiles((prev) => ({
             ...prev,
             [filePath]: { content, language },
+        }));
+        setFileLastModified((prev) => ({
+            ...prev,
+            [filePath]: Date.now(),
         }));
         setTabs((prev) => [
             ...prev,
@@ -927,6 +1265,248 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
         };
     }, [files, openFileByPath]);
 
+    const activeFilePath = activeTab || null;
+    const activeFileContent = activeFilePath ? files[activeFilePath]?.content || "" : "";
+    const otherFileSummaries = useMemo(() => {
+        return Object.entries(files)
+            .filter(([path]) => path !== activeFilePath)
+            .map(([path, file]) => ({
+                path,
+                lineCount: file.content.length > 0 ? file.content.split("\n").length : 0,
+                lastModified: fileLastModified[path] || 0,
+            }));
+    }, [files, fileLastModified, activeFilePath]);
+
+    const handleChatStreamStart = useCallback(() => {
+        setChatStreamingActive(true);
+        setStreamToken(null);
+    }, []);
+
+    const handleChatStreamToken = useCallback((token: string) => {
+        setStreamToken(token);
+        setStreamTokenSeq((prev) => prev + 1);
+    }, []);
+
+    const handleChatStreamEnd = useCallback(() => {
+        setChatStreamingActive(false);
+        setStreamCommitSeq((prev) => prev + 1);
+    }, []);
+
+    const readSseEvents = useCallback(async function* (response: Response) {
+        if (!response.body) {
+            return;
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+
+        while (true) {
+            const { value, done } = await reader.read();
+            if (done) {
+                break;
+            }
+
+            buffer += decoder.decode(value, { stream: true });
+
+            while (true) {
+                const boundary = buffer.indexOf("\n\n");
+                if (boundary === -1) {
+                    break;
+                }
+
+                const rawEvent = buffer.slice(0, boundary);
+                buffer = buffer.slice(boundary + 2);
+
+                const dataLines = rawEvent
+                    .split("\n")
+                    .filter((line) => line.startsWith("data:"))
+                    .map((line) => line.slice(5).trim())
+                    .filter(Boolean);
+
+                for (const line of dataLines) {
+                    try {
+                        yield JSON.parse(line) as { token?: string; done?: boolean; error?: string; mode?: ScreenshotCloneMode };
+                    } catch {
+                        // Ignore malformed events.
+                    }
+                }
+            }
+        }
+    }, []);
+
+    const ensureScreenshotCloneFile = useCallback(() => {
+        const path = "screenshot-clone.html";
+        setFiles((prev) => {
+            if (prev[path]) {
+                return prev;
+            }
+            return {
+                ...prev,
+                [path]: { content: "", language: "html" },
+            };
+        });
+        setFileLastModified((prev) => ({
+            ...prev,
+            [path]: Date.now(),
+        }));
+        setTabs((prev) => {
+            if (prev.some((tab) => tab.path === path)) {
+                return prev;
+            }
+            return [...prev, { name: "screenshot-clone.html", path }];
+        });
+        setActiveTab(path);
+        return path;
+    }, []);
+
+    const streamScreenshotClone = useCallback(async (
+        file: File,
+        mode: ScreenshotCloneMode,
+        instruction = "",
+    ) => {
+        const targetPath = ensureScreenshotCloneFile();
+        const token = getAuthToken();
+        const formData = new FormData();
+        formData.append("image", file);
+        formData.append("mode", mode);
+        if (mode === "iterate") {
+            formData.append("instruction", instruction);
+            formData.append("currentHtml", files[targetPath]?.content || "");
+        }
+
+        const response = await fetch("/api/clone-screenshot", {
+            method: "POST",
+            headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+            body: formData,
+        });
+
+        if (!response.ok) {
+            const text = await response.text();
+            throw new Error(text || "Screenshot clone failed");
+        }
+
+        if (mode === "initial") {
+            setFiles((prev) => ({
+                ...prev,
+                [targetPath]: { content: "", language: "html" },
+            }));
+        }
+
+        let streamedText = "";
+        for await (const event of readSseEvents(response)) {
+            if (event.error) {
+                throw new Error(event.error);
+            }
+
+            if (event.token) {
+                streamedText += event.token;
+                if (mode === "initial") {
+                    setFiles((prev) => ({
+                        ...prev,
+                        [targetPath]: {
+                            content: (prev[targetPath]?.content || "") + event.token,
+                            language: "html",
+                        },
+                    }));
+                    setFileLastModified((prev) => ({
+                        ...prev,
+                        [targetPath]: Date.now(),
+                    }));
+                } else {
+                    setScreenshotIterateDiff(streamedText);
+                }
+            }
+        }
+
+        if (mode === "iterate") {
+            const diffBlock = extractFirstDiffBlock(streamedText) || streamedText;
+            const before = files[targetPath]?.content || "";
+            const next = applyUnifiedDiffToContent(before, diffBlock);
+            if (next) {
+                setFiles((prev) => ({
+                    ...prev,
+                    [targetPath]: { content: next, language: "html" },
+                }));
+                setFileLastModified((prev) => ({
+                    ...prev,
+                    [targetPath]: Date.now(),
+                }));
+                setScreenshotStatus("Iteration applied.");
+            } else {
+                setScreenshotStatus("Iteration returned a patch that could not be applied.");
+            }
+        }
+    }, [ensureScreenshotCloneFile, files, readSseEvents]);
+
+    const handleScreenshotSelected = useCallback(async (file: File) => {
+        const isAllowed = ["image/png", "image/jpeg", "image/jpg"].includes(file.type.toLowerCase());
+        if (!isAllowed) {
+            setScreenshotStatus("Only PNG/JPG images are supported.");
+            return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+            setScreenshotStatus("Image exceeds 5MB limit.");
+            return;
+        }
+
+        const reader = new FileReader();
+        const dataUrl = await new Promise<string>((resolve, reject) => {
+            reader.onload = () => resolve(String(reader.result || ""));
+            reader.onerror = () => reject(new Error("Failed to read image file"));
+            reader.readAsDataURL(file);
+        });
+
+        setScreenshotFile(file);
+        setScreenshotImageDataUrl(dataUrl);
+        setScreenshotPanelOpen(true);
+        setScreenshotOverlayOpen(false);
+        setScreenshotStatus("Generating HTML clone...");
+        setScreenshotIterateDiff("");
+
+        try {
+            setScreenshotGenerating(true);
+            await streamScreenshotClone(file, "initial");
+            setScreenshotStatus("Clone completed.");
+        } catch (error) {
+            const message = error instanceof Error ? error.message : "Clone failed";
+            setScreenshotStatus(message);
+        } finally {
+            setScreenshotGenerating(false);
+        }
+    }, [streamScreenshotClone]);
+
+    const handleScreenshotIterate = useCallback(async () => {
+        if (!screenshotFile || !screenshotIterateInstruction.trim()) {
+            return;
+        }
+
+        try {
+            setScreenshotIterating(true);
+            setScreenshotStatus("Applying iteration...");
+            setScreenshotIterateDiff("");
+            await streamScreenshotClone(screenshotFile, "iterate", screenshotIterateInstruction.trim());
+        } catch (error) {
+            const message = error instanceof Error ? error.message : "Iteration failed";
+            setScreenshotStatus(message);
+        } finally {
+            setScreenshotIterating(false);
+        }
+    }, [screenshotFile, screenshotIterateInstruction, streamScreenshotClone]);
+
+    const toggleAnalysisSection = useCallback((key: string) => {
+        setAnalysisCollapsed((prev) => ({
+            ...prev,
+            [key]: !prev[key],
+        }));
+    }, []);
+
+    const triggerBuildFeatureFromAnalysis = useCallback((suggestion: string) => {
+        const prompt = `Implement this competitor-outperforming feature in my current project: ${suggestion}. Provide concrete UI and code changes.`;
+        setChatPrefillPrompt(prompt);
+        setChatPrefillSeq((prev) => prev + 1);
+    }, []);
+
     if (isLoading) {
         return (
             <div className="h-screen w-screen flex items-center justify-center bg-[hsl(240,10%,3%)]">
@@ -951,6 +1531,11 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
                 onRunProject={handleRunProject}
                 onPreviewProject={handlePreviewProject}
                 isPreviewOpen={isPreviewOpen}
+                tokenEstimate={tokenEstimate}
+                learningMode={learningMode}
+                onToggleLearningMode={() => setLearningMode((prev) => !prev)}
+                onUploadScreenshot={() => setScreenshotOverlayOpen(true)}
+                chatwootConfig={configuredChatwoot}
             />
 
             {/* Main content area */}
@@ -959,53 +1544,160 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
                 {!sidebarCollapsed && (
                     <>
                         <ResizablePanel defaultSize={15} minSize={12} maxSize={25} className="min-w-0">
-                            <FileExplorer
-                                activeFile={activeTab}
-                                onFileClick={handleFileClick}
-                                files={files}
-                                onAddFile={handleAddFile}
-                                onAddFileWithContent={handleAddFileWithContent}
-                                onDuplicateFile={handleDuplicateFile}
-                                onDeleteFile={handleDeleteFile}
-                                onRenameFile={handleRenameFile}
-                            />
+                            <div className="h-full flex flex-col bg-[hsl(240,10%,4%)]">
+                                <div className="px-2 pt-2 border-b border-[hsl(240,5%,12%)]">
+                                    <div className="grid grid-cols-2 gap-1 rounded-md bg-[hsl(240,10%,6%)] p-1">
+                                        <button
+                                            onClick={() => setSidePanelTab("explorer")}
+                                            className={`rounded px-2 py-1 text-[11px] font-medium transition-colors ${sidePanelTab === "explorer"
+                                                ? "bg-primary/20 text-primary"
+                                                : "text-muted-foreground hover:text-foreground"
+                                                }`}
+                                        >
+                                            Explorer
+                                        </button>
+                                        <button
+                                            onClick={() => setSidePanelTab("integrations")}
+                                            className={`rounded px-2 py-1 text-[11px] font-medium transition-colors ${sidePanelTab === "integrations"
+                                                ? "bg-primary/20 text-primary"
+                                                : "text-muted-foreground hover:text-foreground"
+                                                }`}
+                                        >
+                                            Integrations
+                                        </button>
+                                    </div>
+                                </div>
+
+                                {sidePanelTab === "explorer" ? (
+                                    <PanelErrorBoundary>
+                                        <MemoFileExplorer
+                                            activeFile={activeTab}
+                                            onFileClick={handleFileClick}
+                                            files={files}
+                                            onAddFile={handleAddFile}
+                                            onAddFileWithContent={handleAddFileWithContent}
+                                            onDuplicateFile={handleDuplicateFile}
+                                            onDeleteFile={handleDeleteFile}
+                                            onRenameFile={handleRenameFile}
+                                            onCloneResult={(result) => {
+                                                if (result.analysis) {
+                                                    setAnalysisData(result.analysis);
+                                                    setAnalysisSourceTitle(result.title || result.url);
+                                                    setAnalysisPanelOpen(true);
+                                                }
+                                            }}
+                                        />
+                                    </PanelErrorBoundary>
+                                ) : (
+                                    <div className="flex-1 overflow-auto p-3">
+                                        <div className="rounded-lg border border-[hsl(240,5%,14%)] bg-[hsl(240,10%,6%)] p-3 space-y-3">
+                                            <div>
+                                                <div className="text-sm font-semibold text-foreground">Chatwoot</div>
+                                                <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+                                                    Configure Chatwoot live chat for this project.
+                                                </p>
+                                            </div>
+
+                                            <div className="space-y-1">
+                                                <label className="text-[11px] text-muted-foreground">Chatwoot URL</label>
+                                                <input
+                                                    type="url"
+                                                    value={chatwootUrl}
+                                                    onChange={(e) => setChatwootUrl(e.target.value)}
+                                                    placeholder="https://app.chatwoot.com"
+                                                    className="w-full rounded border border-[hsl(240,5%,14%)] bg-[hsl(240,10%,5%)] px-2 py-1.5 text-xs text-foreground outline-none focus:border-primary/50"
+                                                />
+                                            </div>
+
+                                            <div className="space-y-1">
+                                                <label className="text-[11px] text-muted-foreground">Website Token</label>
+                                                <input
+                                                    type="text"
+                                                    value={chatwootWebsiteToken}
+                                                    onChange={(e) => setChatwootWebsiteToken(e.target.value)}
+                                                    placeholder="Paste website token"
+                                                    className="w-full rounded border border-[hsl(240,5%,14%)] bg-[hsl(240,10%,5%)] px-2 py-1.5 text-xs text-foreground outline-none focus:border-primary/50"
+                                                />
+                                            </div>
+
+                                            <div className="flex items-center gap-2">
+                                                <button
+                                                    onClick={() => { void handleSaveChatwootIntegration(); }}
+                                                    disabled={chatwootSaving}
+                                                    className="rounded border border-primary/40 bg-primary/15 px-3 py-1.5 text-xs text-primary hover:bg-primary/25 disabled:opacity-60"
+                                                >
+                                                    {chatwootSaving ? "Saving..." : "Save"}
+                                                </button>
+                                                <button
+                                                    onClick={handleTestChatwootWidget}
+                                                    className="rounded border border-[hsl(240,5%,14%)] px-3 py-1.5 text-xs text-foreground hover:bg-[hsl(240,5%,12%)]"
+                                                >
+                                                    Test widget
+                                                </button>
+                                            </div>
+
+                                            <p className="text-[11px] text-muted-foreground">
+                                                Send a test message to verify setup.
+                                            </p>
+
+                                            {chatwootSavedAt && (
+                                                <p className="text-[10px] text-muted-foreground/80">
+                                                    Saved: {new Date(chatwootSavedAt).toLocaleString()}
+                                                </p>
+                                            )}
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
                         </ResizablePanel>
                         <ResizableHandle className="w-px bg-[hsl(240,5%,12%)] hover:bg-primary/50 transition-colors data-resize-handle-active:bg-primary" />
                     </>
                 )}
 
                 {/* Center: Editor + Terminal */}
-                <ResizablePanel defaultSize={60} minSize={30}>
+                <ResizablePanel defaultSize={centerPanelDefaultSize} minSize={30}>
                     <ResizablePanelGroup direction="vertical">
                         {/* Editor */}
                         <ResizablePanel defaultSize={70} minSize={30}>
-                            <EditorPanel
-                                tabs={tabs}
-                                activeTab={activeTab}
-                                onTabClick={handleTabClick}
-                                onTabClose={handleTabClose}
-                                files={files}
-                                onFileChange={(path, content) => {
-                                    setFiles((prev) => ({
-                                        ...prev,
-                                        [path]: {
-                                            ...prev[path],
-                                            content,
-                                        },
-                                    }));
+                            <PanelErrorBoundary>
+                                <MemoEditorPanel
+                                    tabs={tabs}
+                                    activeTab={activeTab}
+                                    onTabClick={handleTabClick}
+                                    onTabClose={handleTabClose}
+                                    files={files}
+                                    streamActive={chatStreamingActive}
+                                    streamToken={streamToken}
+                                    streamTokenSeq={streamTokenSeq}
+                                    streamCommitSeq={streamCommitSeq}
+                                    onFileChange={(path, content) => {
+                                        setFiles((prev) => ({
+                                            ...prev,
+                                            [path]: {
+                                                ...prev[path],
+                                                content,
+                                            },
+                                        }));
+                                        setFileLastModified((prev) => ({
+                                            ...prev,
+                                            [path]: Date.now(),
+                                        }));
 
-                                    setTabs((prev) =>
-                                        prev.map((tab) =>
-                                            tab.path === path ? { ...tab, isModified: true } : tab
-                                        )
-                                    );
-                                }}
-                            />
+                                        setTabs((prev) =>
+                                            prev.map((tab) =>
+                                                tab.path === path ? { ...tab, isModified: true } : tab
+                                            )
+                                        );
+                                    }}
+                                />
+                            </PanelErrorBoundary>
                         </ResizablePanel>
                         <ResizableHandle className="h-px bg-[hsl(240,5%,12%)] hover:bg-primary/50 transition-colors data-resize-handle-active:bg-primary" />
                         {/* Terminal */}
                         <ResizablePanel defaultSize={30} minSize={15} maxSize={50}>
-                            <TerminalPanel ref={terminalRef} />
+                            <PanelErrorBoundary>
+                                <MemoTerminalPanel ref={terminalRef} />
+                            </PanelErrorBoundary>
                         </ResizablePanel>
                     </ResizablePanelGroup>
                 </ResizablePanel>
@@ -1014,7 +1706,7 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
                 {isPreviewOpen && (
                     <>
                         <ResizableHandle className="w-px bg-[hsl(240,5%,12%)] hover:bg-primary/50 transition-colors data-resize-handle-active:bg-primary" />
-                        <ResizablePanel defaultSize={30} minSize={20} maxSize={50}>
+                        <ResizablePanel defaultSize={previewPanelDefaultSize} minSize={20} maxSize={50}>
                             <div className="h-full flex flex-col bg-[hsl(240,10%,4%)]">
                                 <div className="flex items-center justify-between px-3 py-2 border-b border-[hsl(240,5%,12%)] bg-[hsl(240,10%,5%)]">
                                     <div className="flex items-center gap-2">
@@ -1177,9 +1869,204 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
                 {/* AI Chat Panel */}
                 <ResizableHandle className="w-px bg-[hsl(240,5%,12%)] hover:bg-primary/50 transition-colors data-resize-handle-active:bg-primary" />
                 <ResizablePanel defaultSize={25} minSize={18} maxSize={40}>
-                    <AIChatPanel onApplyToEditor={applyEditorChanges} autoStartVoice={initialVoiceMode} />
+                    <PanelErrorBoundary>
+                        <MemoAIChatPanel
+                            onApplyToEditor={applyEditorChanges}
+                            getFileContent={(path) => files[path]?.content}
+                            activeFilePath={activeFilePath}
+                            activeFileContent={activeFileContent}
+                            otherFileSummaries={otherFileSummaries}
+                            onTokenEstimateChange={setTokenEstimate}
+                            onStreamStart={handleChatStreamStart}
+                            onStreamTokenToEditor={handleChatStreamToken}
+                            onStreamEnd={handleChatStreamEnd}
+                            autoStartVoice={initialVoiceMode}
+                            projectId={projectId}
+                            learningMode={learningMode}
+                            prefillPrompt={chatPrefillPrompt}
+                            prefillPromptSeq={chatPrefillSeq}
+                        />
+                    </PanelErrorBoundary>
                 </ResizablePanel>
             </ResizablePanelGroup>
+
+            {analysisPanelOpen && analysisData && (
+                <div className="fixed right-3 top-16 z-50 w-[360px] max-h-[calc(100vh-100px)] overflow-hidden rounded-xl border border-[hsl(240,5%,16%)] bg-[hsl(240,10%,6%)] shadow-2xl">
+                    <div className="flex items-center justify-between border-b border-[hsl(240,5%,14%)] px-3 py-2">
+                        <div className="flex items-center gap-2">
+                            <Brain className="h-4 w-4 text-primary" />
+                            <div>
+                                <div className="text-xs font-semibold text-foreground">Competitor Analysis</div>
+                                <div className="max-w-[250px] truncate text-[10px] text-muted-foreground">{analysisSourceTitle || "Website"}</div>
+                            </div>
+                        </div>
+                        <button
+                            onClick={() => setAnalysisPanelOpen(false)}
+                            className="rounded p-1 text-muted-foreground hover:bg-[hsl(240,5%,14%)] hover:text-foreground"
+                        >
+                            <X className="h-4 w-4" />
+                        </button>
+                    </div>
+                    <div className="max-h-[calc(100vh-155px)] overflow-auto p-3 space-y-3">
+                        {[
+                            { key: "proposition", title: "Core Value Proposition", body: analysisData.proposition ? [analysisData.proposition] : [] },
+                            { key: "strengths", title: "UX Strengths", body: analysisData.strengths || [] },
+                            { key: "weaknesses", title: "UX Weaknesses", body: analysisData.weaknesses || [] },
+                            { key: "gaps", title: "Missing Features / Gaps", body: analysisData.gaps || [] },
+                            { key: "improvements", title: "Improvements To Outperform", body: analysisData.improvements || [] },
+                        ].map((section) => {
+                            const collapsed = Boolean(analysisCollapsed[section.key]);
+                            return (
+                                <div key={section.key} className="rounded-lg border border-[hsl(240,5%,14%)] bg-[hsl(240,10%,5%)]">
+                                    <button
+                                        onClick={() => toggleAnalysisSection(section.key)}
+                                        className="flex w-full items-center justify-between px-3 py-2 text-left text-xs font-medium text-foreground hover:bg-[hsl(240,5%,12%)]"
+                                    >
+                                        <span>{section.title}</span>
+                                        {collapsed ? <ChevronRight className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+                                    </button>
+                                    {!collapsed && (
+                                        <div className="border-t border-[hsl(240,5%,14%)] px-3 py-2 space-y-2">
+                                            {section.body.length === 0 ? (
+                                                <p className="text-[11px] text-muted-foreground">No findings.</p>
+                                            ) : (
+                                                section.body.map((item, idx) => (
+                                                    <div key={`${section.key}-${idx}`} className="space-y-1">
+                                                        <p className="text-[11px] leading-relaxed text-foreground/90">{item}</p>
+                                                        {section.key === "improvements" && (
+                                                            <button
+                                                                onClick={() => triggerBuildFeatureFromAnalysis(item)}
+                                                                className="rounded border border-primary/40 bg-primary/15 px-2 py-1 text-[10px] text-primary hover:bg-primary/25"
+                                                            >
+                                                                Build this feature
+                                                            </button>
+                                                        )}
+                                                    </div>
+                                                ))
+                                            )}
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            )}
+
+            {screenshotOverlayOpen && (
+                <div
+                    className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+                    onDragOver={(e) => {
+                        e.preventDefault();
+                        setIsScreenshotDragActive(true);
+                    }}
+                    onDragLeave={(e) => {
+                        e.preventDefault();
+                        setIsScreenshotDragActive(false);
+                    }}
+                    onDrop={(e) => {
+                        e.preventDefault();
+                        setIsScreenshotDragActive(false);
+                        const file = e.dataTransfer.files?.[0];
+                        if (file) {
+                            void handleScreenshotSelected(file);
+                        }
+                    }}
+                >
+                    <div className={`w-full max-w-xl rounded-xl border p-6 bg-[hsl(240,10%,7%)] ${isScreenshotDragActive ? "border-primary" : "border-[hsl(240,5%,16%)]"}`}>
+                        <div className="flex items-center justify-between mb-3">
+                            <h3 className="text-sm font-semibold text-foreground">Upload Screenshot</h3>
+                            <button
+                                onClick={() => setScreenshotOverlayOpen(false)}
+                                className="p-1 rounded text-muted-foreground hover:text-foreground hover:bg-[hsl(240,5%,14%)]"
+                            >
+                                <X className="w-4 h-4" />
+                            </button>
+                        </div>
+                        <p className="text-xs text-muted-foreground mb-4">Drag and drop PNG/JPG here, or choose a file.</p>
+                        <input
+                            type="file"
+                            accept="image/png,image/jpeg,image/jpg"
+                            onChange={(e) => {
+                                const file = e.target.files?.[0];
+                                if (file) {
+                                    void handleScreenshotSelected(file);
+                                }
+                            }}
+                            className="block w-full text-xs text-foreground"
+                        />
+                    </div>
+                </div>
+            )}
+
+            {screenshotPanelOpen && screenshotImageDataUrl && (
+                <div className="fixed inset-x-3 bottom-8 top-16 z-40 rounded-xl border border-[hsl(240,5%,16%)] bg-[hsl(240,10%,6%)] shadow-2xl overflow-hidden">
+                    <div className="flex items-center justify-between border-b border-[hsl(240,5%,14%)] px-3 py-2">
+                        <div className="text-xs font-semibold text-foreground">Screenshot Clone Studio</div>
+                        <div className="flex items-center gap-2">
+                            {screenshotStatus && <span className="text-[10px] text-muted-foreground">{screenshotStatus}</span>}
+                            <button
+                                onClick={() => setScreenshotPanelOpen(false)}
+                                className="p-1 rounded text-muted-foreground hover:text-foreground hover:bg-[hsl(240,5%,14%)]"
+                            >
+                                <X className="w-4 h-4" />
+                            </button>
+                        </div>
+                    </div>
+                    <div className="grid h-[calc(100%-96px)] grid-cols-1 md:grid-cols-2">
+                        <div className="border-r border-[hsl(240,5%,14%)] p-3 overflow-auto">
+                            <div className="text-[11px] uppercase tracking-wider text-muted-foreground mb-2">Screenshot</div>
+                            <img src={screenshotImageDataUrl} alt="Uploaded screenshot" className="w-full h-auto rounded border border-[hsl(240,5%,14%)]" />
+                        </div>
+                        <div className="p-3 overflow-auto">
+                            <div className="text-[11px] uppercase tracking-wider text-muted-foreground mb-2">Generated HTML Preview</div>
+                            <iframe
+                                title="Screenshot clone preview"
+                                srcDoc={files["screenshot-clone.html"]?.content || ""}
+                                sandbox="allow-scripts allow-forms"
+                                className="w-full h-[70%] min-h-[300px] rounded border border-[hsl(240,5%,14%)] bg-white"
+                            />
+                            <div className="mt-3 space-y-2">
+                                <div className="text-[11px] uppercase tracking-wider text-muted-foreground">Iterate</div>
+                                <div className="flex gap-2">
+                                    <input
+                                        type="text"
+                                        value={screenshotIterateInstruction}
+                                        onChange={(e) => setScreenshotIterateInstruction(e.target.value)}
+                                        placeholder="make the header taller"
+                                        className="flex-1 rounded border border-[hsl(240,5%,14%)] bg-[hsl(240,10%,5%)] px-2 py-1.5 text-xs text-foreground"
+                                    />
+                                    <button
+                                        onClick={() => { void handleScreenshotIterate(); }}
+                                        disabled={screenshotIterating || screenshotGenerating}
+                                        className="rounded border border-primary/40 bg-primary/15 px-3 py-1.5 text-xs text-primary hover:bg-primary/25 disabled:opacity-50"
+                                    >
+                                        {screenshotIterating ? "Iterating..." : "Iterate"}
+                                    </button>
+                                </div>
+                                {screenshotIterateDiff && (
+                                    <pre className="max-h-28 overflow-auto rounded border border-[hsl(240,5%,14%)] bg-[hsl(240,10%,5%)] p-2 text-[10px] text-foreground/80">
+                                        <code>{screenshotIterateDiff}</code>
+                                    </pre>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {workspaceToasts.length > 0 && (
+                <div className="pointer-events-none fixed bottom-10 right-4 z-50 flex flex-col gap-2">
+                    {workspaceToasts.map((toast) => (
+                        <div
+                            key={toast.id}
+                            className="rounded-md border border-[hsl(240,5%,16%)] bg-[hsl(240,10%,8%)] px-3 py-2 text-xs text-foreground shadow-lg"
+                        >
+                            {toast.text}
+                        </div>
+                    ))}
+                </div>
+            )}
 
             {/* Status Bar */}
             <div className="h-6 bg-[hsl(240,10%,5%)] border-t border-[hsl(240,5%,12%)] flex items-center justify-between px-3 text-[11px] text-muted-foreground select-none shrink-0">

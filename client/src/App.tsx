@@ -10,6 +10,7 @@ import Design from "@/pages/design";
 import Auth from "@/pages/auth";
 import Welcome from "@/pages/welcome";
 import Dashboard from "@/pages/dashboard";
+import AdminPage from "@/pages/admin";
 
 function Router() {
   return (
@@ -20,6 +21,7 @@ function Router() {
       <Route path="/figma" component={Design} />
       <Route path="/editor" component={Design} />
       <Route path="/auth" component={Auth} />
+      <Route path="/admin" component={AdminPage} />
       <Route path="/welcome" component={Welcome} />
       <Route path="/dashboard" component={Dashboard} />
       <Route component={NotFound} />

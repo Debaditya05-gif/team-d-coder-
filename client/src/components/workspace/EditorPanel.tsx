@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Editor from "@monaco-editor/react";
 import { X, FileCode, Circle } from "lucide-react";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
@@ -314,11 +314,63 @@ interface EditorPanelProps {
   onTabClose: (path: string) => void;
   files?: Record<string, { content: string; language: string }>;
   onFileChange?: (path: string, content: string) => void;
+  streamToken?: string | null;
+  streamTokenSeq?: number;
+  streamActive?: boolean;
+  streamCommitSeq?: number;
 }
 
-export default function EditorPanel({ tabs, activeTab, onTabClick, onTabClose, files, onFileChange }: EditorPanelProps) {
+export default function EditorPanel({
+  tabs,
+  activeTab,
+  onTabClick,
+  onTabClose,
+  files,
+  onFileChange,
+  streamToken,
+  streamTokenSeq = 0,
+  streamActive = false,
+  streamCommitSeq = 0,
+}: EditorPanelProps) {
   const resolvedFiles = files ?? DEFAULT_FILE_CONTENTS;
   const activeFile = activeTab ? resolvedFiles[activeTab] : null;
+  const editorRef = useRef<any>(null);
+  const suppressOnChangeRef = useRef(false);
+  const streamDirtyRef = useRef(false);
+
+  const streamInsert = (token: string) => {
+    if (!token || !editorRef.current) {
+      return;
+    }
+
+    const editor = editorRef.current;
+    const model = editor.getModel?.();
+    if (!model) {
+      return;
+    }
+
+    const selection = editor.getSelection?.();
+    const insertionRange = selection && selection.getEndPosition
+      ? {
+        startLineNumber: selection.getEndPosition().lineNumber,
+        startColumn: selection.getEndPosition().column,
+        endLineNumber: selection.getEndPosition().lineNumber,
+        endColumn: selection.getEndPosition().column,
+      }
+      : model.getFullModelRange();
+
+    suppressOnChangeRef.current = true;
+    editor.executeEdits("ai-stream", [
+      {
+        range: insertionRange,
+        text: token,
+        forceMoveMarkers: true,
+      },
+    ]);
+    editor.pushUndoStop();
+    streamDirtyRef.current = true;
+    suppressOnChangeRef.current = false;
+  };
 
   if (tabs.length === 0) {
     return (
@@ -329,6 +381,28 @@ export default function EditorPanel({ tabs, activeTab, onTabClick, onTabClose, f
       </div>
     );
   }
+
+  useEffect(() => {
+    if (!streamActive || !streamToken || !activeTab || !editorRef.current) {
+      return;
+    }
+
+    streamInsert(streamToken);
+  }, [streamActive, streamToken, streamTokenSeq, activeTab]);
+
+  useEffect(() => {
+    if (streamCommitSeq === 0 || !activeTab || !editorRef.current || !streamDirtyRef.current || !onFileChange) {
+      return;
+    }
+
+    const model = editorRef.current.getModel?.();
+    if (!model) {
+      return;
+    }
+
+    onFileChange(activeTab, model.getValue());
+    streamDirtyRef.current = false;
+  }, [streamCommitSeq, activeTab, onFileChange]);
 
   return (
     <div className="h-full flex flex-col bg-[hsl(240,10%,4%)]">
@@ -373,14 +447,25 @@ export default function EditorPanel({ tabs, activeTab, onTabClick, onTabClose, f
 
       {/* Editor */}
       <div className="flex-1 relative">
+        {streamActive && (
+          <div className="absolute left-0 top-0 bottom-0 z-10 flex items-start pointer-events-none">
+            <div className="h-full w-1 bg-primary/70" />
+            <div className="mt-2 ml-2 rounded bg-primary/20 px-2 py-1 text-[10px] text-primary font-medium">
+              writing...
+            </div>
+          </div>
+        )}
         {activeFile && (
           <Editor
             height="100%"
             language={activeFile.language === "typescript" ? "typescript" : activeFile.language}
             theme="vs-dark"
             value={activeFile.content}
+            onMount={(editor) => {
+              editorRef.current = editor;
+            }}
             onChange={(value) => {
-              if (!activeTab || typeof value !== "string" || !onFileChange) {
+              if (suppressOnChangeRef.current || !activeTab || typeof value !== "string" || !onFileChange) {
                 return;
               }
 

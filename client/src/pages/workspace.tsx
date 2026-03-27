@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation, useSearch } from "wouter";
 import WorkspaceLayout from "@/components/workspace/WorkspaceLayout";
 import { apiRequest } from "@/lib/queryClient";
@@ -9,8 +9,14 @@ export default function Workspace() {
     const [isCheckingAuth, setIsCheckingAuth] = useState(true);
     const [projectId, setProjectId] = useState<string | null>(null);
     const [voiceMode, setVoiceMode] = useState(false);
+    const lastInitSearchRef = useRef<string | null>(null);
 
     useEffect(() => {
+        if (lastInitSearchRef.current === searchString) {
+            return;
+        }
+        lastInitSearchRef.current = searchString;
+
         let mounted = true;
 
         async function initWorkspace() {

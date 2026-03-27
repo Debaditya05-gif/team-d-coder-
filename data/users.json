@@ -59,6 +59,16 @@
       "username": "google_cbf3cd0d63b2f92dc9b08b9b",
       "password": "3249c9c7bff6a5e61626487642e45dde:78a6d5ec04cc211e3dbc04f237d1470d44d0a2e79395f60db4de70e259b247b74d4e2491e7b167ee6697a4c02566caf0bbddd6b89fac2c93484feb2eb8f8adc3",
       "id": "f889c6dd-e4dd-4087-be81-8e5c5aa9b717"
+    },
+    {
+      "username": "google_copilot-debug-device-123",
+      "password": "c23ba762f2145c1b934dc0db5e4cdbb0:eae96efb1244d728921e2b5078dad79022e71782f534ae6146caf04feb34fb543a6154cd38384ba03ddad5480e3ad43a12d4218a96954ca73bcff0497da9d934",
+      "id": "7883905c-699b-43d6-a4e7-5553193378ac"
+    },
+    {
+      "username": "debug_user_123",
+      "password": "c52432abeb165f4a4cd53d2544508ae5:5cc4590af97a1eb3dcedeac223ad264b6d3535f44021d876eac4269af628ce7c27890dcaa7eb766dbbd4fc0e29e8dd9543de4a54625fcc8b1b79902911825a2e",
+      "id": "6437f0bd-9bef-4b98-bf7d-f4e753b95759"
     }
   ],
   "dashboards": {
@@ -161,78 +171,78 @@
         "email": "dassoumodip777@gmail.com@synapse.local"
       },
       "stats": {
-        "totalProjects": 26,
-        "aiGenerations": 15
+        "totalProjects": 33,
+        "aiGenerations": 27
       },
       "history": [
+        {
+          "id": "545c7033-12cc-494f-9e22-68350ebf5823",
+          "name": "Untitled Project",
+          "type": "11 files",
+          "date": "3m ago",
+          "status": "Completed"
+        },
+        {
+          "id": "62b7ee88-7753-4300-b110-59e3075e5add",
+          "name": "Untitled Project",
+          "type": "10 files",
+          "date": "41m ago",
+          "status": "Completed"
+        },
+        {
+          "id": "0c08334d-3de5-4578-94a6-1b8ebeac7df0",
+          "name": "Untitled Project",
+          "type": "10 files",
+          "date": "45m ago",
+          "status": "Completed"
+        },
+        {
+          "id": "c1143cdb-be33-4bd7-8ff2-64d4f71becf7",
+          "name": "Untitled Project",
+          "type": "10 files",
+          "date": "48m ago",
+          "status": "Completed"
+        },
+        {
+          "id": "24390e8d-dc19-4327-ac58-c81583a1a7c1",
+          "name": "Untitled Project",
+          "type": "10 files",
+          "date": "49m ago",
+          "status": "Completed"
+        },
+        {
+          "id": "8d1c9d82-b94b-4a1a-872c-88fcf2bfb0f4",
+          "name": "Untitled Project",
+          "type": "11 files",
+          "date": "2h ago",
+          "status": "Completed"
+        },
+        {
+          "id": "ec61d87a-4f2d-49f0-8e5f-30f0a6262b66",
+          "name": "Untitled Project",
+          "type": "10 files",
+          "date": "1d ago",
+          "status": "Completed"
+        },
         {
           "id": "b6931144-4604-45ae-9ceb-411297c185a6",
           "name": "Untitled Project",
           "type": "10 files",
-          "date": "13m ago",
+          "date": "1d ago",
           "status": "Completed"
         },
         {
           "id": "c7957fbd-e326-442f-ad71-69f4bc91553c",
           "name": "Untitled Project",
           "type": "10 files",
-          "date": "13m ago",
+          "date": "1d ago",
           "status": "Completed"
         },
         {
           "id": "ac483b2d-6c18-4fd3-82ec-a5fcf8023659",
           "name": "Untitled Project",
           "type": "10 files",
-          "date": "14m ago",
-          "status": "Completed"
-        },
-        {
-          "id": "a5bcd829-140d-4c37-a830-3ba3c288c6f5",
-          "name": "Untitled Project",
-          "type": "10 files",
-          "date": "38m ago",
-          "status": "Completed"
-        },
-        {
-          "id": "3e4ea51d-5019-47e9-99f7-aed1f4eee21a",
-          "name": "Untitled Project",
-          "type": "11 files",
-          "date": "4h ago",
-          "status": "Completed"
-        },
-        {
-          "id": "f8607851-4cb2-463b-b30a-788e5b9a29b0",
-          "name": "Untitled Project",
-          "type": "10 files",
-          "date": "5h ago",
-          "status": "Completed"
-        },
-        {
-          "id": "035b3a79-dd0a-499f-b59c-8df4f5a73675",
-          "name": "Untitled Project",
-          "type": "10 files",
-          "date": "5h ago",
-          "status": "Completed"
-        },
-        {
-          "id": "0da3dfb2-bd99-44c6-80f7-cb7300c1f749",
-          "name": "Untitled Project",
-          "type": "10 files",
-          "date": "6h ago",
-          "status": "Completed"
-        },
-        {
-          "id": "4b77f0b9-2cf9-402b-a84c-0288054d75e2",
-          "name": "Untitled Project",
-          "type": "11 files",
-          "date": "6h ago",
-          "status": "Completed"
-        },
-        {
-          "id": "82147d03-f026-417c-9425-1ac761e5cd74",
-          "name": "Untitled Project",
-          "type": "10 files",
-          "date": "6h ago",
+          "date": "1d ago",
           "status": "Completed"
         }
       ]
@@ -274,6 +284,28 @@
       "profile": {
         "name": "google_cbf3cd0d63b2f92dc9b08b9b",
         "email": "google_cbf3cd0d63b2f92dc9b08b9b@synapse.local"
+      },
+      "stats": {
+        "totalProjects": 0,
+        "aiGenerations": 0
+      },
+      "history": []
+    },
+    "7883905c-699b-43d6-a4e7-5553193378ac": {
+      "profile": {
+        "name": "google_copilot-debug-device-123",
+        "email": "google_copilot-debug-device-123@synapse.local"
+      },
+      "stats": {
+        "totalProjects": 0,
+        "aiGenerations": 3
+      },
+      "history": []
+    },
+    "6437f0bd-9bef-4b98-bf7d-f4e753b95759": {
+      "profile": {
+        "name": "debug_user_123",
+        "email": "debug_user_123@synapse.local"
       },
       "stats": {
         "totalProjects": 0,
@@ -649,12 +681,267 @@
         "content": "To change the background color of your entire website, you'll primarily use **CSS**.\n\nHere are the most common and recommended ways:\n\n### 1. Using an External CSS File (Recommended for maintainability)\n\nThis is the best practice. You'll have a separate `.css` file (e.g., `style.css`) linked in your HTML.\n\n**In your HTML file (`index.html` or similar):**\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>My Website</title>\n    <link rel=\"stylesheet\" href=\"style.css\"> <!-- Link to your CSS file -->\n</head>\n<body>\n    <!-- Your website content here -->\n</body>\n</html>\n```\n\n**In your CSS file (`style.css`):**\n\n```css\nbody {\n    background-color: #f0f0f0; /* Light gray */\n    /* Or use a named color: */\n    /* background-color: lightblue; */\n    /* Or use RGB: */\n    /* background-color: rgb(240, 240, 240); */\n    /* Or RGBA for transparency: */\n    /* background-color: rgba(240, 240, 240, 0.8); */\n}\n```\n\n### 2. Using an Internal Style Block (Good for single pages or quick tests)\n\nYou can place your CSS directly within the `<head>` section of your HTML file.\n\n**In your HTML file:**\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>My Website</title>\n    <style>\n        body {\n            background-color: #e6f7ff; /* A very light blue */\n        }\n    </style>\n</head>\n<body>\n    <!-- Your website content here -->\n</body>\n</html>\n```\n\n### Explanation of `background-color` values:\n\n*   **Hexadecimal (`#RRGGBB`):** E.g., `#f0f0f0` (light gray), `#FF0000` (red), `#000000` (black). This is very common.\n*   **Named Colors:** E.g., `lightblue`, `crimson`, `white`, `black`. (Limited set, but easy to read).\n*   **RGB (`rgb(red, green, blue)`):** E.g., `rgb(255, 0, 0)` (red), `rgb(100, 150, 200)`. Values range from 0-255.\n*   **RGBA (`rgba(red, green, blue, alpha)`):** Same as RGB, but with an `alpha` value (0.0 to 1.0) for transparency. E.g., `rgba(0, 0, 0, 0.5)` (50% transparent black).\n\n**Actionable Steps:**\n\n1.  **Choose a color:** Decide on the color you want using a hex code, RGB, or a color name.\n2.  **Select a method:**\n    *   If you already have a `style.css` file, open it and add the `body { ... }` rule.\n    *   If not, add a `<style>` block to the `<head>` of your main HTML file.\n3.  **Apply the CSS:** Add `background-color: your_chosen_color;` inside the `body { ... }` rule.\n4.  **Save and refresh:** Save your HTML and CSS files and refresh your browser to see the change.",
         "model": "gemini:claude-3.5-sonnet",
         "timestamp": "2:32 AM"
+      },
+      {
+        "id": "ccfb44c01b4ce06f",
+        "role": "user",
+        "content": "Main Kaise website",
+        "model": "claude-3.5-sonnet",
+        "timestamp": "10:57 PM"
+      },
+      {
+        "id": "5446f58782f1d7fd",
+        "role": "assistant",
+        "content": "नमस्ते! वेबसाइट बनाने के कई तरीके हैं, लेकिन मुख्य प्रक्रिया में कुछ बुनियादी कदम और तकनीकें शामिल होती हैं। यहाँ एक सरल गाइड है:\n\n**1. योजना (Planning):**\n*   **उद्देश्य:** आप वेबसाइट क्यों बना रहे हैं? (जानकारी देना, उत्पाद बेचना, पोर्टफोलियो दिखाना, ब्लॉग लिखना, आदि)\n*   **सामग्री (Content):** आपकी वेबसाइट पर क्या-क्या जानकारी होगी? (टेक्स्ट, चित्र, वीडियो)\n*   **संरचना (Structure):** कौन से पेज होंगे? (होम, स्कॉलरशिप, अबाउट, कांटेक्ट) और वे आपस में कैसे जुड़े होंगे?\n*   **डिज़ाइन (Design):** आप कैसा लुक और फील चाहते हैं? (रंग, फ़ॉन्ट, लेआउट)\n\n**2. आवश्यक तकनीकें (Core Technologies):**\n\n*   **HTML (HyperText Markup Language):** यह आपकी वेबसाइट का ढाँचा (structure) बनाता है। यह बताता है कि कहाँ हैडिंग है, कहाँ पैराग्राफ है, कहाँ इमेज है, कहाँ लिंक है।\n    *   `<h1>Hello World</h1>`\n    *   `<p>यह एक पैराग्राफ है।</p>`\n*   **CSS (Cascading Style Sheets):** यह आपकी वेबसाइट को सुंदर बनाता है - रंग, फ़ॉन्ट, साइज़, लेआउट, स्पेसिंग, एनिमेशन आदि को नियंत्रित करता है।\n    *   `h1 { color: blue; font-size: 3em; }`\n    *   `body { background-color: lightgray; }`\n*   **JavaScript (JS):** यह आपकी वेबसाइट को इंटरैक्टिव बनाता है। जैसे बटन क्लिक करने पर कुछ होना, स्लाइडशो चलना, फॉर्म सबमिट करना, एनिमेशन ट्रिगर करना।\n    *   `document.getElementById('myButton').addEventListener('click', function() { alert('बटन क्लिक हुआ!'); });`\n\n**3. वेबसाइट बनाने के चरण (Steps to Build a Website):**\n\n1.  **फ़ाइलें बनाएँ (Create Files):**\n    *   एक फोल्डर (folder) बनाएँ अपनी वेबसाइट के लिए।\n    *   उसमें एक फ़ाइल बनाएँ `index.html` (यह आपकी वेबसाइट का मुख्य होम पेज होगा)।\n    *   एक और फ़ाइल बनाएँ `style.css` CSS के लिए।\n    *   और एक और फ़ाइल बनाएँ `script.js` JavaScript के लिए (यदि आवश्यक हो)।\n\n2.  **HTML ढाँचा लिखें (Write HTML Structure):**\n    *   `index.html` फ़ाइल में अपनी वेबसाइट की सामग्री (headings, paragraphs, images, links) को HTML टैग्स का उपयोग करके व्यवस्थित करें।\n    *   `style.css` को HTML से लिंक करें `<head>` सेक्शन में: `<link rel=\"stylesheet\" href=\"style.css\">`\n    *   `script.js` को HTML से लिंक करें `</body>` टैग से ठीक पहले: `<script src=\"script.js\"></script>`\n\n3.  **CSS से स्टाइल दें (Style with CSS):**\n    *   `style.css` में HTML तत्वों (elements) को रंग, फ़ॉन्ट, साइज़, पोजिशन आदि दें। (जैसा कि हमने पिछले जवाबों में `background-color` और एनिमेशन के लिए देखा)।\n\n4.  **JavaScript से इंटरैक्टिविटी जोड़ें (Add Interactivity with JavaScript - Optional):**\n    *   यदि आप बटन क्लिक या अन्य डायनामिक प्रभाव चाहते हैं, तो `script.js` में कोड लिखें।\n\n5.  **ब्राउज़र में देखें (View in Browser):**\n    *   `index.html` फ़ाइल पर डबल क्लिक करें। यह आपके वेब ब्राउज़र (Chrome, Firefox) में खुल जाएगी और आप अपनी वेबसाइट देख पाएँगे।\n\n**4. उपयोगी उपकरण (Useful Tools):**\n\n*   **टेक्स्ट एडिटर (Text Editor):**\n    *   **VS Code (Visual Studio Code):** यह सबसे लोकप्रिय और शक्तिशाली मुफ्त एडिटर है। इसमें कोड लिखते समय बहुत मदद मिलती है।\n    *   **Sublime Text, Atom:** अन्य अच्छे विकल्प।\n*   **वेब ब्राउज़र (Web Browser):** Chrome, Firefox, Edge, Safari।\n\n**5. वेबसाइट को ऑनलाइन कैसे लाएँ (How to Get Your Website Online):**\n\nजब आपकी वेबसाइट तैयार हो जाए, तो उसे दुनिया के लिए उपलब्ध कराने के लिए आपको दो चीज़ों की आवश्यकता होगी:\n*   **डोमेन नाम (Domain Name):** आपकी वेबसाइट का पता (जैसे `example.com`)। आप इसे GoDaddy, Namecheap जैसी वेबसाइटों से खरीद सकते हैं।\n*   **वेब होस्टिंग (Web Hosting):** यह एक सर्वर (server) पर आपकी वेबसाइट की फ़ाइलों को स्टोर करता है ताकि लोग उन्हें कभी भी एक्सेस कर सकें। Bluehost, Hostinger, Netlify (स्टेटिक वेबसाइट्स के लिए मुफ्त) जैसी कंपनियाँ होस्टिंग प्रदान करती हैं।\n\nयह एक मूलभूत परिचय है। जैसे-जैसे आप सीखेंगे, आप CSS frameworks (जैसे Bootstrap, Tailwind CSS), JavaScript libraries (जैसे React, Vue) और बैकएंड (Node.js, Python) जैसी उन्नत तकनीकों का उपयोग कर सकते हैं।\n\nशुरू करने के लिए, HTML और CSS पर ध्यान केंद्रित करें!",
+        "model": "gemini:claude-3.5-sonnet",
+        "timestamp": "10:57 PM"
+      },
+      {
+        "id": "022f1a6e97784b7e",
+        "role": "user",
+        "content": "মেঘমিতা লার্নিং পেজ মেঘমিতা লার্নিং পেজ",
+        "model": "claude-3.5-sonnet",
+        "timestamp": "12:55 AM"
+      },
+      {
+        "id": "c7ac727032b5b588",
+        "role": "user",
+        "content": "hii",
+        "model": "claude-3.5-sonnet",
+        "timestamp": "1:02 AM"
+      },
+      {
+        "id": "48e1ee1e71670d07",
+        "role": "user",
+        "content": "How to make it responsive?",
+        "model": "claude-3.5-sonnet",
+        "timestamp": "1:30 AM"
+      },
+      {
+        "id": "872668109501e90a",
+        "role": "user",
+        "content": "How to make it responsive?",
+        "model": "claude-3.5-sonnet",
+        "timestamp": "1:37 AM"
+      },
+      {
+        "id": "28614ce2b345baa1",
+        "role": "user",
+        "content": "How can I change the text content?",
+        "model": "gpt-4o",
+        "timestamp": "1:38 AM"
+      },
+      {
+        "id": "33d068ee0ad915d6",
+        "role": "user",
+        "content": "How to make it responsive?",
+        "model": "gpt-4o",
+        "timestamp": "1:40 AM"
+      },
+      {
+        "id": "412001b214738633",
+        "role": "user",
+        "content": "Make the hero section responsive?",
+        "model": "gpt-4o",
+        "timestamp": "1:43 AM"
+      },
+      {
+        "id": "b76bd4ae9de33bdf",
+        "role": "assistant",
+        "content": "",
+        "model": "gemini:gemini-2.5-flash",
+        "timestamp": "1:43 AM"
+      },
+      {
+        "id": "a47989fe6979e187",
+        "role": "user",
+        "content": "Can you add an image or illustration?",
+        "model": "gpt-4o",
+        "timestamp": "1:43 AM"
+      },
+      {
+        "id": "7a82e8affd0de1c4",
+        "role": "assistant",
+        "content": "",
+        "model": "gemini:gemini-2.5-flash",
+        "timestamp": "1:43 AM"
+      },
+      {
+        "id": "e42ae2c2c25ad187",
+        "role": "user",
+        "content": "Can you add an image or illustration?",
+        "model": "gpt-4o",
+        "timestamp": "1:44 AM"
+      },
+      {
+        "id": "a7662854c5dc18d6",
+        "role": "assistant",
+        "content": "",
+        "model": "gemini:gemini-2.5-flash",
+        "timestamp": "1:44 AM"
+      },
+      {
+        "id": "01757d49f3f9e5f3",
+        "role": "user",
+        "content": "Can you add an image or illustration?",
+        "model": "gpt-4o",
+        "timestamp": "1:44 AM"
+      },
+      {
+        "id": "9a7c8ce19fdcdb43",
+        "role": "assistant",
+        "content": "",
+        "model": "gemini:gemini-2.5-flash",
+        "timestamp": "1:44 AM"
+      },
+      {
+        "id": "625e6c5d84ddf2bd",
+        "role": "user",
+        "content": "Add a subtitle below the main heading?",
+        "model": "gpt-4o",
+        "timestamp": "1:47 AM"
+      },
+      {
+        "id": "4f90bc19cf66a365",
+        "role": "assistant",
+        "content": "",
+        "model": "gemini:gemini-2.5-flash",
+        "timestamp": "1:48 AM"
+      },
+      {
+        "id": "a6b91b0baa9e6d55",
+        "role": "user",
+        "content": "Add a subtitle below the main heading?",
+        "model": "gpt-4o",
+        "timestamp": "1:48 AM"
+      },
+      {
+        "id": "20da6d5238da29d1",
+        "role": "user",
+        "content": "Can you add a background image?",
+        "model": "gpt-4o",
+        "timestamp": "1:48 AM"
+      },
+      {
+        "id": "d613f2be43f45afc",
+        "role": "assistant",
+        "content": "",
+        "model": "gemini:gemini-2.5-flash",
+        "timestamp": "1:48 AM"
+      },
+      {
+        "id": "a04be45b50ccc0a9",
+        "role": "assistant",
+        "content": "",
+        "model": "gemini:gemini-2.5-flash",
+        "timestamp": "1:48 AM"
+      },
+      {
+        "id": "0189eb4a10a8798a",
+        "role": "user",
+        "content": "Center the hero section?",
+        "model": "gpt-4o",
+        "timestamp": "1:52 AM"
+      },
+      {
+        "id": "58c2c6f864d6a8b0",
+        "role": "assistant",
+        "content": "To make your hero section responsive, center it, add a subtitle, an image, and a background image, you'll modify both the `Hero.jsx` component and its `Hero.module.css` stylesheet.\n\nFirst, let's update `Hero.jsx` to include the subtitle and image, and structure the content for better styling.\n\n```json\n{\n  \"files\": [\n    {\"path\": \"src/components/Hero.jsx\",\n      \"content\": \"import React from 'react';\\nimport styles from './Hero.module.css';\\n\\nconst Hero = () => {\\n  return (\\n    <section className={styles.hero}>\\n      <div className={styles.heroContent}>\\n        <div className={styles.heroText}>\\n          <h1>Welcome to Our Website</h1>\\n          <p className={styles.subtitle}>Discover amazing things with us and explore new possibilities.</p>\\n          <button className={styles.heroButton}>Learn More</button>\\n        </div>\\n        <img src=\\\"https://via.placeholder.com/450/fff?text=Hero+Illustration\\\" alt=\\\"Hero Illustration\\\" className={styles.heroImage} />\\n      </div>\\n    </section>\\n  );\\n};\\n\\nexport default Hero;\\n\"\n    }\n  ]\n}\n```\n\nNext, apply the styling changes in `Hero.module.css` to implement the background image, centering, responsiveness, and styles for the new elements.\n\n```diff--- a/src/components/Hero.module.css\n+++ b/src/components/Hero.module.css\n@@ -1,18 +1,78 @@\n /* src/components/Hero.module.css */\n .hero {\n-  background-color: #f0f0f0;\n-  padding: 100px 0;\n-  text-align: center;\n+  background-image: url('https://via.placeholder.com/1920x1080/007bff/e0f2f7?text=Your+Background+Image'); /* Example background image */\n+background-size: cover;\n+  background-position: center;\n+  background-repeat: no-repeat;\n+  color: white; /* Text color for contrast with background */\n+  min-height: 80vh; /* Make hero take up most of the viewport height */\n+  display: flex;\n+  align-items: center; /* Vertically center heroContent */\n+  justify-content: center; /* Horizontally center heroContent */\n+  padding: 20px; /* Add some padding around the section */\n }\n \n .heroContent {\n-  max-width: 960px;\n+max-width: 1200px; /* Wider content area */\n   margin: 0 auto;\n+  display: flex;\n+  flex-direction: row; /* Default side-by-side */+  align-items: center; /* Vertically align items in heroContent */\n+  justify-content: space-around; /* Distribute space between text and image */\n+  gap: 40px;/* Space between text and image */\n+  width: 100%; /* Ensure it takes full width within max-width */\n }\n \n-.heroContent h1 {\n-  font-size: 3em;\n+.heroText {\n+  flex: 1; /* Allow text block to grow */\n+  text-align: left; /* Align text within its container */\n+}\n+\n+.heroText h1{\n+  font-size: 4em; /* Larger heading */\n   margin-bottom: 20px;\n+  line-height: 1.1;\n+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4); /* Add text shadow for readability */\n+}\n+\n+.subtitle {\n+  font-size: 1.5em;\n+  margin-bottom: 30px;\n+  opacity: 0.9;\n+  text-shadow: 1px 1px 3px rgba(0, 0, 0,0.3); /* Add text shadow */\n+}\n+\n+.heroButton {\n+  background-color: #ffc107; /* Accent color for button */\n+  color: #333;+  padding: 15px 30px;\n+  border: none;\n+  border-radius: 5px;\n+  font-size: 1.1em;\n+  cursor: pointer;\n+  transition: background-color 0.3s ease, transform 0.2s ease;\n+}\n+\n+.heroButton:hover {\n+  background-color: #e0a800;\n+  transform: translateY(-2px); /* Slight lift on hover */\n+}\n+\n+.heroImage {\n+  max-width: 500px; /* Max width for the image */\n+height: auto;\n+  border-radius: 10px; /* Slightly rounded corners for the image */\n+  box-shadow: 0 10px 20px rgba(0, 0,0, 0.3); /* Subtle shadow */\n+}\n+\n+/* --- Responsive Styles --- */\n+@media (max-width: 992px) {\n+  .heroText h1 {+    font-size: 3em;\n+  }\n+  .subtitle {\n+    font-size: 1.2em;\n+  }\n+  .heroContent {\n+    flex-direction: column; /* Stack elements vertically on smaller screens */\n+    text-align: center; /* Center text when stacked */\n+    gap: 30px;\n+  }\n+  .heroImage{\n+    max-width: 80%; /* Smaller image on smaller screens */\n+  }\n+}\n+\n+@media (max-width: 576px) {\n+  .heroText h1 {\n+    font-size: 2.2em;\n+  }\n+  .subtitle {\n+    font-size: 1em;\n+  }\n+  .heroButton{\n+    padding: 12px 25px;\n+    font-size: 1em;\n+  }\n+  .hero {\n+    padding: 15px;\n+}\n }\n```",
+        "model": "gemini:gemini-2.5-flash",
+        "timestamp": "1:52 AM"
+      },
+      {
+        "id": "f555b5c48bc79b75",
+        "role": "user",
+        "content": "what are you lose what are you lose",
+        "model": "gpt-4o",
+        "timestamp": "1:52 AM"
+      },
+      {
+        "id": "4a53c84eb70e9ef3",
+        "role": "assistant",
+        "content": "As an AI, I don't have possessions, a physical form, or personal experiences, so I don't \"lose\" anything inthe way a human does.\n\nIs there something specific you're trying to achieve or a problem you're encountering with your code? Please let me know how I can help you with your web development tasks!",
+        "model": "gemini:gemini-2.5-flash",
+        "timestamp": "1:52 AM"
+      },
+      {
+        "id": "fc147cb270532f4a",
+        "role": "user",
+        "content": "create a portfolio",
+        "model": "gpt-4o",
+        "timestamp": "1:53 AM"
+      },
+      {
+        "id": "858305abc834bda1",
+        "role": "assistant",
+        "content": "Okay, let's create a basic portfolio structure. This will involve several new components and a global stylesheet.\n\nI'll provide:1.  **`src/index.css`**: A global stylesheet for basic resets and body styles.\n2.  **`src/App.jsx`**: The main application file that will assemble all the portfolio sections.3.  **`src/components/Hero.jsx` & `src/components/Hero.module.css`**: An updated Hero section for a portfolio.\n4.  **`src/components/About.jsx` &`src/components/About.module.css`**: An \"About Me\" section.\n5.  **`src/components/Skills.jsx` & `src/components/Skills.module.css`**: A sectionto list your skills.\n6.  **`src/components/Projects.jsx` & `src/components/Projects.module.css`**: A section to showcase your projects.\n7.  **`src/components/Contact.jsx` & `src/components/Contact.module.css`**: A contact form/information section.\n\n---\n\n### 1. Global Styles (`src/index.css`)\n\nThis file will provide basic styling for the whole application, such as font, box-sizing, and body background.\n\n```json\n{\n  \"files\": [\n    {\n      \"path\": \"src/index.css\",\n      \"content\": \"/* src/index.css*/\\n\\n:root {\\n  --primary-color: #007bff;\\n  --secondary-color: #6c757d;\\n  --accent-color: #ffc107;\\n  --background-dark: #222;\\n  --background-light: #f8f9fa;\\n  --text-light: #fff;\\n  --text-dark: #343a40;\\n  --section-padding: 80px 20px;\\n}\\n\\n* {\\n  box-sizing: border-box;\\n  margin: 0;\\n  padding: 0;\\n}\\n\\nhtml {\\n  scroll-behavior: smooth;\\n}\\n\\nbody {\\n  font-family: 'Montserrat', sans-serif;\\n  line-height: 1.6;\\n  color: var(--text-dark);\\n  background-color: var(--background-light);\\n}\\n\\nh1, h2, h3, h4, h5, h6 {\\n  font-family: 'Poppins', sans-serif;\\n  margin-bottom: 0.5em;\\n  color: var(--text-dark);\\n}\\n\\np {\\n  margin-bottom: 1em;\\n}\\n\\na {\\n  text-decoration: none;\\n  color: var(--primary-color);\\n}\\n\\na:hover {\\n  text-decoration: underline;\\n}\\n\\nimg {\\n  max-width: 100%;\\n  height: auto;\\n}\\n\\nsection {\\n  padding: var(--section-padding);\\n}\\n\\n.container {\\n  max-width: 1200px;\\n  margin: 0auto;\\n  padding: 0 20px;\\n}\\n\"\n    }\n  ]\n}\n```\n\n### 2. Main Application (`src/App.jsx`)\n\nThis will render all the portfolio sections.```json\n{\n  \"files\": [\n    {\n      \"path\": \"src/App.jsx\",\n      \"content\": \"import React from 'react';\\nimport Hero from './components/Hero';\\nimportAbout from './components/About';\\nimport Skills from './components/Skills';\\nimport Projects from './components/Projects';\\nimport Contact from './components/Contact';\\n\\nfunction App() {\\n  return (\\n    <div className=\\\"App\\\">\\n      <Hero />\\n      <About />\\n      <Skills />\\n      <Projects />\\n      <Contact />\\n    </div>\\n  );\\n}\\n\\nexportdefault App;\\n\"\n    }\n  ]\n}\n```\n\n### 3. Updated Hero Section for Portfolio (`src/components/Hero.jsx` & `src/components/Hero.module.css`)\n\nThis willadapt your existing Hero to be more portfolio-specific, including a profile image.\n\n```diff\n--- a/src/components/Hero.jsx\n+++ b/src/components/Hero.jsx\n@@ -4,11 +4,11 @@\n const Hero = () => {\n   return (\n     <section className={styles.hero}>\n-      <div className={styles.heroContent}>\n-        <div className={styles.heroText}>\n-          <h1>Welcome to Our Website</h1>\n-          <p className={styles.subtitle}>Discover amazing things with us and explore new possibilities.</p>\n-          <button className={styles.heroButton}>Learn More</button>\n+      <div className={`${styles.heroContent} container`}>\n+        <div className={styles.heroText}>\n+          <h1 className={styles.heroTitle}>Hi, I'm[Your Name]</h1>\n+          <p className={styles.subtitle}>A Passionate [Your Profession] specializing in building amazing web experiences.</p>\n+          <button className={styles.heroButton}>View My Work</button></div>\n         <img src=\"https://via.placeholder.com/450/fff?text=Hero+Illustration\" alt=\"Hero Illustration\" className={styles.heroImage} />\n       </div>\n```\n\n```diff\n--- a/src/components/Hero.module.css\n+++ b/src/components/Hero.module.css\n@@ -4,7 +4,7 @@\n .hero {\n   background-image:url('https://via.placeholder.com/1920x1080/007bff/e0f2f7?text=Your+Background+Image'); /* Example background image */\n background-size: cover;\n-  background-position: center;\n+  background-position: center center;\n   background-repeat: no-repeat;\n   color: white; /* Text color for contrast with background */min-height: 80vh; /* Make hero take up most of the viewport height */\n@@ -20,13 +20,13 @@\n   flex-direction: row; /* Default side-by-side */+  align-items: center; /* Vertically align items in heroContent */\n   justify-content: space-around; /* Distribute space between text and image */\n   gap: 40px;/* Spacebetween text and image */\n-  width: 100%; /* Ensure it takes full width within max-width */\n+  text-align: left; /* Default text alignment */\n }\n \n .heroText {flex: 1; /* Allow text block to grow */\n   text-align: left; /* Align text within its container */\n }\n \n-.heroText h1{\n-  font-size: 4em;/* Larger heading */\n+.heroTitle{\n+  font-size: clamp(2.5em, 6vw, 4.5em); /* Responsive font size */\n   margin-bottom: 20px;line-height: 1.1;\n   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4); /* Add text shadow for readability */\n@@-35,7 +35,7 @@\n .subtitle {\n   font-size: 1.5em;\n   margin-bottom: 30px;\n-  opacity: 0.9;\n+opacity: 0.95;\n   text-shadow: 1px 1px 3px rgba(0, 0, 0,0.3); /* Add text shadow */\n }@@ -58,26 +58,26 @@\n .heroImage {\n   max-width: 500px; /* Max width for the image */\n height: auto;\n-  border-radius: 10px; /* Slightly rounded corners for the image */\n+  border-radius: 50%; /* Make it a circle for a profile pic */\n   box-shadow: 0 10px 20px rgba(0, 0,0, 0.3); /* Subtle shadow */\n+  object-fit: cover; /* Ensure image covers the area */\n+  width: 250px; /* Specificwidth for circular image */\n+  height: 250px; /* Specific height for circular image */\n }\n \n /* --- Responsive Styles --- */\n @media (max-width: 992px) {\n-.heroText h1 {+    font-size: 3em;\n-  }\n-  .subtitle {\n-    font-size: 1.2em;\n-  }\n   .heroContent {flex-direction: column; /* Stack elements vertically on smaller screens */\n     text-align: center; /* Center text when stacked */\n     gap: 30px;\n   }\n   .heroImage{-    max-width: 80%; /* Smaller image on smaller screens */\n+    max-width: 200px; /* Smaller circular image */\n+    width: 200px;\n+height: 200px;\n   }\n }\n \n @media (max-width: 576px) {\n-  .heroText h1 {\n-    font-size: 2.2em;\n-  }\n   .subtitle {\n     font-size: 1em;\n   }\n```\n\n### 4. About Section (`src/components/About.jsx` & `src/components/About.module.css`)\n\n```json\n{\n  \"files\": [\n    {\n      \"path\": \"src/components/About.jsx\",\n      \"content\": \"import React from 'react';\\nimport styles from './About.module.css';\\n\\nconst About = () => {\\n  return (\\n    <section id=\\\"about\\\" className={styles.about}>\\n      <div className={`${styles.aboutContent}container`}>\\n        <h2 className={styles.sectionTitle}>About Me</h2>\\n        <p className={styles.aboutText}>\\n          Hello! I'm [Your Name], a passionate [Your Profession] with aknack for creating engaging and user-friendly web experiences. With [X years] of experience in [Key Technologies/Areas], I love bringing ideas to life through clean, efficient, and scalable code.\\n        </p>\\n        <p className={styles.aboutText}>\\n          My journey in web development started with [brief origin story, e.g., a fascination with how websites work]. Since then, I've honed my skills in [mention a few key technologies,e.g., React, Node.js, JavaScript, CSS] and enjoy tackling new challenges. I believe in continuous learning and always strive to deliver high-quality solutions.\\n        </p>\\n        <p className={styles.aboutText}>\\n          When I'm not coding, you can find me [mention a hobby, e.g., hiking, reading sci-fi, playing guitar]. Feel free to connect with me and let's build something amazing together!\\n        </p>\\n      </div>\\n    </section>\\n  );\\n};\\n\\nexport default About;\\n\"\n    },\n    {\n      \"path\": \"src/components/About.module.css\",\"content\": \"/* src/components/About.module.css */\\n.about {\\n  background-color: var(--background-light);\\n  color: var(--text-dark);\\n  text-align: center;\\n}\\n\\n.aboutContent {\\n  display: flex;\\n  flex-direction: column;\\n  align-items: center;\\n}\\n\\n.sectionTitle {\\n  font-size: clamp(2em, 4vw, 3.5em);\\n  margin-bottom: 40px;\\n  color: var(--primary-color);\\n  position: relative;\\n}\\n\\n.sectionTitle::after{\\n  content: '';\\n  position: absolute;\\n  bottom: -10px;\\n  left: 50%;\\n  transform: translateX(-50%);\\n  width: 80px;\\n  height: 4px;\\n  background-color: var(--accent-color);\\n  border-radius: 2px;\\n}\\n\\n.aboutText {\\n  max-width: 800px;\\n  font-size: 1.15em;\\n  margin-bottom: 20px;\\n  line-height: 1.8;\\n}\\n\\n@media (max-width: 768px) {\\n  .aboutText {\\n    font-size: 1em;\\n  }\\n}\\n\"\n    }\n  ]\n}\n```\n\n### 5. Skills Section (`src/components/Skills.jsx` & `src/components/Skills.module.css`)\n\n```json\n{\n  \"files\": [\n    {\n      \"path\": \"src/components/Skills.jsx\",\"content\": \"import React from 'react';\\nimport styles from './Skills.module.css';\\n\\nconst skillsList = [\\n  { name: 'HTML5', icon: 'fab fa-html5', category: 'Frontend' },\\n  { name: 'CSS3', icon: 'fab fa-css3-alt', category: 'Frontend' },\\n  { name: 'JavaScript', icon: 'fab fa-js-square', category: 'Frontend' },\\n  { name: 'React', icon: 'fab fa-react', category: 'Frontend' },\\n  { name: 'Vue.js', icon: 'fab fa-vuejs', category: 'Frontend' },\\n  { name: 'Node.js', icon: 'fab fa-node-js', category: 'Backend' },\\n  { name: 'Express.js', icon:'fas fa-server', category: 'Backend' },\\n  { name: 'Python', icon: 'fab fa-python', category: 'Backend' },\\n  { name: 'MongoDB', icon: 'fasfa-database', category: 'Database' },\\n  { name: 'SQL', icon: 'fas fa-database', category: 'Database' },\\n  { name: 'Git', icon: 'fab fa-git-alt', category: 'Tools' },\\n  { name: 'Figma', icon: 'fab fa-figma', category: 'Tools' },\\n  { name: 'Responsive Design', icon: 'fas fa-mobile-alt', category: 'Concepts' },\\n];\\n\\nconst Skills = () => {\\n  // For a more advanced portfolio, you might group skills by category\\n  const categories = [...new Set(skillsList.map(skill => skill.category))];\\n\\n  return (\\n    <section id=\\\"skills\\\" className={styles.skills}>\\n      <div className={`${styles.skillsContent} container`}>\\n<h2 className={styles.sectionTitle}>My Skills</h2>\\n        <div className={styles.skillsGrid}>\\n          {categories.map(category => (\\n            <div key={category} className={styles.skillCategory}>\\n              <h3 className={styles.categoryTitle}>{category}</h3>\\n              <div className={styles.categorySkills}>\\n                {skillsList.filter(skill => skill.category === category).map(skill => (\\n                  <div key={skill.name} className={styles.skillItem}>\\n                    {skill.icon && <i className={`${skill.icon} ${styles.skillIcon}`}></i>}\\n                    <span className={styles.skillName}>{skill.name}</span>\\n                  </div>\\n                ))}\\n              </div>\\n            </div>\\n          ))}\\n        </div>\\n      </div>\\n    </section>\\n  );\\n};\\n\\nexport defaultSkills;\\n\"\n    },\n    {\n      \"path\": \"src/components/Skills.module.css\",\n      \"content\": \"/* src/components/Skills.module.css */\\n.skills {\\n  background-color: var(--background-dark);\\n  color: var(--text-light);\\n  text-align: center;\\n}\\n\\n.sectionTitle {\\n  font-size: clamp(2em, 4vw, 3.5em);\\n  margin-bottom: 40px;\\n  color: var(--accent-color);\\n  position: relative;\\n}\\n\\n.sectionTitle::after {\\n  content: '';\\n  position: absolute;\\n  bottom: -10px;\\n  left: 50%;\\n  transform: translateX(-50%);\\n  width: 80px;\\n  height: 4px;\\n  background-color: var(--primary-color);\\n  border-radius: 2px;\\n}\\n\\n.skillsGrid {\\n  display: grid;\\ngrid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\\n  gap: 30px;\\n  margin-top: 50px;\\n}\\n\\n.skillCategory {\\n  background-color: #333;\\n  border-radius: 10px;\\n  padding: 30px;\\n  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);\\n  transition: transform 0.3s ease, box-shadow 0.3s ease;\\n}\\n\\n.skillCategory:hover {\\ntransform: translateY(-5px);\\n  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);\\n}\\n\\n.categoryTitle {\\n  font-size: 1.8em;\\n  color: var(--accent-color);\\n  margin-bottom: 25px;\\n}\\n\\n.categorySkills {\\n  display: flex;\\n  flex-wrap: wrap;\\n  justify-content: center;\\n  gap: 15px;\\n}\\n\\n.skillItem {\\n  display: flex;\\n  flex-direction: column;\\n  align-items: center;\\n  justify-content: center;\\n  padding: 15px;\\n  background-color: #444;\\n  border-radius: 8px;\\n  min-width:100px;\\n  color: var(--text-light);\\n  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);\\n  transition:background-color 0.2s ease;\\n}\\n\\n.skillItem:hover {\\n  background-color: var(--primary-color);\\n}\\n\\n.skillIcon {\\n  font-size:2.5em;\\n  margin-bottom: 10px;\\n  color: var(--accent-color);\\n}\\n\\n.skillItem:hover .skillIcon {\\n  color: var(--text-light);\\n}\\n\\n.skillName {\\n  font-size: 1em;\\n  font-weight: 500;\\n}\\n\\n/* Media Queries */\\n@media (max-width: 768px) {\\n  .skillsGrid {\\n    grid-template-columns: 1fr;\\n  }\\n  .skillCategory {\\n    padding: 20px;\\n  }\\n.categoryTitle {\\n    font-size: 1.5em;\\n  }\\n  .skillIcon {\\n    font-size: 2em;\\n  }\\n}\\n\"\n    }\n  ]}\n```\n**Note:** For the skill icons (like `fab fa-html5`), you'll need to include Font Awesome in your project. You can do this by adding a CDN link to your `public/index.html` file's `<head>` section:\n`<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css\" integrity=\"sha512-...\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" />`\n\n### 6. Projects Section (`src/components/Projects.jsx` & `src/components/Projects.module.css`)\n\n```json{\n  \"files\": [\n    {\n      \"path\": \"src/components/Projects.jsx\",\n      \"content\": \"import React from 'react';\\nimport styles from './Projects.module.css';\\n\\nconst projectList = [\\n  {\\n    id: 1,\\n    title: 'Project Alpha',\\n    image: 'https://via.placeholder.com/400x250/007bff/fff?text=Project+Alpha',\\n    description: 'A responsive web application built with React and Node.js for managing tasks and deadlines.',\\n    technologies: ['React', 'Node.js', 'Express', 'MongoDB'],\\n    demoLink: '#',\\n    repoLink: '#'\\n  },\\n  {\\n    id: 2,\\n    title: 'Project Beta',\\n    image: 'https://via.placeholder.com/400x250/ffc107/333?text=Project+Beta',\\n    description: 'An e-commerce platform featuring secure payment integration and user authentication.',\\n    technologies:['Vue.js', 'Firebase', 'Stripe API', 'CSS Modules'],\\n    demoLink: '#',\\n    repoLink: '#'\\n  },\\n  {\\n    id: 3,\\n    title: 'Project Gamma',\\n    image: 'https://via.placeholder.com/400x250/28a745/fff?text=Project+Gamma',\\n    description: 'A data visualizationtool for analyzing public health metrics.',\\n    technologies: ['D3.js', 'Python', 'Flask', 'PostgreSQL'],\\n    demoLink: '#',\\n    repoLink: '#'\\n  }\\n];\\n\\nconst Projects = () => {\\n  return (\\n    <section id=\\\"projects\\\" className={styles.projects}>\\n      <div className={`${styles.projectsContent} container`}>\\n        <h2 className={styles.sectionTitle}>My Projects</h2>\\n        <div className={styles.projectsGrid}>\\n          {projectList.map(project => (\\n            <div key={project.id} className={styles.projectCard}>\\n              <img src={project.image} alt={project.title} className={styles.projectImage} />\\n              <div className={styles.projectInfo}>\\n                <h3 className={styles.projectTitle}>{project.title}</h3>\\n                <p className={styles.projectDescription}>{project.description}</p>\\n                <div className={styles.projectTech}>\\n                  {project.technologies.map(tech => (\\n                    <span key={tech} className={styles.techTag}>{tech}</span>\\n                  ))}\\n                </div>\\n                <div className={styles.projectLinks}>\\n                  <a href={project.demoLink} target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\" className={styles.linkButton}>Live Demo</a>\\n                  <a href={project.repoLink} target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\" className={`${styles.linkButton} ${styles.repoButton}`}>GitHub Repo</a>\\n                </div>\\n              </div>\\n            </div>\\n          ))}\\n        </div>\\n      </div>\\n    </section>\\n  );\\n};\\n\\nexport default Projects;\\n\"},\n    {\n      \"path\": \"src/components/Projects.module.css\",\n      \"content\": \"/* src/components/Projects.module.css */\\n.projects {\\n  background-color: var(--background-light);\\n  color: var(--text-dark);\\n  text-align: center;\\n}\\n\\n.sectionTitle {\\n  font-size: clamp(2em, 4vw, 3.5em);\\n  margin-bottom: 40px;\\n  color: var(--primary-color);\\n  position: relative;\\n}\\n\\n.sectionTitle::after {\\ncontent: '';\\n  position: absolute;\\n  bottom: -10px;\\n  left: 50%;\\n  transform: translateX(-50%);\\n  width: 80px;\\nheight: 4px;\\n  background-color: var(--accent-color);\\n  border-radius: 2px;\\n}\\n\\n.projectsGrid {\\n  display: grid;\\n  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));\\n  gap: 40px;\\n  margin-top: 50px;\\n}\\n\\n.projectCard {\\n  background-color: #fff;\\n  border-radius: 10px;\\n  box-shadow: 0 8px 20px rgba(0, 0, 0,0.1);\\n  overflow: hidden;\\n  display: flex;\\n  flex-direction: column;\\n  transition: transform 0.3s ease, box-shadow 0.3s ease;\\n}\\n\\n.projectCard:hover {\\n  transform: translateY(-10px);\\n  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);\\n}\\n\\n.projectImage {\\n  width: 100%;\\n  height: 200px; /* Fixed height for consistent cards */\\n  object-fit: cover;\\n}\\n\\n.projectInfo {\\n  padding: 25px;\\n  text-align: left;\\n  flex-grow: 1;\\n  display: flex;\\n  flex-direction: column;\\n}\\n\\n.projectTitle{\\n  font-size: 1.8em;\\n  color: var(--primary-color);\\n  margin-bottom: 10px;\\n}\\n\\n.projectDescription {\\n  font-size: 1em;\\n  color: var(--text-dark);\\n  line-height: 1.6;\\n  margin-bottom: 15px;\\n  flex-grow: 1;\\n}\\n\\n.projectTech {\\n  margin-top: 15px;\\n  margin-bottom: 20px;\\n  display: flex;\\n  flex-wrap: wrap;\\n  gap: 8px;\\n}\\n\\n.techTag {\\n  background-color: var(--secondary-color);\\n  color: var(--text-light);\\n  padding: 6px 12px;\\n  border-radius:5px;\\n  font-size: 0.85em;\\n  font-weight: 500;\\n}\\n\\n.projectLinks {\\n  display: flex;\\n  gap: 15px;\\n  margin-top: auto; /* Push links to the bottom */\\n}\\n\\n.linkButton {\\n  display: inline-block;\\n  padding: 12px 20px;\\nbackground-color: var(--primary-color);\\n  color: var(--text-light);\\n  border-radius: 5px;\\n  font-weight: 600;\\n  transition: background-color 0.3s ease;\\n}\\n\\n.linkButton:hover {\\n  background-color: #0056b3;\\n  text-decoration: none;\\n}\\n\\n.repoButton {\\nbackground-color: var(--secondary-color);\\n}\\n\\n.repoButton:hover {\\n  background-color: #5a6268;\\n}\\n\\n/* Media Queries */\\n@media (max-width: 768px) {\\n  .projectsGrid {\\n    grid-template-columns: 1fr;\\n  }\\n}\\n\"\n    }\n  ]\n}\n```### 7. Contact Section (`src/components/Contact.jsx` & `src/components/Contact.module.css`)\n\n```json\n{\n  \"files\": [\n    {\n      \"path\": \"src/components/Contact.jsx\",\n      \"content\": \"import React from 'react';\\nimport styles from './Contact.module.css';\\n\\nconst Contact = () => {\\n  return (\\n<section id=\\\"contact\\\" className={styles.contact}>\\n      <div className={`${styles.contactContent} container`}>\\n        <h2 className={styles.sectionTitle}>Get In Touch</h2>\\n        <p className={styles.contactDescription}>\\n          I'm always open to new opportunities, collaborations, or just a friendly chat. Feel free to reach out!\\n        </p>\\n        <div className={styles.contactDetails}>\\n          <divclassName={styles.contactItem}>\\n            <i className={`fas fa-envelope ${styles.contactIcon}`}></i>\\n            <p><a href=\\\"mailto:your.email@example.com\\\">your.email@example.com</a></p>\\n          </div>\\n          <div className={styles.contactItem}>\\n            <i className={`fas fa-phone ${styles.contactIcon}`}></i>\\n            <p><a href=\\\"tel:+1234567890\\\">+1 (234) 567-890</a></p>\\n          </div>\\n          <div className={styles.contactItem}>\\n            <i className={`fabfa-linkedin ${styles.contactIcon}`}></i>\\n            <p><a href=\\\"https://linkedin.com/in/yourprofile\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">LinkedIn/yourprofile</a></p>\\n</div>\\n          <div className={styles.contactItem}>\\n            <i className={`fab fa-github ${styles.contactIcon}`}></i>\\n            <p><a href=\\\"https://github.com/yourusername\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">GitHub/yourusername</a></p>\\n          </div>\\n        </div>\\n        <p className={styles.copyright}>&copy; {new Date().getFullYear()} [Your Name]. All rights reserved.</p>\\n      </div>\\n    </section>\\n  );\\n};\\n\\nexport default Contact;\\n\"\n    },\n    {\n      \"path\": \"src/components/Contact.module.css\",\"content\": \"/* src/components/Contact.module.css */\\n.contact {\\n  background-color: var(--background-dark);\\n  color: var(--text-light);\\n  text-align:center;\\n}\\n\\n.sectionTitle {\\n  font-size: clamp(2em, 4vw, 3.5em);\\n  margin-bottom: 40px;\\n  color: var(--accent-color);\\n  position: relative;\\n}\\n\\n.sectionTitle::after {\\n  content: '';\\n  position: absolute;\\n  bottom: -10px;\\n  left:50%;\\n  transform: translateX(-50%);\\n  width: 80px;\\n  height: 4px;\\n  background-color: var(--primary-color);\\n  border-radius:2px;\\n}\\n\\n.contactDescription {\\n  max-width: 700px;\\n  margin: 0 auto 50px auto;\\n  font-size: 1.15em;\\n  line-height: 1.7;\\n  opacity: 0.9;\\n}\\n\\n.contactDetails {\\n  display: flex;\\n  flex-wrap: wrap;\\n  justify-content:center;\\n  gap: 30px;\\n  margin-bottom: 60px;\\n}\\n\\n.contactItem {\\n  display: flex;\\n  flex-direction: column;\\n  align-items:center;\\n  background-color: #333;\\n  padding: 25px 35px;\\n  border-radius: 10px;\\n  box-shadow: 0 5px15px rgba(0, 0, 0, 0.3);\\n  width: 280px;\\n  transition: transform 0.3s ease, background-color 0.3s ease;\\n}\\n\\n.contactItem:hover {\\n  transform: translateY(-5px);\\n  background-color: #444;\\n}\\n\\n.contactIcon {\\n  font-size:3em;\\n  color: var(--primary-color);\\n  margin-bottom: 20px;\\n}\\n\\n.contactItem p {\\n  font-size: 1.1em;\\n  margin:0;\\n}\\n\\n.contactItem a {\\n  color: var(--text-light);\\n  text-decoration: none;\\n  transition: color 0.3s ease;\\n}\\n\\n.contactItem a:hover {\\n  color: var(--accent-color);\\n  text-decoration: underline;\\n}\\n\\n.copyright {\\n  font-size: 0.9em;\\n  opacity: 0.7;\\n  margin-top: 40px;\\n}\\n\\n/* Media Queries */\\n@media (max-width: 768px) {\\n  .contactDetails {\\n    flex-direction: column;\\n    gap: 20px;\\n  }\\n  .contactItem {\\n    width: 90%;\\n    max-width: 350px;\\n  }\\n}\\n\"}\n  ]\n}\n```\n\n---\n\nAfter applying these changes and creating the new files, your portfolio will have a basic structure. Remember to replace placeholder text like `[Your Name]`, `[Your Profession]`,`your.email@example.com`, `https://linkedin.com/in/yourprofile`, and image URLs with your actual information and assets.\n\nTo ensure the Font Awesome icons display correctly (used in Skills and Contact sections), addthis line to the `<head>` of your `public/index.html` file:\n\n```html\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css\" integrity=\"sha512-...\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" />\n```\nYou can find the latest CDN link on the Font Awesome website.",
+        "model": "gemini:gemini-2.5-flash",
+        "timestamp": "1:53 AM"
+      },
+      {
+        "id": "91964c22e18d5db8",
+        "role": "user",
+        "content": "create a portfolio",
+        "model": "gpt-4o",
+        "timestamp": "1:56 AM"
+      },
+      {
+        "id": "9b20a518cfc77aee",
+        "role": "assistant",
+        "content": "All AI providers are currently unavailable. I captured your request. Please retry, or send a shorter/more specific prompt.\n[Provider diagnostics] openai stream failed: {\n    \"error\": {\n        \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: ttps://platform.openai.com/docs/guides/error-codes/api-errors.\",\n        \"type\": \"insufficient_quota\",\n        \"param\": null,\n        \"code\": \"insufficient_quota\"\n    }\n}\n | Gemini stream failed: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: tivelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 30.724484241s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"quotaMetric\": ivelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-2.5-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"30s\"\n      }\n    ]\n  }\n}\n | Anthropic stream failed: :\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011CZSKXgkFeLwH9EqAoLsM2\"} | openai stream failed: {\n    \"error\": {\n        \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: ttps://platform.openai.com/docs/guides/error-codes/api-errors.\",\n        \"type\": \"insufficient_quota\",\n        \"param\": null,\n        \"code\": \"insufficient_quota\"\n    }\n}\n | groq stream failed: {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"expired_api_key\"}}\n | perplexity stream failed: {\"error\":{\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information, visit exity.ai/settings/api.\",\"type\":\"insufficient_quota\",\"code\":401}}\n | All AI providers failed: You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors. | Gemini request failed: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: age.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: tivelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: tivelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\nPlease retry in 26.815717033s.. Attempted models: gemini-2.5-flash: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: tivelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 28.189974829s. | gemini-1.5-flash: models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods. | gemini-1.5-flash-latest: models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods. | gemini-1.5-pro: models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods. | gemini-pro: models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods. | gemini-2.5-pro: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: tivelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-pro\n* Quota exceeded for metric: tivelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-pro\n* Quota exceeded for metric: age.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-pro\n* Quota exceeded for metric: age.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-pro\nPlease retry in 27.153804945s. | gemini-2.0-flash: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: age.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: tivelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: tivelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\nPlease retry in 27.001494724s. | gemini-2.0-flash-001: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: age.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: tivelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: tivelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\nPlease retry in 26.815717033s. | Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. | Invalid API Key | You exceeded your current quota, please check your plan and billing details. For more information, visit https://www.perplexity.ai/settings/api.",
+        "model": "gemini:local-fallback",
+        "timestamp": "1:56 AM"
       }
     ],
     "86adccf4-b916-493f-bda7-0e3df5e8c05c": [],
     "d423877d-71fa-446f-a217-c7a4a39468ba": [],
     "f3928f11-61ba-4ec7-a046-af9f3fed25f0": [],
-    "f889c6dd-e4dd-4087-be81-8e5c5aa9b717": []
+    "f889c6dd-e4dd-4087-be81-8e5c5aa9b717": [],
+    "7883905c-699b-43d6-a4e7-5553193378ac": [
+      {
+        "id": "3789247974315359",
+        "role": "user",
+        "content": "Say hello in one sentence",
+        "model": "gpt-4o",
+        "timestamp": "1:50 AM"
+      },
+      {
+        "id": "667f4751925108bd",
+        "role": "assistant",
+        "content": "",
+        "model": "gemini:gemini-2.5-flash",
+        "timestamp": "1:50 AM"
+      },
+      {
+        "id": "3dffda64dbcb053f",
+        "role": "user",
+        "content": "Reply with exactly: Hello from AI",
+        "model": "gpt-4o",
+        "timestamp": "1:51 AM"
+      },
+      {
+        "id": "620f9e57a769aeb8",
+        "role": "assistant",
+        "content": "",
+        "model": "gemini:gemini-2.5-flash",
+        "timestamp": "1:51 AM"
+      },
+      {
+        "id": "c7a758776925d35e",
+        "role": "user",
+        "content": "Reply with exactly: Hello from AI",
+        "model": "gpt-4o",
+        "timestamp": "2:06 AM"
+      },
+      {
+        "id": "2af4efd2512e9bfb",
+        "role": "assistant",
+        "content": "All AI providers are currently unavailable. I captured your request. Please retry, or send a shorter/more specific prompt.\n[Provider diagnostics] openai stream failed: {\n    \"error\": {\n        \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: ttps://platform.openai.com/docs/guides/error-codes/api-errors.\",\n        \"type\": \"insufficient_quota\",\n        \"param\": null,\n        \"code\": \"insufficient_quota\"\n    }\n}\n | Gemini stream failed: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: tivelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\\nPlease retry in 51.800010045s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://ai.google.dev/gemini-api/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"quotaMetric\": ivelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"location\": \"global\",\n              \"model\": \"gemini-2.5-flash\"\n            },\n            \"quotaValue\": \"20\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"51s\"\n      }\n    ]\n  }\n}\n | Anthropic stream failed: :\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.\"},\"request_id\":\"req_011CZSLGMmSMG2GbGjcZAWoc\"} | openai stream failed: {\n    \"error\": {\n        \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: ttps://platform.openai.com/docs/guides/error-codes/api-errors.\",\n        \"type\": \"insufficient_quota\",\n        \"param\": null,\n        \"code\": \"insufficient_quota\"\n    }\n}\n | groq stream failed: {\"error\":{\"message\":\"Invalid API Key\",\"type\":\"invalid_request_error\",\"code\":\"expired_api_key\"}}\n | perplexity stream failed: {\"error\":{\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information, visit exity.ai/settings/api.\",\"type\":\"insufficient_quota\",\"code\":401}}\n | All AI providers failed: You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors. | Gemini request failed: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: age.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: tivelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: tivelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\nPlease retry in 46.079496731s.. Attempted models: gemini-2.5-flash: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: tivelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash\nPlease retry in 47.928064529s. | gemini-1.5-flash: models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods. | gemini-1.5-flash-latest: models/gemini-1.5-flash-latest is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods. | gemini-1.5-pro: models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods. | gemini-pro: models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods. | gemini-2.5-pro: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: age.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-pro\n* Quota exceeded for metric: tivelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-pro\n* Quota exceeded for metric: tivelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.5-pro\n* Quota exceeded for metric: age.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.5-pro\nPlease retry in 46.357693382s. | gemini-2.0-flash: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: tivelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: tivelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: age.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\nPlease retry in 46.199409238s. | gemini-2.0-flash-001: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: age.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: tivelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\n* Quota exceeded for metric: tivelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash\nPlease retry in 46.079496731s. | Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. | Invalid API Key | You exceeded your current quota, please check your plan and billing details. For more information, visit https://www.perplexity.ai/settings/api.",
+        "model": "gemini:local-fallback",
+        "timestamp": "2:06 AM"
+      }
+    ],
+    "6437f0bd-9bef-4b98-bf7d-f4e753b95759": []
   },
   "authTokens": {
     "e2f48f4fa1764a9eb3018199452d3cbe398983e197c041f5a27e4560eceefa73": "17d8a8d3-5adb-4ffd-ae79-193db1ada441",
@@ -664,7 +951,12 @@
     "54f04804f33e46839ece2a838f03a6bd7c7071ba1b114760b7901ed2d5b7f9eb": "86adccf4-b916-493f-bda7-0e3df5e8c05c",
     "1d781b5404d04d25a760452424fdddc19af5b428c5624ca2b2087eac65685163": "d423877d-71fa-446f-a217-c7a4a39468ba",
     "12d20de2a0264bb4a049d3cf40d0416dd37f14e6628d410093725a57b284074e": "f3928f11-61ba-4ec7-a046-af9f3fed25f0",
-    "29fb16856300469b86f9e5427e421dd0d0d025dc55814853b4bac247cda6cb6c": "e24653c1-6bd7-406e-91af-57bd44279b39"
+    "29fb16856300469b86f9e5427e421dd0d0d025dc55814853b4bac247cda6cb6c": "e24653c1-6bd7-406e-91af-57bd44279b39",
+    "e0e1c44e444540f0a5bcb08132393a69ab447d81d31f44dfa4f45ae124652f56": "e24653c1-6bd7-406e-91af-57bd44279b39",
+    "3fd8f4942e244134bf6fbd6ad407a86f089479f05720430ebe8b4b0d53b9c54a": "e24653c1-6bd7-406e-91af-57bd44279b39",
+    "374eff48a98d407e9b5089600de49c07682a8a75f36f4729a3a89f1aa76a2a75": "7883905c-699b-43d6-a4e7-5553193378ac",
+    "9a268a9de89b42b7a0f806148813fc5d82a594a1a8f6419e9b2165d2fd26da67": "7883905c-699b-43d6-a4e7-5553193378ac",
+    "530dd84f4a0946a5a96c91db0d4c96ede2558929c0a6496aa72328e2b036c4dc": "6437f0bd-9bef-4b98-bf7d-f4e753b95759"
   },
   "projects": [
     {
@@ -2392,6 +2684,411 @@
       },
       "createdAt": "2026-03-24T21:10:49.779Z",
       "updatedAt": "2026-03-24T21:10:51.426Z"
+    },
+    {
+      "id": "8d1c9d82-b94b-4a1a-872c-88fcf2bfb0f4",
+      "userId": "e24653c1-6bd7-406e-91af-57bd44279b39",
+      "name": "Untitled Project",
+      "files": {
+        "src/App.tsx": {
+          "content": "import { BrowserRouter, Routes, Route } from 'react-router-dom';\nimport Home from './pages/Home';\nimport About from './pages/About';\nimport Navbar from './components/Navbar';\n\nexport default function App() {\n  return (\n    <BrowserRouter>\n      <div className=\"min-h-screen bg-slate-950 text-white\">\n        <Navbar />\n        <Routes>\n          <Route path=\"/\" element={<Home />} />\n          <Route path=\"/about\" element={<About />} />\n        </Routes>\n      </div>\n    </BrowserRouter>\n  );\n}",
+          "language": "typescript"
+        },
+        "src/components/Hero.tsx": {
+          "content": "import { motion } from 'framer-motion';\nimport { ArrowRight, Sparkles } from 'lucide-react';\n\nexport default function Hero() {\n  return (\n    <section className=\"relative py-32 overflow-hidden\">\n      <div className=\"absolute inset-0 bg-linear-to-b from-primary/10 to-transparent\" />\n      \n      <div className=\"container mx-auto px-4 relative z-10\">\n        <motion.div\n          initial={{ opacity: 0, y: 30 }}\n          animate={{ opacity: 1, y: 0 }}\n          transition={{ duration: 0.8 }}\n          className=\"text-center max-w-4xl mx-auto\"\n        >\n          <div className=\"inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 mb-8\">\n            <Sparkles className=\"w-4 h-4 text-primary\" />\n            <span className=\"text-sm font-medium\">Now in Beta</span>\n          </div>\n\n          <h1 className=\"text-6xl md:text-8xl font-bold tracking-tight mb-8\">\n            Build Faster.\n            <br />\n            <span className=\"text-transparent bg-clip-text bg-linear-to-r from-orange-400 to-amber-300\">\n              Ship Smarter.\n            </span>\n          </h1>\n          \n          <p className=\"text-xl text-muted-foreground mb-12 max-w-2xl mx-auto\">\n            The next-generation platform for building \n            modern web applications with AI assistance.\n          </p>\n\n          <div className=\"flex items-center justify-center gap-4\">\n            <button className=\"px-8 py-4 bg-primary text-white rounded-xl font-semibold hover:bg-primary/90 transition-colors flex items-center gap-2\">\n              Get Started\n              <ArrowRight className=\"w-5 h-5\" />\n            </button>\n          </div>\n        </motion.div>\n      </div>\n    </section>\n  );\n}",
+          "language": "typescript"
+        },
+        "src/components/Navbar.tsx": {
+          "content": "import { useState } from 'react';\nimport { Menu, X, Sparkles } from 'lucide-react';\n\nexport default function Navbar() {\n  const [isOpen, setIsOpen] = useState(false);\n\n  return (\n    <header className=\"sticky top-0 z-50 backdrop-blur-xl border-b border-white/10\">\n      <div className=\"container mx-auto px-4 h-16 flex items-center justify-between\">\n        <div className=\"flex items-center gap-2\">\n          <Sparkles className=\"w-5 h-5 text-primary\" />\n          <span className=\"font-bold text-lg\">MyApp</span>\n        </div>\n\n        <nav className=\"hidden md:flex items-center gap-8\">\n          <a href=\"#\" className=\"text-sm hover:text-primary transition-colors\">Features</a>\n          <a href=\"#\" className=\"text-sm hover:text-primary transition-colors\">Pricing</a>\n          <a href=\"#\" className=\"text-sm hover:text-primary transition-colors\">Docs</a>\n        </nav>\n\n        <button className=\"px-4 py-2 bg-primary rounded-lg text-sm font-medium\">\n          Sign Up\n        </button>\n      </div>\n    </header>\n  );\n}",
+          "language": "typescript"
+        },
+        "src/pages/Home.tsx": {
+          "content": "import Hero from '../components/Hero';\n\nexport default function Home() {\n  return (\n    <main>\n      <Hero />\n    </main>\n  );\n}",
+          "language": "typescript"
+        },
+        "src/main.tsx": {
+          "content": "import React from 'react';\nimport ReactDOM from 'react-dom/client';\nimport App from './App';\nimport './index.css';\n\nReactDOM.createRoot(document.getElementById('root')!).render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>\n);",
+          "language": "typescript"
+        },
+        "src/index.css": {
+          "content": "@import \"tailwindcss\";\n\n:root {\n  --background: 240 10% 4%;\n  --foreground: 20 10% 98%;\n  --primary: 25 80% 60%;\n  --primary-foreground: 210 40% 98%;\n  --card: 240 10% 6%;\n  --card-foreground: 20 10% 98%;\n  --muted: 240 5% 15%;\n  --muted-foreground: 240 5% 65%;\n  --border: 240 5% 15%;\n}\n\nbody {\n  font-family: 'Inter', sans-serif;\n  background: hsl(var(--background));\n  color: hsl(var(--foreground));\n  margin: 0;\n}",
+          "language": "css"
+        },
+        "package.json": {
+          "content": "{\n  \"name\": \"my-project\",\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"tsc && vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\",\n    \"react-dom\": \"^19.0.0\",\n    \"react-router-dom\": \"^7.0.0\",\n    \"framer-motion\": \"^12.0.0\",\n    \"lucide-react\": \"^0.450.0\"\n  },\n  \"devDependencies\": {\n    \"@types/react\": \"^19.0.0\",\n    \"@vitejs/plugin-react\": \"^4.3.0\",\n    \"tailwindcss\": \"^4.0.0\",\n    \"typescript\": \"^5.6.0\",\n    \"vite\": \"^6.0.0\"\n  }\n}",
+          "language": "json"
+        },
+        "vite.config.ts": {
+          "content": "import { defineConfig } from 'vite';\nimport react from '@vitejs/plugin-react';\nimport path from 'path';\n\nexport default defineConfig({\n  plugins: [react()],\n  resolve: {\n    alias: {\n      '@': path.resolve(__dirname, './src'),\n    },\n  },\n  server: {\n    port: 3000,\n    open: true,\n  },\n});",
+          "language": "typescript"
+        },
+        "tsconfig.json": {
+          "content": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2020\",\n    \"module\": \"ESNext\",\n    \"lib\": [\"ES2020\", \"DOM\", \"DOM.Iterable\"],\n    \"jsx\": \"react-jsx\",\n    \"strict\": true,\n    \"moduleResolution\": \"bundler\",\n    \"baseUrl\": \".\",\n    \"paths\": {\n      \"@/*\": [\"./src/*\"]\n    }\n  },\n  \"include\": [\"src\"]\n}",
+          "language": "json"
+        },
+        "README.md": {
+          "content": "# My Project\n\nA modern web application built with React, TypeScript, and Tailwind CSS.\n\n## Getting Started\n\n```bash\nnpm install\nnpm run dev\n```\n",
+          "language": "markdown"
+        },
+        "cloned-site/index.html": {
+          "content": "<!-- Cloned from: https://in.bookmyshow.com/ by Synapse Builder -->\n<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!--<![endif]-->\n<head>\n  <base href=\"https://in.bookmyshow.com/\">\n<title>Attention Required! | Cloudflare</title>\n<meta charset=\"UTF-8\" />\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n<meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\" />\n<meta name=\"robots\" content=\"noindex, nofollow\" />\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\" />\n<link rel=\"stylesheet\" id=\"cf_styles-css\" href=\"/cdn-cgi/styles/cf.errors.css\" />\n<!--[if lt IE 9]><link rel=\"stylesheet\" id='cf_styles-ie-css' href=\"/cdn-cgi/styles/cf.errors.ie.css\" /><![endif]-->\n<style>body{margin:0;padding:0}</style>\n\n\n<!--[if gte IE 10]><!-->\n<!-- script removed -->\n<!--<![endif]-->\n\n\n</head>\n<body>\n  <div id=\"cf-wrapper\">\n    <div class=\"cf-alert cf-alert-error cf-cookie-error\" id=\"cookie-alert\" data-translate=\"enable_cookies\">Please enable cookies.</div>\n    <div id=\"cf-error-details\" class=\"cf-error-details-wrapper\">\n      <div class=\"cf-wrapper cf-header cf-error-overview\">\n        <h1 data-translate=\"block_headline\">Sorry, you have been blocked</h1>\n        <h2 class=\"cf-subheadline\"><span data-translate=\"unable_to_access\">You are unable to access</span> bookmyshow.com</h2>\n      </div><!-- /.header -->\n\n      <div class=\"cf-section cf-highlight\">\n        <div class=\"cf-wrapper\">\n          <div class=\"cf-screenshot-container cf-screenshot-full\">\n            \n              <span class=\"cf-no-screenshot error\"></span>\n            \n          </div>\n        </div>\n      </div><!-- /.captcha-container -->\n\n      <div class=\"cf-section cf-wrapper\">\n        <div class=\"cf-columns two\">\n          <div class=\"cf-column\">\n            <h2 data-translate=\"blocked_why_headline\">Why have I been blocked?</h2>\n\n            <p data-translate=\"blocked_why_detail\">This website is using a security service to protect itself from online attacks. The action you just performed triggered the security solution. There are several actions that could trigger this block including submitting a certain word or phrase, a SQL command or malformed data.</p>\n          </div>\n\n          <div class=\"cf-column\">\n            <h2 data-translate=\"blocked_resolve_headline\">What can I do to resolve this?</h2>\n\n            <p data-translate=\"blocked_resolve_detail\">You can email the site owner to let them know you were blocked. Please include what you were doing when this page came up and the Cloudflare Ray ID found at the bottom of this page.</p>\n          </div>\n        </div>\n      </div><!-- /.section -->\n\n      <div class=\"cf-error-footer cf-wrapper w-240 lg:w-full py-10 sm:py-4 sm:px-8 mx-auto text-center sm:text-left border-solid border-0 border-t border-gray-300\">\n  <p class=\"text-13\">\n    <span class=\"cf-footer-item sm:block sm:mb-1\">Cloudflare Ray ID: <strong class=\"font-semibold\">9e27c4301ddee0d6</strong></span>\n    <span class=\"cf-footer-separator sm:hidden\">&bull;</span>\n    <span id=\"cf-footer-item-ip\" class=\"cf-footer-item hidden sm:block sm:mb-1\">\n      Your IP:\n      <button type=\"button\" id=\"cf-footer-ip-reveal\" class=\"cf-footer-ip-reveal-btn\">Click to reveal</button>\n      <span class=\"hidden\" id=\"cf-footer-ip\">45.61.185.154</span>\n      <span class=\"cf-footer-separator sm:hidden\">&bull;</span>\n    </span>\n    <span class=\"cf-footer-item sm:block sm:mb-1\"><span>Performance &amp; security by</span> <a rel=\"noopener noreferrer\" href=\"https://www.cloudflare.com/5xx-error-landing\" id=\"brand_link\" target=\"_blank\">Cloudflare</a></span>\n    \n  </p>\n  <!-- script removed -->\n</div><!-- /.error-footer -->\n\n\n    </div><!-- /#cf-error-details -->\n  </div><!-- /#cf-wrapper -->\n\n  <!-- script removed -->\n\n<!-- script removed --></body>\n</html>",
+          "language": "html"
+        }
+      },
+      "createdAt": "2026-03-26T17:00:16.730Z",
+      "updatedAt": "2026-03-26T17:10:03.019Z"
+    },
+    {
+      "id": "24390e8d-dc19-4327-ac58-c81583a1a7c1",
+      "userId": "e24653c1-6bd7-406e-91af-57bd44279b39",
+      "name": "Untitled Project",
+      "files": {
+        "src/App.tsx": {
+          "language": "typescript",
+          "content": "import { BrowserRouter, Routes, Route } from 'react-router-dom';\nimport Home from './pages/Home';\nimport About from './pages/About';\nimport Navbar from './components/Navbar';\n\nexport default function App() {\n  return (\n    <BrowserRouter>\n      <div className=\"min-h-screen bg-slate-950 text-white\">\n        <Navbar />\n        <Routes>\n          <Route path=\"/\" element={<Home />} />\n          <Route path=\"/about\" element={<About />} />\n        </Routes>\n      </div>\n    </BrowserRouter>\n  );\n}"
+        },
+        "src/components/Hero.tsx": {
+          "language": "typescript",
+          "content": "import { motion } from 'framer-motion';\nimport { ArrowRight, Sparkles } from 'lucide-react';\n\nexport default function Hero() {\n  return (\n    <section className=\"relative py-32 overflow-hidden\">\n      <div className=\"absolute inset-0 bg-linear-to-b from-primary/10 to-transparent\" />\n      \n      <div className=\"container mx-auto px-4 relative z-10\">\n        <motion.div\n          initial={{ opacity: 0, y: 30 }}\n          animate={{ opacity: 1, y: 0 }}\n          transition={{ duration: 0.8 }}\n          className=\"text-center max-w-4xl mx-auto\"\n        >\n          <div className=\"inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 mb-8\">\n            <Sparkles className=\"w-4 h-4 text-primary\" />\n            <span className=\"text-sm font-medium\">Now in Beta</span>\n          </div>\n\n          <h1 className=\"text-6xl md:text-8xl font-bold tracking-tight mb-8\">\n            Build Faster.\n            <br />\n            <span className=\"text-transparent bg-clip-text bg-linear-to-r from-orange-400 to-amber-300\">\n              Ship Smarter.\n            </span>\n          </h1>\n          \n          <p className=\"text-xl text-muted-foreground mb-12 max-w-2xl mx-auto\">\n            The next-generation platform for building \n            modern web applications with AI assistance.\n          </p>\n\n          <div className=\"flex items-center justify-center gap-4\">\n            <button className=\"px-8 py-4 bg-primary text-white rounded-xl font-semibold hover:bg-primary/90 transition-colors flex items-center gap-2\">\n              Get Started\n              <ArrowRight className=\"w-5 h-5\" />\n            </button>\n          </div>\n        </motion.div>\n      </div>\n    </section>\n  );\n}"
+        },
+        "src/components/Navbar.tsx": {
+          "language": "typescript",
+          "content": "import { useState } from 'react';\nimport { Menu, X, Sparkles } from 'lucide-react';\n\nexport default function Navbar() {\n  const [isOpen, setIsOpen] = useState(false);\n\n  return (\n    <header className=\"sticky top-0 z-50 backdrop-blur-xl border-b border-white/10\">\n      <div className=\"container mx-auto px-4 h-16 flex items-center justify-between\">\n        <div className=\"flex items-center gap-2\">\n          <Sparkles className=\"w-5 h-5 text-primary\" />\n          <span className=\"font-bold text-lg\">MyApp</span>\n        </div>\n\n        <nav className=\"hidden md:flex items-center gap-8\">\n          <a href=\"#\" className=\"text-sm hover:text-primary transition-colors\">Features</a>\n          <a href=\"#\" className=\"text-sm hover:text-primary transition-colors\">Pricing</a>\n          <a href=\"#\" className=\"text-sm hover:text-primary transition-colors\">Docs</a>\n        </nav>\n\n        <button className=\"px-4 py-2 bg-primary rounded-lg text-sm font-medium\">\n          Sign Up\n        </button>\n      </div>\n    </header>\n  );\n}"
+        },
+        "src/pages/Home.tsx": {
+          "language": "typescript",
+          "content": "import Hero from '../components/Hero';\n\nexport default function Home() {\n  return (\n    <main>\n      <Hero />\n    </main>\n  );\n}"
+        },
+        "src/main.tsx": {
+          "language": "typescript",
+          "content": "import React from 'react';\nimport ReactDOM from 'react-dom/client';\nimport App from './App';\nimport './index.css';\n\nReactDOM.createRoot(document.getElementById('root')!).render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>\n);"
+        },
+        "src/index.css": {
+          "language": "css",
+          "content": "@import \"tailwindcss\";\n\n:root {\n  --background: 240 10% 4%;\n  --foreground: 20 10% 98%;\n  --primary: 25 80% 60%;\n  --primary-foreground: 210 40% 98%;\n  --card: 240 10% 6%;\n  --card-foreground: 20 10% 98%;\n  --muted: 240 5% 15%;\n  --muted-foreground: 240 5% 65%;\n  --border: 240 5% 15%;\n}\n\nbody {\n  font-family: 'Inter', sans-serif;\n  background: hsl(var(--background));\n  color: hsl(var(--foreground));\n  margin: 0;\n}"
+        },
+        "package.json": {
+          "language": "json",
+          "content": "{\n  \"name\": \"my-project\",\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"tsc && vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\",\n    \"react-dom\": \"^19.0.0\",\n    \"react-router-dom\": \"^7.0.0\",\n    \"framer-motion\": \"^12.0.0\",\n    \"lucide-react\": \"^0.450.0\"\n  },\n  \"devDependencies\": {\n    \"@types/react\": \"^19.0.0\",\n    \"@vitejs/plugin-react\": \"^4.3.0\",\n    \"tailwindcss\": \"^4.0.0\",\n    \"typescript\": \"^5.6.0\",\n    \"vite\": \"^6.0.0\"\n  }\n}"
+        },
+        "vite.config.ts": {
+          "language": "typescript",
+          "content": "import { defineConfig } from 'vite';\nimport react from '@vitejs/plugin-react';\nimport path from 'path';\n\nexport default defineConfig({\n  plugins: [react()],\n  resolve: {\n    alias: {\n      '@': path.resolve(__dirname, './src'),\n    },\n  },\n  server: {\n    port: 3000,\n    open: true,\n  },\n});"
+        },
+        "tsconfig.json": {
+          "language": "json",
+          "content": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2020\",\n    \"module\": \"ESNext\",\n    \"lib\": [\"ES2020\", \"DOM\", \"DOM.Iterable\"],\n    \"jsx\": \"react-jsx\",\n    \"strict\": true,\n    \"moduleResolution\": \"bundler\",\n    \"baseUrl\": \".\",\n    \"paths\": {\n      \"@/*\": [\"./src/*\"]\n    }\n  },\n  \"include\": [\"src\"]\n}"
+        },
+        "README.md": {
+          "language": "markdown",
+          "content": "# My Project\n\nA modern web application built with React, TypeScript, and Tailwind CSS.\n\n## Getting Started\n\n```bash\nnpm install\nnpm run dev\n```\n"
+        }
+      },
+      "createdAt": "2026-03-26T19:10:11.207Z",
+      "updatedAt": "2026-03-26T19:10:11.207Z"
+    },
+    {
+      "id": "c1143cdb-be33-4bd7-8ff2-64d4f71becf7",
+      "userId": "e24653c1-6bd7-406e-91af-57bd44279b39",
+      "name": "Untitled Project",
+      "files": {
+        "src/App.tsx": {
+          "language": "typescript",
+          "content": "import { BrowserRouter, Routes, Route } from 'react-router-dom';\nimport Home from './pages/Home';\nimport About from './pages/About';\nimport Navbar from './components/Navbar';\n\nexport default function App() {\n  return (\n    <BrowserRouter>\n      <div className=\"min-h-screen bg-slate-950 text-white\">\n        <Navbar />\n        <Routes>\n          <Route path=\"/\" element={<Home />} />\n          <Route path=\"/about\" element={<About />} />\n        </Routes>\n      </div>\n    </BrowserRouter>\n  );\n}"
+        },
+        "src/components/Hero.tsx": {
+          "language": "typescript",
+          "content": "import { motion } from 'framer-motion';\nimport { ArrowRight, Sparkles } from 'lucide-react';\n\nexport default function Hero() {\n  return (\n    <section className=\"relative py-32 overflow-hidden\">\n      <div className=\"absolute inset-0 bg-linear-to-b from-primary/10 to-transparent\" />\n      \n      <div className=\"container mx-auto px-4 relative z-10\">\n        <motion.div\n          initial={{ opacity: 0, y: 30 }}\n          animate={{ opacity: 1, y: 0 }}\n          transition={{ duration: 0.8 }}\n          className=\"text-center max-w-4xl mx-auto\"\n        >\n          <div className=\"inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 mb-8\">\n            <Sparkles className=\"w-4 h-4 text-primary\" />\n            <span className=\"text-sm font-medium\">Now in Beta</span>\n          </div>\n\n          <h1 className=\"text-6xl md:text-8xl font-bold tracking-tight mb-8\">\n            Build Faster.\n            <br />\n            <span className=\"text-transparent bg-clip-text bg-linear-to-r from-orange-400 to-amber-300\">\n              Ship Smarter.\n            </span>\n          </h1>\n          \n          <p className=\"text-xl text-muted-foreground mb-12 max-w-2xl mx-auto\">\n            The next-generation platform for building \n            modern web applications with AI assistance.\n          </p>\n\n          <div className=\"flex items-center justify-center gap-4\">\n            <button className=\"px-8 py-4 bg-primary text-white rounded-xl font-semibold hover:bg-primary/90 transition-colors flex items-center gap-2\">\n              Get Started\n              <ArrowRight className=\"w-5 h-5\" />\n            </button>\n          </div>\n        </motion.div>\n      </div>\n    </section>\n  );\n}"
+        },
+        "src/components/Navbar.tsx": {
+          "language": "typescript",
+          "content": "import { useState } from 'react';\nimport { Menu, X, Sparkles } from 'lucide-react';\n\nexport default function Navbar() {\n  const [isOpen, setIsOpen] = useState(false);\n\n  return (\n    <header className=\"sticky top-0 z-50 backdrop-blur-xl border-b border-white/10\">\n      <div className=\"container mx-auto px-4 h-16 flex items-center justify-between\">\n        <div className=\"flex items-center gap-2\">\n          <Sparkles className=\"w-5 h-5 text-primary\" />\n          <span className=\"font-bold text-lg\">MyApp</span>\n        </div>\n\n        <nav className=\"hidden md:flex items-center gap-8\">\n          <a href=\"#\" className=\"text-sm hover:text-primary transition-colors\">Features</a>\n          <a href=\"#\" className=\"text-sm hover:text-primary transition-colors\">Pricing</a>\n          <a href=\"#\" className=\"text-sm hover:text-primary transition-colors\">Docs</a>\n        </nav>\n\n        <button className=\"px-4 py-2 bg-primary rounded-lg text-sm font-medium\">\n          Sign Up\n        </button>\n      </div>\n    </header>\n  );\n}"
+        },
+        "src/pages/Home.tsx": {
+          "language": "typescript",
+          "content": "import Hero from '../components/Hero';\n\nexport default function Home() {\n  return (\n    <main>\n      <Hero />\n    </main>\n  );\n}"
+        },
+        "src/main.tsx": {
+          "language": "typescript",
+          "content": "import React from 'react';\nimport ReactDOM from 'react-dom/client';\nimport App from './App';\nimport './index.css';\n\nReactDOM.createRoot(document.getElementById('root')!).render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>\n);"
+        },
+        "src/index.css": {
+          "language": "css",
+          "content": "@import \"tailwindcss\";\n\n:root {\n  --background: 240 10% 4%;\n  --foreground: 20 10% 98%;\n  --primary: 25 80% 60%;\n  --primary-foreground: 210 40% 98%;\n  --card: 240 10% 6%;\n  --card-foreground: 20 10% 98%;\n  --muted: 240 5% 15%;\n  --muted-foreground: 240 5% 65%;\n  --border: 240 5% 15%;\n}\n\nbody {\n  font-family: 'Inter', sans-serif;\n  background: hsl(var(--background));\n  color: hsl(var(--foreground));\n  margin: 0;\n}"
+        },
+        "package.json": {
+          "language": "json",
+          "content": "{\n  \"name\": \"my-project\",\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"tsc && vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\",\n    \"react-dom\": \"^19.0.0\",\n    \"react-router-dom\": \"^7.0.0\",\n    \"framer-motion\": \"^12.0.0\",\n    \"lucide-react\": \"^0.450.0\"\n  },\n  \"devDependencies\": {\n    \"@types/react\": \"^19.0.0\",\n    \"@vitejs/plugin-react\": \"^4.3.0\",\n    \"tailwindcss\": \"^4.0.0\",\n    \"typescript\": \"^5.6.0\",\n    \"vite\": \"^6.0.0\"\n  }\n}"
+        },
+        "vite.config.ts": {
+          "language": "typescript",
+          "content": "import { defineConfig } from 'vite';\nimport react from '@vitejs/plugin-react';\nimport path from 'path';\n\nexport default defineConfig({\n  plugins: [react()],\n  resolve: {\n    alias: {\n      '@': path.resolve(__dirname, './src'),\n    },\n  },\n  server: {\n    port: 3000,\n    open: true,\n  },\n});"
+        },
+        "tsconfig.json": {
+          "language": "json",
+          "content": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2020\",\n    \"module\": \"ESNext\",\n    \"lib\": [\"ES2020\", \"DOM\", \"DOM.Iterable\"],\n    \"jsx\": \"react-jsx\",\n    \"strict\": true,\n    \"moduleResolution\": \"bundler\",\n    \"baseUrl\": \".\",\n    \"paths\": {\n      \"@/*\": [\"./src/*\"]\n    }\n  },\n  \"include\": [\"src\"]\n}"
+        },
+        "README.md": {
+          "language": "markdown",
+          "content": "# My Project\n\nA modern web application built with React, TypeScript, and Tailwind CSS.\n\n## Getting Started\n\n```bash\nnpm install\nnpm run dev\n```\n"
+        }
+      },
+      "createdAt": "2026-03-26T19:10:32.703Z",
+      "updatedAt": "2026-03-26T19:10:32.703Z"
+    },
+    {
+      "id": "545c7033-12cc-494f-9e22-68350ebf5823",
+      "userId": "e24653c1-6bd7-406e-91af-57bd44279b39",
+      "name": "Untitled Project",
+      "files": {
+        "src/App.tsx": {
+          "content": "import { BrowserRouter, Routes, Route } from 'react-router-dom';\nimport Home from './pages/Home';\nimport About from './pages/About';\nimport Navbar from './components/Navbar';\n\nexport default function App() {\n  return (\n    <BrowserRouter>\n      <div className=\"min-h-screen bg-slate-950 text-white\">\n        <Navbar />\n        <Routes>\n          <Route path=\"/\" element={<Home />} />\n          <Route path=\"/about\" element={<About />} />\n        </Routes>\n      </div>\n    </BrowserRouter>\n  );\n}",
+          "language": "typescript"
+        },
+        "src/components/Hero.tsx": {
+          "content": "import { motion } from 'framer-motion';\nimport { ArrowRight, Sparkles } from 'lucide-react';\n\nexport default function Hero() {\n  return (\n    <section className=\"relative py-32 overflow-hidden\">\n      <div className=\"absolute inset-0 bg-linear-to-b from-primary/10 to-transparent\" />\n      \n      <div className=\"container mx-auto px-4 relative z-10\">\n        <motion.div\n          initial={{ opacity: 0, y: 30 }}\n          animate={{ opacity: 1, y: 0 }}\n          transition={{ duration: 0.8 }}\n          className=\"text-center max-w-4xl mx-auto\"\n        >\n          <div className=\"inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 mb-8\">\n            <Sparkles className=\"w-4 h-4 text-primary\" />\n            <span className=\"text-sm font-medium\">Now in Beta</span>\n          </div>\n\n          <h1 className=\"text-6xl md:text-8xl font-bold tracking-tight mb-8\">\n            Build Faster.\n            <br />\n            <span className=\"text-transparent bg-clip-text bg-linear-to-r from-orange-400 to-amber-300\">\n              Ship Smarter.\n            </span>\n          </h1>\n          \n          <p className=\"text-xl text-muted-foreground mb-12 max-w-2xl mx-auto\">\n            The next-generation platform for building \n            modern web applications with AI assistance.\n          </p>\n\n          <div className=\"flex items-center justify-center gap-4\">\n            <button className=\"px-8 py-4 bg-primary text-white rounded-xl font-semibold hover:bg-primary/90 transition-colors flex items-center gap-2\">\n              Get Started\n              <ArrowRight className=\"w-5 h-5\" />\n            </button>\n          </div>\n        </motion.div>\n      </div>\n    </section>\n  );\n}",
+          "language": "typescript"
+        },
+        "src/components/Navbar.tsx": {
+          "content": "import { useState } from 'react';\nimport { Menu, X, Sparkles } from 'lucide-react';\n\nexport default function Navbar() {\n  const [isOpen, setIsOpen] = useState(false);\n\n  return (\n    <header className=\"sticky top-0 z-50 backdrop-blur-xl border-b border-white/10\">\n      <div className=\"container mx-auto px-4 h-16 flex items-center justify-between\">\n        <div className=\"flex items-center gap-2\">\n          <Sparkles className=\"w-5 h-5 text-primary\" />\n          <span className=\"font-bold text-lg\">MyApp</span>\n        </div>\n\n        <nav className=\"hidden md:flex items-center gap-8\">\n          <a href=\"#\" className=\"text-sm hover:text-primary transition-colors\">Features</a>\n          <a href=\"#\" className=\"text-sm hover:text-primary transition-colors\">Pricing</a>\n          <a href=\"#\" className=\"text-sm hover:text-primary transition-colors\">Docs</a>\n        </nav>\n\n        <button className=\"px-4 py-2 bg-primary rounded-lg text-sm font-medium\">\n          Sign Up\n        </button>\n      </div>\n    </header>\n  );\n}",
+          "language": "typescript"
+        },
+        "src/pages/Home.tsx": {
+          "content": "import Hero from '../components/Hero';\n\nexport default function Home() {\n  return (\n    <main>\n      <Hero />\n    </main>\n  );\n}",
+          "language": "typescript"
+        },
+        "src/main.tsx": {
+          "content": "import React from 'react';\nimport ReactDOM from 'react-dom/client';\nimport App from './App';\nimport './index.css';\n\nReactDOM.createRoot(document.getElementById('root')!).render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>\n);",
+          "language": "typescript"
+        },
+        "src/index.css": {
+          "content": "@import \"tailwindcss\";\n\n:root {\n  --background: 240 10% 4%;\n  --foreground: 20 10% 98%;\n  --primary: 25 80% 60%;\n  --primary-foreground: 210 40% 98%;\n  --card: 240 10% 6%;\n  --card-foreground: 20 10% 98%;\n  --muted: 240 5% 15%;\n  --muted-foreground: 240 5% 65%;\n  --border: 240 5% 15%;\n}\n\nbody {\n  font-family: 'Inter', sans-serif;\n  background: hsl(var(--background));\n  color: hsl(var(--foreground));\n  margin: 0;\n}",
+          "language": "css"
+        },
+        "package.json": {
+          "content": "{\n  \"name\": \"my-project\",\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"tsc && vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\",\n    \"react-dom\": \"^19.0.0\",\n    \"react-router-dom\": \"^7.0.0\",\n    \"framer-motion\": \"^12.0.0\",\n    \"lucide-react\": \"^0.450.0\"\n  },\n  \"devDependencies\": {\n    \"@types/react\": \"^19.0.0\",\n    \"@vitejs/plugin-react\": \"^4.3.0\",\n    \"tailwindcss\": \"^4.0.0\",\n    \"typescript\": \"^5.6.0\",\n    \"vite\": \"^6.0.0\"\n  }\n}",
+          "language": "json"
+        },
+        "vite.config.ts": {
+          "content": "import { defineConfig } from 'vite';\nimport react from '@vitejs/plugin-react';\nimport path from 'path';\n\nexport default defineConfig({\n  plugins: [react()],\n  resolve: {\n    alias: {\n      '@': path.resolve(__dirname, './src'),\n    },\n  },\n  server: {\n    port: 3000,\n    open: true,\n  },\n});",
+          "language": "typescript"
+        },
+        "tsconfig.json": {
+          "content": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2020\",\n    \"module\": \"ESNext\",\n    \"lib\": [\"ES2020\", \"DOM\", \"DOM.Iterable\"],\n    \"jsx\": \"react-jsx\",\n    \"strict\": true,\n    \"moduleResolution\": \"bundler\",\n    \"baseUrl\": \".\",\n    \"paths\": {\n      \"@/*\": [\"./src/*\"]\n    }\n  },\n  \"include\": [\"src\"]\n}",
+          "language": "json"
+        },
+        "README.md": {
+          "content": "# My Project\n\nA modern web application built with React, TypeScript, and Tailwind CSS.\n\n## Getting Started\n\n```bash\nnpm install\nnpm run dev\n```\n",
+          "language": "markdown"
+        },
+        "screenshot-clone.html": {
+          "content": "",
+          "language": "html"
+        }
+      },
+      "createdAt": "2026-03-26T19:13:41.656Z",
+      "updatedAt": "2026-03-26T19:55:59.287Z"
+    },
+    {
+      "id": "0c08334d-3de5-4578-94a6-1b8ebeac7df0",
+      "userId": "e24653c1-6bd7-406e-91af-57bd44279b39",
+      "name": "Untitled Project",
+      "files": {
+        "src/App.tsx": {
+          "language": "typescript",
+          "content": "import { BrowserRouter, Routes, Route } from 'react-router-dom';\nimport Home from './pages/Home';\nimport About from './pages/About';\nimport Navbar from './components/Navbar';\n\nexport default function App() {\n  return (\n    <BrowserRouter>\n      <div className=\"min-h-screen bg-slate-950 text-white\">\n        <Navbar />\n        <Routes>\n          <Route path=\"/\" element={<Home />} />\n          <Route path=\"/about\" element={<About />} />\n        </Routes>\n      </div>\n    </BrowserRouter>\n  );\n}"
+        },
+        "src/components/Hero.tsx": {
+          "language": "typescript",
+          "content": "import { motion } from 'framer-motion';\nimport { ArrowRight, Sparkles } from 'lucide-react';\n\nexport default function Hero() {\n  return (\n    <section className=\"relative py-32 overflow-hidden\">\n      <div className=\"absolute inset-0 bg-linear-to-b from-primary/10 to-transparent\" />\n      \n      <div className=\"container mx-auto px-4 relative z-10\">\n        <motion.div\n          initial={{ opacity: 0, y: 30 }}\n          animate={{ opacity: 1, y: 0 }}\n          transition={{ duration: 0.8 }}\n          className=\"text-center max-w-4xl mx-auto\"\n        >\n          <div className=\"inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 mb-8\">\n            <Sparkles className=\"w-4 h-4 text-primary\" />\n            <span className=\"text-sm font-medium\">Now in Beta</span>\n          </div>\n\n          <h1 className=\"text-6xl md:text-8xl font-bold tracking-tight mb-8\">\n            Build Faster.\n            <br />\n            <span className=\"text-transparent bg-clip-text bg-linear-to-r from-orange-400 to-amber-300\">\n              Ship Smarter.\n            </span>\n          </h1>\n          \n          <p className=\"text-xl text-muted-foreground mb-12 max-w-2xl mx-auto\">\n            The next-generation platform for building \n            modern web applications with AI assistance.\n          </p>\n\n          <div className=\"flex items-center justify-center gap-4\">\n            <button className=\"px-8 py-4 bg-primary text-white rounded-xl font-semibold hover:bg-primary/90 transition-colors flex items-center gap-2\">\n              Get Started\n              <ArrowRight className=\"w-5 h-5\" />\n            </button>\n          </div>\n        </motion.div>\n      </div>\n    </section>\n  );\n}"
+        },
+        "src/components/Navbar.tsx": {
+          "language": "typescript",
+          "content": "import { useState } from 'react';\nimport { Menu, X, Sparkles } from 'lucide-react';\n\nexport default function Navbar() {\n  const [isOpen, setIsOpen] = useState(false);\n\n  return (\n    <header className=\"sticky top-0 z-50 backdrop-blur-xl border-b border-white/10\">\n      <div className=\"container mx-auto px-4 h-16 flex items-center justify-between\">\n        <div className=\"flex items-center gap-2\">\n          <Sparkles className=\"w-5 h-5 text-primary\" />\n          <span className=\"font-bold text-lg\">MyApp</span>\n        </div>\n\n        <nav className=\"hidden md:flex items-center gap-8\">\n          <a href=\"#\" className=\"text-sm hover:text-primary transition-colors\">Features</a>\n          <a href=\"#\" className=\"text-sm hover:text-primary transition-colors\">Pricing</a>\n          <a href=\"#\" className=\"text-sm hover:text-primary transition-colors\">Docs</a>\n        </nav>\n\n        <button className=\"px-4 py-2 bg-primary rounded-lg text-sm font-medium\">\n          Sign Up\n        </button>\n      </div>\n    </header>\n  );\n}"
+        },
+        "src/pages/Home.tsx": {
+          "language": "typescript",
+          "content": "import Hero from '../components/Hero';\n\nexport default function Home() {\n  return (\n    <main>\n      <Hero />\n    </main>\n  );\n}"
+        },
+        "src/main.tsx": {
+          "language": "typescript",
+          "content": "import React from 'react';\nimport ReactDOM from 'react-dom/client';\nimport App from './App';\nimport './index.css';\n\nReactDOM.createRoot(document.getElementById('root')!).render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>\n);"
+        },
+        "src/index.css": {
+          "language": "css",
+          "content": "@import \"tailwindcss\";\n\n:root {\n  --background: 240 10% 4%;\n  --foreground: 20 10% 98%;\n  --primary: 25 80% 60%;\n  --primary-foreground: 210 40% 98%;\n  --card: 240 10% 6%;\n  --card-foreground: 20 10% 98%;\n  --muted: 240 5% 15%;\n  --muted-foreground: 240 5% 65%;\n  --border: 240 5% 15%;\n}\n\nbody {\n  font-family: 'Inter', sans-serif;\n  background: hsl(var(--background));\n  color: hsl(var(--foreground));\n  margin: 0;\n}"
+        },
+        "package.json": {
+          "language": "json",
+          "content": "{\n  \"name\": \"my-project\",\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"tsc && vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\",\n    \"react-dom\": \"^19.0.0\",\n    \"react-router-dom\": \"^7.0.0\",\n    \"framer-motion\": \"^12.0.0\",\n    \"lucide-react\": \"^0.450.0\"\n  },\n  \"devDependencies\": {\n    \"@types/react\": \"^19.0.0\",\n    \"@vitejs/plugin-react\": \"^4.3.0\",\n    \"tailwindcss\": \"^4.0.0\",\n    \"typescript\": \"^5.6.0\",\n    \"vite\": \"^6.0.0\"\n  }\n}"
+        },
+        "vite.config.ts": {
+          "language": "typescript",
+          "content": "import { defineConfig } from 'vite';\nimport react from '@vitejs/plugin-react';\nimport path from 'path';\n\nexport default defineConfig({\n  plugins: [react()],\n  resolve: {\n    alias: {\n      '@': path.resolve(__dirname, './src'),\n    },\n  },\n  server: {\n    port: 3000,\n    open: true,\n  },\n});"
+        },
+        "tsconfig.json": {
+          "language": "json",
+          "content": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2020\",\n    \"module\": \"ESNext\",\n    \"lib\": [\"ES2020\", \"DOM\", \"DOM.Iterable\"],\n    \"jsx\": \"react-jsx\",\n    \"strict\": true,\n    \"moduleResolution\": \"bundler\",\n    \"baseUrl\": \".\",\n    \"paths\": {\n      \"@/*\": [\"./src/*\"]\n    }\n  },\n  \"include\": [\"src\"]\n}"
+        },
+        "README.md": {
+          "language": "markdown",
+          "content": "# My Project\n\nA modern web application built with React, TypeScript, and Tailwind CSS.\n\n## Getting Started\n\n```bash\nnpm install\nnpm run dev\n```\n"
+        }
+      },
+      "createdAt": "2026-03-26T19:13:57.805Z",
+      "updatedAt": "2026-03-26T19:13:57.805Z"
+    },
+    {
+      "id": "62b7ee88-7753-4300-b110-59e3075e5add",
+      "userId": "e24653c1-6bd7-406e-91af-57bd44279b39",
+      "name": "Untitled Project",
+      "files": {
+        "src/App.tsx": {
+          "language": "typescript",
+          "content": "import { BrowserRouter, Routes, Route } from 'react-router-dom';\nimport Home from './pages/Home';\nimport About from './pages/About';\nimport Navbar from './components/Navbar';\n\nexport default function App() {\n  return (\n    <BrowserRouter>\n      <div className=\"min-h-screen bg-slate-950 text-white\">\n        <Navbar />\n        <Routes>\n          <Route path=\"/\" element={<Home />} />\n          <Route path=\"/about\" element={<About />} />\n        </Routes>\n      </div>\n    </BrowserRouter>\n  );\n}"
+        },
+        "src/components/Hero.tsx": {
+          "language": "typescript",
+          "content": "import { motion } from 'framer-motion';\nimport { ArrowRight, Sparkles } from 'lucide-react';\n\nexport default function Hero() {\n  return (\n    <section className=\"relative py-32 overflow-hidden\">\n      <div className=\"absolute inset-0 bg-linear-to-b from-primary/10 to-transparent\" />\n      \n      <div className=\"container mx-auto px-4 relative z-10\">\n        <motion.div\n          initial={{ opacity: 0, y: 30 }}\n          animate={{ opacity: 1, y: 0 }}\n          transition={{ duration: 0.8 }}\n          className=\"text-center max-w-4xl mx-auto\"\n        >\n          <div className=\"inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 mb-8\">\n            <Sparkles className=\"w-4 h-4 text-primary\" />\n            <span className=\"text-sm font-medium\">Now in Beta</span>\n          </div>\n\n          <h1 className=\"text-6xl md:text-8xl font-bold tracking-tight mb-8\">\n            Build Faster.\n            <br />\n            <span className=\"text-transparent bg-clip-text bg-linear-to-r from-orange-400 to-amber-300\">\n              Ship Smarter.\n            </span>\n          </h1>\n          \n          <p className=\"text-xl text-muted-foreground mb-12 max-w-2xl mx-auto\">\n            The next-generation platform for building \n            modern web applications with AI assistance.\n          </p>\n\n          <div className=\"flex items-center justify-center gap-4\">\n            <button className=\"px-8 py-4 bg-primary text-white rounded-xl font-semibold hover:bg-primary/90 transition-colors flex items-center gap-2\">\n              Get Started\n              <ArrowRight className=\"w-5 h-5\" />\n            </button>\n          </div>\n        </motion.div>\n      </div>\n    </section>\n  );\n}"
+        },
+        "src/components/Navbar.tsx": {
+          "language": "typescript",
+          "content": "import { useState } from 'react';\nimport { Menu, X, Sparkles } from 'lucide-react';\n\nexport default function Navbar() {\n  const [isOpen, setIsOpen] = useState(false);\n\n  return (\n    <header className=\"sticky top-0 z-50 backdrop-blur-xl border-b border-white/10\">\n      <div className=\"container mx-auto px-4 h-16 flex items-center justify-between\">\n        <div className=\"flex items-center gap-2\">\n          <Sparkles className=\"w-5 h-5 text-primary\" />\n          <span className=\"font-bold text-lg\">MyApp</span>\n        </div>\n\n        <nav className=\"hidden md:flex items-center gap-8\">\n          <a href=\"#\" className=\"text-sm hover:text-primary transition-colors\">Features</a>\n          <a href=\"#\" className=\"text-sm hover:text-primary transition-colors\">Pricing</a>\n          <a href=\"#\" className=\"text-sm hover:text-primary transition-colors\">Docs</a>\n        </nav>\n\n        <button className=\"px-4 py-2 bg-primary rounded-lg text-sm font-medium\">\n          Sign Up\n        </button>\n      </div>\n    </header>\n  );\n}"
+        },
+        "src/pages/Home.tsx": {
+          "language": "typescript",
+          "content": "import Hero from '../components/Hero';\n\nexport default function Home() {\n  return (\n    <main>\n      <Hero />\n    </main>\n  );\n}"
+        },
+        "src/main.tsx": {
+          "language": "typescript",
+          "content": "import React from 'react';\nimport ReactDOM from 'react-dom/client';\nimport App from './App';\nimport './index.css';\n\nReactDOM.createRoot(document.getElementById('root')!).render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>\n);"
+        },
+        "src/index.css": {
+          "language": "css",
+          "content": "@import \"tailwindcss\";\n\n:root {\n  --background: 240 10% 4%;\n  --foreground: 20 10% 98%;\n  --primary: 25 80% 60%;\n  --primary-foreground: 210 40% 98%;\n  --card: 240 10% 6%;\n  --card-foreground: 20 10% 98%;\n  --muted: 240 5% 15%;\n  --muted-foreground: 240 5% 65%;\n  --border: 240 5% 15%;\n}\n\nbody {\n  font-family: 'Inter', sans-serif;\n  background: hsl(var(--background));\n  color: hsl(var(--foreground));\n  margin: 0;\n}"
+        },
+        "package.json": {
+          "language": "json",
+          "content": "{\n  \"name\": \"my-project\",\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"tsc && vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\",\n    \"react-dom\": \"^19.0.0\",\n    \"react-router-dom\": \"^7.0.0\",\n    \"framer-motion\": \"^12.0.0\",\n    \"lucide-react\": \"^0.450.0\"\n  },\n  \"devDependencies\": {\n    \"@types/react\": \"^19.0.0\",\n    \"@vitejs/plugin-react\": \"^4.3.0\",\n    \"tailwindcss\": \"^4.0.0\",\n    \"typescript\": \"^5.6.0\",\n    \"vite\": \"^6.0.0\"\n  }\n}"
+        },
+        "vite.config.ts": {
+          "language": "typescript",
+          "content": "import { defineConfig } from 'vite';\nimport react from '@vitejs/plugin-react';\nimport path from 'path';\n\nexport default defineConfig({\n  plugins: [react()],\n  resolve: {\n    alias: {\n      '@': path.resolve(__dirname, './src'),\n    },\n  },\n  server: {\n    port: 3000,\n    open: true,\n  },\n});"
+        },
+        "tsconfig.json": {
+          "language": "json",
+          "content": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2020\",\n    \"module\": \"ESNext\",\n    \"lib\": [\"ES2020\", \"DOM\", \"DOM.Iterable\"],\n    \"jsx\": \"react-jsx\",\n    \"strict\": true,\n    \"moduleResolution\": \"bundler\",\n    \"baseUrl\": \".\",\n    \"paths\": {\n      \"@/*\": [\"./src/*\"]\n    }\n  },\n  \"include\": [\"src\"]\n}"
+        },
+        "README.md": {
+          "language": "markdown",
+          "content": "# My Project\n\nA modern web application built with React, TypeScript, and Tailwind CSS.\n\n## Getting Started\n\n```bash\nnpm install\nnpm run dev\n```\n"
+        }
+      },
+      "createdAt": "2026-03-26T19:18:06.135Z",
+      "updatedAt": "2026-03-26T19:18:06.135Z"
+    },
+    {
+      "id": "757028a0-17d1-4f54-bcd6-7e838bd25f3b",
+      "userId": "e24653c1-6bd7-406e-91af-57bd44279b39",
+      "name": "Untitled Project",
+      "files": {
+        "src/App.tsx": {
+          "content": ".module.css` stylesheet.\n\nFirst, let's update `Hero.jsx` to include the subtitle and image, and structure the content for better styling.\n\n```json\n{\n  \"files\": [\n    {\"path\": \"src/components/Hero.jsx\",\n      \"content\": \"import React from 'react';\\nimport styles from './Hero.module.css';\\n\\nconst Hero = () => {\\n  return (\\n    <section className={styles.hero}>\\n      <div className={styles.heroContent}>\\n        <div className={styles.heroText}>\\n          <h1>Welcome to Our Website</h1>\\n          <p className={styles.subtitle}>Discover amazing things with us and explore new possibilities.</p>\\n          <button className={styles.heroButton}>Learn More</button>\\n        </div>\\n        <img src=\\\"https://via.placeholder.com/450/fff?text=Hero+Illustration\\\" alt=\\\"Hero Illustration\\\" className={styles.heroImage} />\\n      </div>\\n    </section>\\n  );\\n};\\n\\nexport default Hero;\\n\"\n    }\n  ]\n}\n```\n\nNext, apply the styling changes in `Hero.module.css` to implement the background image, centering, responsiveness, and styles for the new elements.\n\n```diff--- a/src/components/Hero.module.css\n+++ b/src/components/Hero.module.css\n@@ -1,18 +1,78 @@\n /* src/components/Hero.module.css */\n .hero {\n-  background-color: #f0f0f0;\n-  padding: 100px 0;\n-  text-align: center;\n+  background-image: url('https://via.placeholder.com/1920x1080/007bff/e0f2f7?text=Your+Background+Image'); /* Example background image */\n+background-size: cover;\n+  background-position: center;\n+  background-repeat: no-repeat;\n+  color: white; /* Text color for contrast with background */\n+  min-height; /* Horizontally center heroContent */\n+  padding: 20px; /* Add some padding around the section */\n }\n \n .heroContent {\n-  max-width: 960px;\n+max-width: 1200px; /* Wider content area */\n   margin: 0 auto;\n+  display: flex;\n+  flex-direction: row; /* Default side-by-side */+  align-items: center; /* Vertically align items in heroContent */\n+  justify-content: space-around; /* Distribute space between text and image */\n+  gap: 40px;/* Space between text and image */\n+  width: 100%; /* Ensure it takes full width within max-width */\n }\n \n-.heroContent h1 {\n-  font-size: 3em;\n+.heroText {\n+  flex: 1; /* Allow text block to grow */\n+  text-align: left; /* Align text within its container */\n+}\n+\n+.heroText h1{\n+  font-size: 4em; /* Larger heading */\n   margin-bottom: 20px;\n+  line-height: 1.1;\n+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4); /* Add text shadow for readability */\n+}\n+\n+.subtitle {\n+  font-size: 1.5em;\n+  margin-bottom: 30px;\n+  opacity: 0.9;\n+  text-shadow: 1px 1px 3px rgba(0, 0, 0,0.3); /* Add text shadow */\n+}\n+\n+.heroButton {\n+  background-color: #ffc107; /* Accent color for button */\n+  color: #333;+  padding: 15px 30px;\n+  border: none;\n+  border-radius: 5px;\n+  font-size: 1.1em;\n+  cursor: pointer;\n+  transition: background-color 0.3s ease, transform 0.2s ease;\n+}\n+\n+.heroButton:hover {\n+  background-color: #e0a800;\n+  transform: translateY(-2px); /* Slight lift on hover */\n+}\n+\n+.heroImage {\n+  max-width: 500px; /* Max width for the image */\n+height: auto;\n+  border-radius: 10px; /* Slightly rounded corners for the image */\n+  box-shadow: 0 10px 20px rgba(0, 0,0, 0.3); /* Subtle shadow */\n+}\n+\n+/* --- Responsive Styles --- */\n+@media (max-width: 992px) {\n+  .heroText h1 {+    font-size: 3em;\n+  }\n+  .subtitle {\n+    font-size: 1.2em;\n+  }\n+  .heroContent {\n+    flex-direction: column; /* Stack elements vertically on smaller screens */\n+    text-align: center; /* Center text when stacked */\n+    gap: 30px;\n+  }\n+  .heroImage{\n+    max-width: 80%; /* Smaller image on smaller screens */\n+  }\n+}\n+\n+@media (max-width: 576px) {\n+  .heroText h1 {\n+    font-size: 2.2em;\n+  }\n+  .subtitle {\n+    font-size: 1em;\n+  }\n+  .heroButton{\n+    padding: 12px 25px;\n+    font-size: 1em;\n+  }\n+  .hero {\n+    padding: 15px;\n+, such as font, box-sizing, and body background.\n\n```json\n{\n  \"files\": [\n    {\n      \"path\": \"src/index.css\",\n      \"content\": \"/* src/index.css*/\\n\\n:root {\\n  --primary-color: #007bff;\\n  --secondary-color: #6c757d;\\n  --accent-color: #ffc107;\\n  --background-dark: #222;\\n  --background-light: #f8f9fa;\\n  --text-light: #fff;\\n  --text-dark: #343a40;\\n  --section-padding: 80px 20px;\\n}\\n\\n* {\\n  box-sizing: border-box;\\n  margin: 0;\\n  padding: 0;\\n}\\n\\nhtml {\\n  scroll-behavior: smooth;\\n}\\n\\nbody {\\n  font-family: 'Montserrat', sans-serif;\\n  line-height: 1.6;\\n  color: var(--text-dark);\\n  background-color: var(--background-light);\\n}\\n\\nh1, h2, h3, h4, h5, h6 {\\n  font-family: 'Poppins', sans-serif;\\n  margin-bottom: 0.5em;\\n  color: var(--text-dark);\\n}\\n\\np {\\n  margin-bottom: 1em;\\n}\\n\\na {\\n  text-decoration: none;\\n  color: var(--primary-color);\\n}\\n\\na:hover {\\n  text-decoration: underline;\\n}\\n\\nimg {\\n  max-width: 100%;\\n  height: auto;\\n}\\n\\nsection {\\n  padding: var(--section-padding);\\n}\\n\\n.container {\\n  max-width: 1200px;\\n  margin: 0```json\n{\n  \"files\": [\n    {\n      \"path\": \"src/App.jsx\",\n      \"content\": \"import React from 'react';\\nimport Hero from './components/Hero';\\nimportAbout from './components/About';\\nimport Skills from './components/Skills';\\nimport Projects from './components/Projects';\\nimport Contact from './components/Contact';\\n\\nfunction App() {\\n  return (\\n    <div className=\\\"App\\\">\\n      <Hero />\\n      <About />\\n      <Skills />\\n      <Projects />\\n      <Contact />\\n    </div>\\n  );\\n}\\n\\nexportadapt your existing Hero to be more portfolio-specific, including a profile image.\n\n```diff\n--- a/src/components/Hero.jsx\n+++ b/src/components/Hero.jsx\n@@ -4,11 +4,11 @@\n const Hero = () => {\n   return (\n     <section className={styles.hero}>\n-      <div className={styles.heroContent}>\n-        <div className={styles.heroText}>\n-          <h1>Welcome to Our Website</h1>\n-          <p className={styles.subtitle}>Discover amazing things with us and explore new possibilities.</p>\n-          <button className={styles.heroButton}>Learn More</button>\n+      <div className={`${styles.heroContent} container`}>\n+        <div className={styles.heroText}>\n+          <h1 className={styles.heroTitle}>Hi, I'm[Your Name]</h1>\n+          <p className={styles.subtitle}>A Passionate [Your Profession] specializing in building amazing web experiences.</p>\n+          <button className={styles.heroButton}>View My Work</button></div>\n         <img src=\"https://via.placeholder.com/450/fff?text=Hero+Illustration\" alt=\"Hero Illustration\" className={styles.heroImage} />\n       </div>\n```\n\n```diff\n--- a/src/components/Hero.module.css\n+++ b/src/components/Hero.module.css\n@@ -4,7 +4,7 @@\n .hero {\n   background-image:url('https://via.placeholder.com/1920x1080/007bff/e0f2f7?text=Your+Background+Image'); /* Example background image */\n background-size: cover;\n-  background-position: center;\n+  background-position: center center;\n   background-repeat: no-repeat;\n   color: white; /* Text color for contrast with background */-side */+  align-items: center; /* Vertically align items in heroContent */\n   justify-content: space-around; /* Distribute space between text and image */\n   gap: 40px;/* Spacebetween text and image */\n-  width: 100%; /* Ensure it takes full width within max-width */\n+  text-align: left; /* Default text alignment */\n }\n \n .heroText {flex: 1; /* Allow text block to grow */\n   text-align: left; /* Align text within its container */\n }\n \n-.heroText h1{\n-  font-size: 4em;/* Larger heading */\n+.heroTitle{\n+  font-size: clamp(2.5em, 6vw, 4.5em); /* Responsive font size */\n   margin-bottom: 20px;line-height: 1.1;\n   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4); /* Add text shadow for readability */\n@@-35,7 +35,7 @@\n .subtitle {\n   font-size: 1.5em;\n   margin-bottom: 30px;\n-  opacity: 0.9;\n+opacity: 0.95;\n   text-shadow: 1px 1px 3px rgba(0, 0, 0,0.3); /* Add text shadow */\n }@@ -58,26 +58,26 @@\n .heroImage {\n   max-width: 500px; /* Max width for the image */\n height: auto;\n-  border-radius: 10px; /* Slightly rounded corners for the image */\n+  border-radius: 50%; /* Make it a circle for a profile pic */\n   box-shadow: 0 10px 20px rgba(0, 0,0, 0.3); /* Subtle shadow */\n+  object-fit: cover; /* Ensure image covers the area */\n+  width: 250px; /* Specificwidth for circular image */\n+  height: 250px; /* Specific height for circular image */\n }\n \n /* --- Responsive Styles --- */\n @media (max-width: 992px) {\n-.heroText h1 {+    font-size: 3em;\n-  }\n-  .subtitle {\n-    font-size: 1.2em;\n-  }\n   .heroContent {flex-direction: column; /* Stack elements vertically on smaller screens */\n     text-align: center; /* Center text when stacked */\n     gap: 30px;\n   }\n   .heroImage{-    max-width: 80%; /* Smaller image on smaller screens */\n+    max-width: 200px; /* Smaller circular image */\n+    width: 200px;\n+height: 200px;\n   }\n }\n \n @media (max-width: 576px) {\n-  .heroText h1 {\n-    font-size: 2About.module.css`)\n\n```json\n{\n  \"files\": [\n    {\n      \"path\": \"src/components/About.jsx\",\n      \"content\": \"import React from 'react';\\nimport styles from './About.module.css';\\n\\nconst About = () => {\\n  return (\\n    <section id=\\\"about\\\" className={styles.about}>\\n      <div className={`${styles.aboutContent}container`}>\\n        <h2 className={styles.sectionTitle}>About Me</h2>\\n        <p className={styles.aboutText}>\\n          Hello! I'm [Your Name], a passionate [Your Profession] with aknack for creating engaging and user-friendly web experiences. With [X years] of experience in [Key Technologies/Areas], I love bringing ideas to life through clean, efficient, and scalable code.\\n        </p>\\n        <p className={styles.aboutText}>\\n          My journey in web development started with [brief origin story, e.g., a fascination with how websites work]. Since then, I've honed my skills in [mention a few key technologies,e.g., React, Node.js, JavaScript, CSS] and enjoy tackling new challenges. I believe in continuous learning and always strive to deliver high-quality solutions.\\n        </p>\\n        <p className={styles.aboutText}>\\n          When I'm not coding, you can find me [mention a hobby, e.g., hiking, reading sci-fi, playing guitar]. Feel free to connect with me and let's build something amazing together!\\n        </p>\\n      </div>\\n    </section>\\n  );\\n};\\n\\nexport default About;\\n\"\n    },\n    {\n      \"path\": \"src/components/About.module.css\",\"content\": \"/* src/components/About.module.css */\\n.about {\\n  background-color: var(--background-light);\\n  color: var(--text-dark);\\n  text-align: center;\\n}\\n\\n.aboutContent {\\n  display: flex;\\n  flex-direction: column;\\n  align-items: center;\\n}\\n\\n.sectionTitle {\\n  font-size: clamp(2em, 4vw, 3.5em);\\n  margin-bottom: 40px;\\n  color: var(--primary-color);\\n  position: relative;\\n}\\n\\n.sectionTitle::after{\\n  content: '';\\n  position: absolute;\\n  bottom: -10px;\\n  left: 50%;\\n  transform: translateX(-50%);\\n  width: 80px;\\n  height: 4px;\\n  background-color: var(--accent-color);\\n  border-radius: 2px;\\n}\\n\\n.aboutText {\\n  max-width: 800px;\\n  font-size: 1.15em;\\n  margin-bottom: 20px;\\n  line-height: 1.8;\\n}\\n\\n@media (max-width: 7components/Skills.jsx` & `src/components/Skills.module.css`)\n\n```json\n{\n  \"files\": [\n    {\n      \"path\": \"src/components/Skills.jsx\",\"content\": \"import React from 'react';\\nimport styles from './Skills.module.css';\\n\\nconst skillsList = [\\n  { name: 'HTML5', icon: 'fab fa-html5', category: 'Frontend' },\\n  { name: 'CSS3', icon: 'fab fa-css3-alt', category: 'Frontend' },\\n  { name: 'JavaScript', icon: 'fab fa-js-square', category: 'Frontend' },\\n  { name: 'React', icon: 'fab fa-react', category: 'Frontend' },\\n  { name: 'Vue.js', icon: 'fab fa-vuejs', category: 'Frontend' },\\n  { name: 'Node.js', icon: 'fab fa-node-js', category: 'Backend' },\\n  { name: 'Express.js', icon:'fas fa-server', category: 'Backend' },\\n  { name: 'Python', icon: 'fab fa-python', category: 'Backend' },\\n  { name: 'MongoDB', icon: 'fasfa-database', category: 'Database' },\\n  { name: 'SQL', icon: 'fas fa-database', category: 'Database' },\\n  { name: 'Git', icon: 'fab fa-git-alt', category: 'Tools' },\\n  { name: 'Figma', icon: 'fab fa-figma', category: 'Tools' },\\n  { name: 'Responsive Design', icon: 'fas fa-mobile-alt', category: 'Concepts' },\\n];\\n\\nconst Skills = () => {\\n  // For a more advanced portfolio, you might group skills by category\\n  const categories = [...new Set(skillsList.map(skill => skill.category))];\\n\\n  return (\\n    <section id=\\\"skills\\\" className={styles.skills}>\\n      <div className={`${styles.skillsContent} container`}>\\n<h2 className={styles.sectionTitle}>My Skills</h2>\\n        <div className={styles.skillsGrid}>\\n          {categories.map(category => (\\n            <div key={category} className={styles.skillCategory}>\\n              <h3 className={styles.categoryTitle}>{category}</h3>\\n              <div className={styles.categorySkills}>\\n                {skillsList.filter(skill => skill.category === category).map(skill => (\\n                  <div key={skill.name} className={styles.skillItem}>\\n                    {skill.icon && <i className={`${skill.icon} ${styles.skillIcon}`}></i>}\\n                    <span className={styles.skillName}>{skill.name}</span>\\n                  </div>\\n                ))}\\n              </div>\\n            </div>\\n          ))}\\n        </div>\\n      </div>\\n    </section>\\n  );\\n};\\n\\nexport defaultSkills;\\n\"\n    },\n    {\n      \"path\": \"src/components/Skills.module.css\",\n      \"content\": \"/* src/components/Skills.module.css */\\n.skills {\\n  background-color: var(--background-dark);\\n  color: var(--text-light);\\n  text-align: center;\\n}\\n\\n.sectionTitle {\\n  font-size: clamp(2em, 4vw, 3.5em);\\n  margin-bottom: 40px;\\n  color: var(--accent-color);\\n  position: relative;\\n}\\n\\n.sectionTitle::after {\\n  content: '';\\n  position: absolute;\\n  bottom: -10px;\\n  left: 50%;\\n  transform: translateX(-50%);\\n  width: 80px;\\n  height: 4px;\\n  background-color: var(--primary-color);\\n  border-radius: 2px;\\n}\\n\\n.skillsGrid {\\n  display: grid;\\ngrid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\\n  gap: 30px;\\n  margin-top: 50px;\\n}\\n\\n.skillCategory {\\n  background-color: #333;\\n  border-radius: 10px;\\n  padding: 30px;\\n  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);\\n  transition: transform 0.3s ease, box-shadow 0.3s ease;\\n}\\n\\n.skillCategory:hover {\\ntransform: translateY(-5px);\\n  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);\\n}\\n\\n.categoryTitle {\\n  font-size: 1.8em;\\n  color: var(--accent-color);\\n  margin-bottom: 25px;\\n}\\n\\n.categorySkills {\\n  display: flex;\\n  flex-wrap: wrap;\\n  justify-content: center;\\n  gap: 15px;\\n}\\n\\n.skillItem {\\n  display: flex;\\n  flex-direction: column;\\n  align-items: center;\\n  justify-content: center;\\n  padding: 15px;\\n  background-color: #444;\\n  border-radius: 8px;\\n  min-width:100px;\\n  color: var(--text-light);\\n  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);\\n  transition:background-color 0.2s ease;\\n}\\n\\n.skillItem:hover {\\n  background-color: var(--primary-color);\\n}\\n\\n.skillIcon {\\n  font-size:2.5em;\\n  margin-bottom: 10px;\\n  color: var(--accent-color);\\n}\\n\\n.skillItem:hover .skillIcon {\\n  color: var(--text-light);\\n}\\n\\n.skillName {\\n  font-size: 1em;\\n  font-weight: 500;\\n}\\n\\n/* Media Queries */\\n@media (max-width: 768px) {\\n  .skillsGrid {\\n    grid-template-columns: 1fr;\\n  }\\n  .skillCategory {\\n    padding: 20px;\\n  }\\n.categoryTitle {\\n    font-size: 1.5em;\\n  }\\n  .skillIcon {\\n    font-size: 2em;\\n  }\\n}\\n\"\n    }\n  ]sha512-...\" crossorigin=\"anonymous\" referrerpolicy=\"no-referrer\" />`\n\n### 6. Projects Section (`src/components/Projects.jsx` & `src/components/Projects.module.css`)\n\n```json{\n  \"files\": [\n    {\n      \"path\": \"src/components/Projects.jsx\",\n      \"content\": \"import React from 'react';\\nimport styles from './Projects.module.css';\\n\\nconst projectList = [\\n  {\\n    id: 1,\\n    title: 'Project Alpha',\\n    image: 'https://via.placeholder.com/400x250/007bff/fff?text=Project+Alpha',\\n    description: 'A responsive web application built with React and Node.js for managing tasks and deadlines.',\\n    technologies: ['React', 'Node.js', 'Express', 'MongoDB'],\\n    demoLink: '#',\\n    repoLink: '#'\\n  },\\n  {\\n    id: 2,\\n    title: 'Project Beta',\\n    image: 'https://via.placeholder.com/400x250/ffc107/333?text=Project+Beta',\\n    description: 'An e-commerce platform featuring secure payment integration and user authentication.',\\n    technologies:['Vue.js', 'Firebase', 'Stripe API', 'CSS Modules'],\\n    demoLink: '#',\\n    repoLink: '#'\\n  },\\n  {\\n    id: 3,\\n    title: 'Project Gamma',\\n    image: 'https://via.placeholder.com/400x250/28a745/fff?text=Project+Gamma',\\n    description: 'A data visualizationtool for analyzing public health metrics.',\\n    technologies: ['D3.js', 'Python', 'Flask', 'PostgreSQL'],\\n    demoLink: '#',\\n    repoLink: '#'\\n  }\\n];\\n\\nconst Projects = () => {\\n  return (\\n    <section id=\\\"projects\\\" className={styles.projects}>\\n      <div className={`${styles.projectsContent} container`}>\\n        <h2 className={styles.sectionTitle}>My Projects</h2>\\n        <div className={styles.projectsGrid}>\\n          {projectList.map(project => (\\n            <div key={project.id} className={styles.projectCard}>\\n              <img src={project.image} alt={project.title} className={styles.projectImage} />\\n              <div className={styles.projectInfo}>\\n                <h3 className={styles.projectTitle}>{project.title}</h3>\\n                <p className={styles.projectDescription}>{project.description}</p>\\n                <div className={styles.projectTech}>\\n                  {project.technologies.map(tech => (\\n                    <span key={tech} className={styles.techTag}>{tech}</span>\\n                  ))}\\n                </div>\\n                <div className={styles.projectLinks}>\\n                  <a href={project.demoLink} target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\" className={styles.linkButton}>Live Demo</a>\\n                  <a href={project.repoLink} target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\" className={`${styles.linkButton} ${styles.repoButton}`}>GitHub Repo</a>\\n                </div>\\n              </div>\\n            </div>\\n          ))}\\n        </div>\\n      </div>\\n    </section>\\n  );\\n};\\n\\nexport default Projects;\\n\"},\n    {\n      \"path\": \"src/components/Projects.module.css\",\n      \"content\": \"/* src/components/Projects.module.css */\\n.projects {\\n  background-color: var(--background-light);\\n  color: var(--text-dark);\\n  text-align: center;\\n}\\n\\n.sectionTitle {\\n  font-size: clamp(2em, 4vw, 3.5em);\\n  margin-bottom: 40px;\\n  color: var(--primary-color);\\n  position: relative;\\n}\\n\\n.sectionTitle::after {\\ncontent: '';\\n  position: absolute;\\n  bottom: -10px;\\n  left: 50%;\\n  transform: translateX(-50%);\\n  width: 80px;\\nheight: 4px;\\n  background-color: var(--accent-color);\\n  border-radius: 2px;\\n}\\n\\n.projectsGrid {\\n  display: grid;\\n  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));\\n  gap: 40px;\\n  margin-top: 50px;\\n}\\n\\n.projectCard {\\n  background-color: #fff;\\n  border-radius: 10px;\\n  box-shadow: 0 8px 20px rgba(0, 0, 0,0.1);\\n  overflow: hidden;\\n  display: flex;\\n  flex-direction: column;\\n  transition: transform 0.3s ease, box-shadow 0.3s ease;\\n}\\n\\n.projectCard:hover {\\n  transform: translateY(-10px);\\n  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);\\n}\\n\\n.projectImage {\\n  width: 100%;\\n  height: 200px; /* Fixed height for consistent cards */\\n  object-fit: cover;\\n}\\n\\n.projectInfo {\\n  padding: 25px;\\n  text-align: left;\\n  flex-grow: 1;\\n  display: flex;\\n  flex-direction: column;\\n}\\n\\n.projectTitle{\\n  font-size: 1.8em;\\n  color: var(--primary-color);\\n  margin-bottom: 10px;\\n}\\n\\n.projectDescription {\\n  font-size: 1em;\\n  color: var(--text-dark);\\n  line-height: 1.6;\\n  margin-bottom: 15px;\\n  flex-grow: 1;\\n}\\n\\n.projectTech {\\n  margin-top: 15px;\\n  margin-bottom: 20px;\\n  display: flex;\\n  flex-wrap: wrap;\\n  gap: 8px;\\n}\\n\\n.techTag {\\n  background-color: var(--secondary-color);\\n  color: var(--text-light);\\n  padding: 6px 12px;\\n  border-radius:5px;\\n  font-size: 0.85em;\\n  font-weight: 500;\\n}\\n\\n.projectLinks {\\n  display: flex;\\n  gap: 15px;\\n  margin-top: auto; /* Push links to the bottom */\\n}\\n\\n.linkButton {\\n  display: inline-block;\\n  padding: 12px 20px;\\nbackground-color: var(--primary-color);\\n  color: var(--text-light);\\n  border-radius: 5px;\\n  font-weight: 600;\\n  transition: background-color 0.3s ease;\\n}\\n\\n.linkButton:hover {\\n  background-color: #0056b3;\\n  text-decoration: none;\\n}\\n\\n.repoButton {\\nbackground-color: var(--secondary-color);\\n}\\n\\n.repoButton:hover {\\n  background-color: #5a6268;\\n}\\n\\n/* Media Queries */\\n@### 7. Contact Section (`src/components/Contact.jsx` & `src/components/Contact.module.css`)\n\n```json\n{\n  \"files\": [\n    {\n      \"path\": \"src/components/Contact.jsx\",\n      \"content\": \"import React from 'react';\\nimport styles from './Contact.module.css';\\n\\nconst Contact = () => {\\n  return (\\n<section id=\\\"contact\\\" className={styles.contact}>\\n      <div className={`${styles.contactContent} container`}>\\n        <h2 className={styles.sectionTitle}>Get In Touch</h2>\\n        <p className={styles.contactDescription}>\\n          I'm always open to new opportunities, collaborations, or just a friendly chat. Feel free to reach out!\\n        </p>\\n        <div className={styles.contactDetails}>\\n          <divclassName={styles.contactItem}>\\n            <i className={`fas fa-envelope ${styles.contactIcon}`}></i>\\n            <p><a href=\\\"mailto:your.email@example.com\\\">your.email@example.com</a></p>\\n          </div>\\n          <div className={styles.contactItem}>\\n            <i className={`fas fa-phone ${styles.contactIcon}`}></i>\\n            <p><a href=\\\"tel:+1234567890\\\">+1 (234) 567-890</a></p>\\n          </div>\\n          <div className={styles.contactItem}>\\n            <i className={`fabfa-linkedin ${styles.contactIcon}`}></i>\\n            <p><a href=\\\"https://linkedin.com/in/yourprofile\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">LinkedIn/yourprofile</a></p>\\n</div>\\n          <div className={styles.contactItem}>\\n            <i className={`fab fa-github ${styles.contactIcon}`}></i>\\n            <p><a href=\\\"https://github.com/yourusername\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">GitHub/yourusername</a></p>\\n          </div>\\n        </div>\\n        <p className={styles.copyright}>&copy; {new Date().getFullYear()} [Your Name]. All rights reserved.</p>\\n      </div>\\n    </section>\\n  );\\n};\\n\\nexport default Contact;\\n\"\n    },\n    {\n      \"path\": \"src/components/Contact.module.css\",\"content\": \"/* src/components/Contact.module.css */\\n.contact {\\n  background-color: var(--background-dark);\\n  color: var(--text-light);\\n  text-align:center;\\n}\\n\\n.sectionTitle {\\n  font-size: clamp(2em, 4vw, 3.5em);\\n  margin-bottom: 40px;\\n  color: var(--accent-color);\\n  position: relative;\\n}\\n\\n.sectionTitle::after {\\n  content: '';\\n  position: absolute;\\n  bottom: -10px;\\n  left:50%;\\n  transform: translateX(-50%);\\n  width: 80px;\\n  height: 4px;\\n  background-color: var(--primary-color);\\n  border-radius:2px;\\n}\\n\\n.contactDescription {\\n  max-width: 700px;\\n  margin: 0 auto 50px auto;\\n  font-size: 1.15em;\\n  line-height: 1.7;\\n  opacity: 0.9;\\n}\\n\\n.contactDetails {\\n  display: flex;\\n  flex-wrap: wrap;\\n  justify-content:center;\\n  gap: 30px;\\n  margin-bottom: 60px;\\n}\\n\\n.contactItem {\\n  display: flex;\\n  flex-direction: column;\\n  align-items:center;\\n  background-color: #333;\\n  padding: 25px 35px;\\n  border-radius: 10px;\\n  box-shadow: 0 5px15px rgba(0, 0, 0, 0.3);\\n  width: 280px;\\n  transition: transform 0.3s ease, background-color 0.3s ease;\\n}\\n\\n.contactItem:hover {\\n  transform: translateY(-5px);\\n  background-color: #444;\\n}\\n\\n.contactIcon {\\n  font-size:3em;\\n  color: var(--primary-color);\\n  margin-bottom: 20px;\\n}\\n\\n.contactItem p {\\n  font-size: 1.1em;\\n  margin:0;\\n}\\n\\n.contactItem a {\\n  color: var(--text-light);\\n  text-decoration: none;\\n  transition: color 0.3s ease;\\n}\\n\\n.contactItem a:hover {\\n  color: var(--accent-color);\\n  text-decoration: underline;\\n}\\n\\n.copyright {\\n  font-size: 0.9em;\\n  opacity: 0.7;\\n  margin-top: 40px;\\n}\\n\\n/* Media Queries */\\n@media (max-width: 768px) {\\n  .contactDetails {\\n    flex-direction: column;\\n    gap: 20px;\\n  }\\n  .contactItem {\\n    width: 90%;\\n    max-width: 350px;\\n  }\\n}\\n\"this line to the `<head>` of your `public/index.html` file:\n\n```html\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0import { BrowserRouter, Routes, Route } from 'react-router-dom';\nimport Home from './pages/Home';\nimport About from './pages/About';\nimport Navbar from './components/Navbar';\n\nexport default function App() {\n  return (\n    <BrowserRouter>\n      <div className=\"min-h-screen bg-slate-950 text-white\">\n        <Navbar />\n        <Routes>\n          <Route path=\"/\" element={<Home />} />\n          <Route path=\"/about\" element={<About />} />\n        </Routes>\n      </div>\n    </BrowserRouter>\n  );\n}",
+          "language": "typescript"
+        },
+        "src/components/Hero.tsx": {
+          "content": "import { motion } from 'framer-motion';\nimport { ArrowRight, Sparkles } from 'lucide-react';\n\nexport default function Hero() {\n  return (\n    <section className=\"relative py-32 overflow-hidden\">\n      <div className=\"absolute inset-0 bg-linear-to-b from-primary/10 to-transparent\" />\n      \n      <div className=\"container mx-auto px-4 relative z-10\">\n        <motion.div\n          initial={{ opacity: 0, y: 30 }}\n          animate={{ opacity: 1, y: 0 }}\n          transition={{ duration: 0.8 }}\n          className=\"text-center max-w-4xl mx-auto\"\n        >\n          <div className=\"inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 mb-8\">\n            <Sparkles className=\"w-4 h-4 text-primary\" />\n            <span className=\"text-sm font-medium\">Now in Beta</span>\n          </div>\n\n          <h1 className=\"text-6xl md:text-8xl font-bold tracking-tight mb-8\">\n            Build Faster.\n            <br />\n            <span className=\"text-transparent bg-clip-text bg-linear-to-r from-orange-400 to-amber-300\">\n              Ship Smarter.\n            </span>\n          </h1>\n          \n          <p className=\"text-xl text-muted-foreground mb-12 max-w-2xl mx-auto\">\n            The next-generation platform for building \n            modern web applications with AI assistance.\n          </p>\n\n          <div className=\"flex items-center justify-center gap-4\">\n            <button className=\"px-8 py-4 bg-primary text-white rounded-xl font-semibold hover:bg-primary/90 transition-colors flex items-center gap-2\">\n              Get Started\n              <ArrowRight className=\"w-5 h-5\" />\n            </button>\n          </div>\n        </motion.div>\n      </div>\n    </section>\n  );\n}",
+          "language": "typescript"
+        },
+        "src/components/Navbar.tsx": {
+          "content": "import { useState } from 'react';\nimport { Menu, X, Sparkles } from 'lucide-react';\n\nexport default function Navbar() {\n  const [isOpen, setIsOpen] = useState(false);\n\n  return (\n    <header className=\"sticky top-0 z-50 backdrop-blur-xl border-b border-white/10\">\n      <div className=\"container mx-auto px-4 h-16 flex items-center justify-between\">\n        <div className=\"flex items-center gap-2\">\n          <Sparkles className=\"w-5 h-5 text-primary\" />\n          <span className=\"font-bold text-lg\">MyApp</span>\n        </div>\n\n        <nav className=\"hidden md:flex items-center gap-8\">\n          <a href=\"#\" className=\"text-sm hover:text-primary transition-colors\">Features</a>\n          <a href=\"#\" className=\"text-sm hover:text-primary transition-colors\">Pricing</a>\n          <a href=\"#\" className=\"text-sm hover:text-primary transition-colors\">Docs</a>\n        </nav>\n\n        <button className=\"px-4 py-2 bg-primary rounded-lg text-sm font-medium\">\n          Sign Up\n        </button>\n      </div>\n    </header>\n  );\n}",
+          "language": "typescript"
+        },
+        "src/pages/Home.tsx": {
+          "content": "import Hero from '../components/Hero';\n\nexport default function Home() {\n  return (\n    <main>\n      <Hero />\n    </main>\n  );\n}",
+          "language": "typescript"
+        },
+        "src/main.tsx": {
+          "content": "import React from 'react';\nimport ReactDOM from 'react-dom/client';\nimport App from './App';\nimport './index.css';\n\nReactDOM.createRoot(document.getElementById('root')!).render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>\n);",
+          "language": "typescript"
+        },
+        "src/index.css": {
+          "content": "/* src/index.css*/\n\n:root {\n  --primary-color: #007bff;\n  --secondary-color: #6c757d;\n  --accent-color: #ffc107;\n  --background-dark: #222;\n  --background-light: #f8f9fa;\n  --text-light: #fff;\n  --text-dark: #343a40;\n  --section-padding: 80px 20px;\n}\n\n* {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0;\n}\n\nhtml {\n  scroll-behavior: smooth;\n}\n\nbody {\n  font-family: 'Montserrat', sans-serif;\n  line-height: 1.6;\n  color: var(--text-dark);\n  background-color: var(--background-light);\n}\n\nh1, h2, h3, h4, h5, h6 {\n  font-family: 'Poppins', sans-serif;\n  margin-bottom: 0.5em;\n  color: var(--text-dark);\n}\n\np {\n  margin-bottom: 1em;\n}\n\na {\n  text-decoration: none;\n  color: var(--primary-color);\n}\n\na:hover {\n  text-decoration: underline;\n}\n\nimg {\n  max-width: 100%;\n  height: auto;\n}\n\nsection {\n  padding: var(--section-padding);\n}\n\n.container {\n  max-width: 1200px;\n  margin: 0auto;\n  padding: 0 20px;\n}\n",
+          "language": "css"
+        },
+        "package.json": {
+          "content": "{\n  \"name\": \"my-project\",\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"tsc && vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\",\n    \"react-dom\": \"^19.0.0\",\n    \"react-router-dom\": \"^7.0.0\",\n    \"framer-motion\": \"^12.0.0\",\n    \"lucide-react\": \"^0.450.0\"\n  },\n  \"devDependencies\": {\n    \"@types/react\": \"^19.0.0\",\n    \"@vitejs/plugin-react\": \"^4.3.0\",\n    \"tailwindcss\": \"^4.0.0\",\n    \"typescript\": \"^5.6.0\",\n    \"vite\": \"^6.0.0\"\n  }\n}",
+          "language": "json"
+        },
+        "vite.config.ts": {
+          "content": "import { defineConfig } from 'vite';\nimport react from '@vitejs/plugin-react';\nimport path from 'path';\n\nexport default defineConfig({\n  plugins: [react()],\n  resolve: {\n    alias: {\n      '@': path.resolve(__dirname, './src'),\n    },\n  },\n  server: {\n    port: 3000,\n    open: true,\n  },\n});",
+          "language": "typescript"
+        },
+        "tsconfig.json": {
+          "content": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2020\",\n    \"module\": \"ESNext\",\n    \"lib\": [\"ES2020\", \"DOM\", \"DOM.Iterable\"],\n    \"jsx\": \"react-jsx\",\n    \"strict\": true,\n    \"moduleResolution\": \"bundler\",\n    \"baseUrl\": \".\",\n    \"paths\": {\n      \"@/*\": [\"./src/*\"]\n    }\n  },\n  \"include\": [\"src\"]\n}",
+          "language": "json"
+        },
+        "README.md": {
+          "content": "# My Project\n\nA modern web application built with React, TypeScript, and Tailwind CSS.\n\n## Getting Started\n\n```bash\nnpm install\nnpm run dev\n```\n",
+          "language": "markdown"
+        },
+        "screenshot-clone.html": {
+          "content": "",
+          "language": "html"
+        },
+        "src/App.jsx": {
+          "content": "import React from 'react';\nimport Hero from './components/Hero';\nimportAbout from './components/About';\nimport Skills from './components/Skills';\nimport Projects from './components/Projects';\nimport Contact from './components/Contact';\n\nfunction App() {\n  return (\n    <div className=\"App\">\n      <Hero />\n      <About />\n      <Skills />\n      <Projects />\n      <Contact />\n    </div>\n  );\n}\n\nexportdefault App;\n",
+          "language": "typescript"
+        },
+        "src/components/About.jsx": {
+          "content": "import React from 'react';\nimport styles from './About.module.css';\n\nconst About = () => {\n  return (\n    <section id=\"about\" className={styles.about}>\n      <div className={`${styles.aboutContent}container`}>\n        <h2 className={styles.sectionTitle}>About Me</h2>\n        <p className={styles.aboutText}>\n          Hello! I'm [Your Name], a passionate [Your Profession] with aknack for creating engaging and user-friendly web experiences. With [X years] of experience in [Key Technologies/Areas], I love bringing ideas to life through clean, efficient, and scalable code.\n        </p>\n        <p className={styles.aboutText}>\n          My journey in web development started with [brief origin story, e.g., a fascination with how websites work]. Since then, I've honed my skills in [mention a few key technologies,e.g., React, Node.js, JavaScript, CSS] and enjoy tackling new challenges. I believe in continuous learning and always strive to deliver high-quality solutions.\n        </p>\n        <p className={styles.aboutText}>\n          When I'm not coding, you can find me [mention a hobby, e.g., hiking, reading sci-fi, playing guitar]. Feel free to connect with me and let's build something amazing together!\n        </p>\n      </div>\n    </section>\n  );\n};\n\nexport default About;\n",
+          "language": "typescript"
+        },
+        "src/components/About.module.css": {
+          "content": "/* src/components/About.module.css */\n.about {\n  background-color: var(--background-light);\n  color: var(--text-dark);\n  text-align: center;\n}\n\n.aboutContent {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n}\n\n.sectionTitle {\n  font-size: clamp(2em, 4vw, 3.5em);\n  margin-bottom: 40px;\n  color: var(--primary-color);\n  position: relative;\n}\n\n.sectionTitle::after{\n  content: '';\n  position: absolute;\n  bottom: -10px;\n  left: 50%;\n  transform: translateX(-50%);\n  width: 80px;\n  height: 4px;\n  background-color: var(--accent-color);\n  border-radius: 2px;\n}\n\n.aboutText {\n  max-width: 800px;\n  font-size: 1.15em;\n  margin-bottom: 20px;\n  line-height: 1.8;\n}\n\n@media (max-width: 768px) {\n  .aboutText {\n    font-size: 1em;\n  }\n}\n",
+          "language": "css"
+        },
+        "src/components/Skills.jsx": {
+          "content": "import React from 'react';\nimport styles from './Skills.module.css';\n\nconst skillsList = [\n  { name: 'HTML5', icon: 'fab fa-html5', category: 'Frontend' },\n  { name: 'CSS3', icon: 'fab fa-css3-alt', category: 'Frontend' },\n  { name: 'JavaScript', icon: 'fab fa-js-square', category: 'Frontend' },\n  { name: 'React', icon: 'fab fa-react', category: 'Frontend' },\n  { name: 'Vue.js', icon: 'fab fa-vuejs', category: 'Frontend' },\n  { name: 'Node.js', icon: 'fab fa-node-js', category: 'Backend' },\n  { name: 'Express.js', icon:'fas fa-server', category: 'Backend' },\n  { name: 'Python', icon: 'fab fa-python', category: 'Backend' },\n  { name: 'MongoDB', icon: 'fasfa-database', category: 'Database' },\n  { name: 'SQL', icon: 'fas fa-database', category: 'Database' },\n  { name: 'Git', icon: 'fab fa-git-alt', category: 'Tools' },\n  { name: 'Figma', icon: 'fab fa-figma', category: 'Tools' },\n  { name: 'Responsive Design', icon: 'fas fa-mobile-alt', category: 'Concepts' },\n];\n\nconst Skills = () => {\n  // For a more advanced portfolio, you might group skills by category\n  const categories = [...new Set(skillsList.map(skill => skill.category))];\n\n  return (\n    <section id=\"skills\" className={styles.skills}>\n      <div className={`${styles.skillsContent} container`}>\n<h2 className={styles.sectionTitle}>My Skills</h2>\n        <div className={styles.skillsGrid}>\n          {categories.map(category => (\n            <div key={category} className={styles.skillCategory}>\n              <h3 className={styles.categoryTitle}>{category}</h3>\n              <div className={styles.categorySkills}>\n                {skillsList.filter(skill => skill.category === category).map(skill => (\n                  <div key={skill.name} className={styles.skillItem}>\n                    {skill.icon && <i className={`${skill.icon} ${styles.skillIcon}`}></i>}\n                    <span className={styles.skillName}>{skill.name}</span>\n                  </div>\n                ))}\n              </div>\n            </div>\n          ))}\n        </div>\n      </div>\n    </section>\n  );\n};\n\nexport defaultSkills;\n",
+          "language": "typescript"
+        },
+        "src/components/Skills.module.css": {
+          "content": "/* src/components/Skills.module.css */\n.skills {\n  background-color: var(--background-dark);\n  color: var(--text-light);\n  text-align: center;\n}\n\n.sectionTitle {\n  font-size: clamp(2em, 4vw, 3.5em);\n  margin-bottom: 40px;\n  color: var(--accent-color);\n  position: relative;\n}\n\n.sectionTitle::after {\n  content: '';\n  position: absolute;\n  bottom: -10px;\n  left: 50%;\n  transform: translateX(-50%);\n  width: 80px;\n  height: 4px;\n  background-color: var(--primary-color);\n  border-radius: 2px;\n}\n\n.skillsGrid {\n  display: grid;\ngrid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  gap: 30px;\n  margin-top: 50px;\n}\n\n.skillCategory {\n  background-color: #333;\n  border-radius: 10px;\n  padding: 30px;\n  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);\n  transition: transform 0.3s ease, box-shadow 0.3s ease;\n}\n\n.skillCategory:hover {\ntransform: translateY(-5px);\n  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);\n}\n\n.categoryTitle {\n  font-size: 1.8em;\n  color: var(--accent-color);\n  margin-bottom: 25px;\n}\n\n.categorySkills {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n  gap: 15px;\n}\n\n.skillItem {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  padding: 15px;\n  background-color: #444;\n  border-radius: 8px;\n  min-width:100px;\n  color: var(--text-light);\n  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);\n  transition:background-color 0.2s ease;\n}\n\n.skillItem:hover {\n  background-color: var(--primary-color);\n}\n\n.skillIcon {\n  font-size:2.5em;\n  margin-bottom: 10px;\n  color: var(--accent-color);\n}\n\n.skillItem:hover .skillIcon {\n  color: var(--text-light);\n}\n\n.skillName {\n  font-size: 1em;\n  font-weight: 500;\n}\n\n/* Media Queries */\n@media (max-width: 768px) {\n  .skillsGrid {\n    grid-template-columns: 1fr;\n  }\n  .skillCategory {\n    padding: 20px;\n  }\n.categoryTitle {\n    font-size: 1.5em;\n  }\n  .skillIcon {\n    font-size: 2em;\n  }\n}\n",
+          "language": "css"
+        },
+        "src/components/Projects.jsx": {
+          "content": "import React from 'react';\nimport styles from './Projects.module.css';\n\nconst projectList = [\n  {\n    id: 1,\n    title: 'Project Alpha',\n    image: 'https://via.placeholder.com/400x250/007bff/fff?text=Project+Alpha',\n    description: 'A responsive web application built with React and Node.js for managing tasks and deadlines.',\n    technologies: ['React', 'Node.js', 'Express', 'MongoDB'],\n    demoLink: '#',\n    repoLink: '#'\n  },\n  {\n    id: 2,\n    title: 'Project Beta',\n    image: 'https://via.placeholder.com/400x250/ffc107/333?text=Project+Beta',\n    description: 'An e-commerce platform featuring secure payment integration and user authentication.',\n    technologies:['Vue.js', 'Firebase', 'Stripe API', 'CSS Modules'],\n    demoLink: '#',\n    repoLink: '#'\n  },\n  {\n    id: 3,\n    title: 'Project Gamma',\n    image: 'https://via.placeholder.com/400x250/28a745/fff?text=Project+Gamma',\n    description: 'A data visualizationtool for analyzing public health metrics.',\n    technologies: ['D3.js', 'Python', 'Flask', 'PostgreSQL'],\n    demoLink: '#',\n    repoLink: '#'\n  }\n];\n\nconst Projects = () => {\n  return (\n    <section id=\"projects\" className={styles.projects}>\n      <div className={`${styles.projectsContent} container`}>\n        <h2 className={styles.sectionTitle}>My Projects</h2>\n        <div className={styles.projectsGrid}>\n          {projectList.map(project => (\n            <div key={project.id} className={styles.projectCard}>\n              <img src={project.image} alt={project.title} className={styles.projectImage} />\n              <div className={styles.projectInfo}>\n                <h3 className={styles.projectTitle}>{project.title}</h3>\n                <p className={styles.projectDescription}>{project.description}</p>\n                <div className={styles.projectTech}>\n                  {project.technologies.map(tech => (\n                    <span key={tech} className={styles.techTag}>{tech}</span>\n                  ))}\n                </div>\n                <div className={styles.projectLinks}>\n                  <a href={project.demoLink} target=\"_blank\" rel=\"noopener noreferrer\" className={styles.linkButton}>Live Demo</a>\n                  <a href={project.repoLink} target=\"_blank\" rel=\"noopener noreferrer\" className={`${styles.linkButton} ${styles.repoButton}`}>GitHub Repo</a>\n                </div>\n              </div>\n            </div>\n          ))}\n        </div>\n      </div>\n    </section>\n  );\n};\n\nexport default Projects;\n",
+          "language": "typescript"
+        },
+        "src/components/Projects.module.css": {
+          "content": "/* src/components/Projects.module.css */\n.projects {\n  background-color: var(--background-light);\n  color: var(--text-dark);\n  text-align: center;\n}\n\n.sectionTitle {\n  font-size: clamp(2em, 4vw, 3.5em);\n  margin-bottom: 40px;\n  color: var(--primary-color);\n  position: relative;\n}\n\n.sectionTitle::after {\ncontent: '';\n  position: absolute;\n  bottom: -10px;\n  left: 50%;\n  transform: translateX(-50%);\n  width: 80px;\nheight: 4px;\n  background-color: var(--accent-color);\n  border-radius: 2px;\n}\n\n.projectsGrid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));\n  gap: 40px;\n  margin-top: 50px;\n}\n\n.projectCard {\n  background-color: #fff;\n  border-radius: 10px;\n  box-shadow: 0 8px 20px rgba(0, 0, 0,0.1);\n  overflow: hidden;\n  display: flex;\n  flex-direction: column;\n  transition: transform 0.3s ease, box-shadow 0.3s ease;\n}\n\n.projectCard:hover {\n  transform: translateY(-10px);\n  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);\n}\n\n.projectImage {\n  width: 100%;\n  height: 200px; /* Fixed height for consistent cards */\n  object-fit: cover;\n}\n\n.projectInfo {\n  padding: 25px;\n  text-align: left;\n  flex-grow: 1;\n  display: flex;\n  flex-direction: column;\n}\n\n.projectTitle{\n  font-size: 1.8em;\n  color: var(--primary-color);\n  margin-bottom: 10px;\n}\n\n.projectDescription {\n  font-size: 1em;\n  color: var(--text-dark);\n  line-height: 1.6;\n  margin-bottom: 15px;\n  flex-grow: 1;\n}\n\n.projectTech {\n  margin-top: 15px;\n  margin-bottom: 20px;\n  display: flex;\n  flex-wrap: wrap;\n  gap: 8px;\n}\n\n.techTag {\n  background-color: var(--secondary-color);\n  color: var(--text-light);\n  padding: 6px 12px;\n  border-radius:5px;\n  font-size: 0.85em;\n  font-weight: 500;\n}\n\n.projectLinks {\n  display: flex;\n  gap: 15px;\n  margin-top: auto; /* Push links to the bottom */\n}\n\n.linkButton {\n  display: inline-block;\n  padding: 12px 20px;\nbackground-color: var(--primary-color);\n  color: var(--text-light);\n  border-radius: 5px;\n  font-weight: 600;\n  transition: background-color 0.3s ease;\n}\n\n.linkButton:hover {\n  background-color: #0056b3;\n  text-decoration: none;\n}\n\n.repoButton {\nbackground-color: var(--secondary-color);\n}\n\n.repoButton:hover {\n  background-color: #5a6268;\n}\n\n/* Media Queries */\n@media (max-width: 768px) {\n  .projectsGrid {\n    grid-template-columns: 1fr;\n  }\n}\n",
+          "language": "css"
+        },
+        "src/components/Contact.jsx": {
+          "content": "import React from 'react';\nimport styles from './Contact.module.css';\n\nconst Contact = () => {\n  return (\n<section id=\"contact\" className={styles.contact}>\n      <div className={`${styles.contactContent} container`}>\n        <h2 className={styles.sectionTitle}>Get In Touch</h2>\n        <p className={styles.contactDescription}>\n          I'm always open to new opportunities, collaborations, or just a friendly chat. Feel free to reach out!\n        </p>\n        <div className={styles.contactDetails}>\n          <divclassName={styles.contactItem}>\n            <i className={`fas fa-envelope ${styles.contactIcon}`}></i>\n            <p><a href=\"mailto:your.email@example.com\">your.email@example.com</a></p>\n          </div>\n          <div className={styles.contactItem}>\n            <i className={`fas fa-phone ${styles.contactIcon}`}></i>\n            <p><a href=\"tel:+1234567890\">+1 (234) 567-890</a></p>\n          </div>\n          <div className={styles.contactItem}>\n            <i className={`fabfa-linkedin ${styles.contactIcon}`}></i>\n            <p><a href=\"https://linkedin.com/in/yourprofile\" target=\"_blank\" rel=\"noopener noreferrer\">LinkedIn/yourprofile</a></p>\n</div>\n          <div className={styles.contactItem}>\n            <i className={`fab fa-github ${styles.contactIcon}`}></i>\n            <p><a href=\"https://github.com/yourusername\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub/yourusername</a></p>\n          </div>\n        </div>\n        <p className={styles.copyright}>&copy; {new Date().getFullYear()} [Your Name]. All rights reserved.</p>\n      </div>\n    </section>\n  );\n};\n\nexport default Contact;\n",
+          "language": "typescript"
+        },
+        "src/components/Contact.module.css": {
+          "content": "/* src/components/Contact.module.css */\n.contact {\n  background-color: var(--background-dark);\n  color: var(--text-light);\n  text-align:center;\n}\n\n.sectionTitle {\n  font-size: clamp(2em, 4vw, 3.5em);\n  margin-bottom: 40px;\n  color: var(--accent-color);\n  position: relative;\n}\n\n.sectionTitle::after {\n  content: '';\n  position: absolute;\n  bottom: -10px;\n  left:50%;\n  transform: translateX(-50%);\n  width: 80px;\n  height: 4px;\n  background-color: var(--primary-color);\n  border-radius:2px;\n}\n\n.contactDescription {\n  max-width: 700px;\n  margin: 0 auto 50px auto;\n  font-size: 1.15em;\n  line-height: 1.7;\n  opacity: 0.9;\n}\n\n.contactDetails {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content:center;\n  gap: 30px;\n  margin-bottom: 60px;\n}\n\n.contactItem {\n  display: flex;\n  flex-direction: column;\n  align-items:center;\n  background-color: #333;\n  padding: 25px 35px;\n  border-radius: 10px;\n  box-shadow: 0 5px15px rgba(0, 0, 0, 0.3);\n  width: 280px;\n  transition: transform 0.3s ease, background-color 0.3s ease;\n}\n\n.contactItem:hover {\n  transform: translateY(-5px);\n  background-color: #444;\n}\n\n.contactIcon {\n  font-size:3em;\n  color: var(--primary-color);\n  margin-bottom: 20px;\n}\n\n.contactItem p {\n  font-size: 1.1em;\n  margin:0;\n}\n\n.contactItem a {\n  color: var(--text-light);\n  text-decoration: none;\n  transition: color 0.3s ease;\n}\n\n.contactItem a:hover {\n  color: var(--accent-color);\n  text-decoration: underline;\n}\n\n.copyright {\n  font-size: 0.9em;\n  opacity: 0.7;\n  margin-top: 40px;\n}\n\n/* Media Queries */\n@media (max-width: 768px) {\n  .contactDetails {\n    flex-direction: column;\n    gap: 20px;\n  }\n  .contactItem {\n    width: 90%;\n    max-width: 350px;\n  }\n}\n",
+          "language": "css"
+        }
+      },
+      "createdAt": "2026-03-26T19:59:16.637Z",
+      "updatedAt": "2026-03-26T20:26:34.782Z"
     }
-  ]
+  ],
+  "projectInsights": [
+    {
+      "userId": "e24653c1-6bd7-406e-91af-57bd44279b39",
+      "projectId": "757028a0-17d1-4f54-bcd6-7e838bd25f3b",
+      "insights": [
+        "stack: React, TypeScript, Vite, Tailwind CSS. Leverages React Router for navigation, Framer Motion for animations, and Lucide React for icons.",
+        "conventions: PascalCase for component files/names and folders (e.g., `Hero.tsx`, `Home`), camelCase for variables/functions (e.g., `isOpen`). Kebab-case for CSS variables.",
+        "structure: Standard `src/` root. `components/` for reusable UI, `pages/` for route-specific components. Main app entry `App.tsx` and `main.tsx`. Global styles in `index.css`.",
+        "utilities: No explicit custom JavaScript utility files. Custom CSS variables (e.g., `--primary`) are defined in `index.css` for consistent theming."
+      ],
+      "createdAt": "2026-03-26T19:59:24.140Z"
+    }
+  ],
+  "projectIntegrations": []
 }

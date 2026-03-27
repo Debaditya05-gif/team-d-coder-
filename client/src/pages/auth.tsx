@@ -584,6 +584,16 @@ export default function Auth() {
                     <div className="mt-8 text-center text-[11px] text-muted-foreground/40">
                         Protected by enterprise-grade encryption
                     </div>
+                    <div className="mt-3 text-center text-[12px] text-muted-foreground">
+                        Admin account?{" "}
+                        <button
+                            type="button"
+                            onClick={() => navigate("/admin")}
+                            className="text-primary hover:text-primary/80 font-medium transition-colors"
+                        >
+                            Open admin login
+                        </button>
+                    </div>
                 </motion.div>
             </div>
         </div>
