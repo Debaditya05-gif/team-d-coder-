@@ -4,7 +4,8 @@ import { useLocation } from "wouter";
 import { ArrowLeft, Clock, Code2, Cpu, Settings, Zap, ArrowRight, CheckCircle2, PackageOpen, Plus, Loader2, PenTool, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { apiRequest, clearAuthToken } from "@/lib/queryClient";
+import { apiRequest, clearAuthToken, isGuestMode } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 import {
   Dialog,
   DialogContent,
@@ -42,10 +43,30 @@ export default function Dashboard() {
   const [activeDialog, setActiveDialog] = useState<"settings" | "billing" | null>(null);
   const [isSigningOut, setIsSigningOut] = useState(false);
 
+  const { toast } = useToast();
+
   useEffect(() => {
     let mounted = true;
 
     async function loadDashboard() {
+      if (isGuestMode()) {
+        if (mounted) {
+          setData({
+            profile: {
+              name: "Guest",
+              email: "guest@synapse.local",
+            },
+            stats: {
+              totalProjects: 0,
+              aiGenerations: 0,
+            },
+            history: [],
+          });
+          setIsLoading(false);
+        }
+        return;
+      }
+
       try {
         const response = await apiRequest("GET", "/api/dashboard");
         const payload = (await response.json()) as DashboardData;
@@ -74,6 +95,19 @@ export default function Dashboard() {
   }, [navigate]);
 
   const handleNewProject = async (template: "react" | "blank" = "react") => {
+    if (isGuestMode()) {
+      if (template === "blank") {
+        navigate("/workspace");
+        return;
+      }
+      toast({
+        title: "Guest Mode",
+        description: "Please sign in to create a new project.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     if (isCreating) return;
     setIsCreating(true);
     try {
@@ -108,7 +142,7 @@ export default function Dashboard() {
     }
   };
 
-  const profileName = data?.profile.name ?? "User";
+  const profileName = isGuestMode() ? "Guest" : (data?.profile.name ?? "User");
   const profileEmail = data?.profile.email ?? "";
   const totalProjects = data?.stats.totalProjects ?? 0;
   const aiGenerations = data?.stats.aiGenerations ?? 0;
@@ -232,10 +266,32 @@ export default function Dashboard() {
             <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-4">
               {[
                 { title: "New Project", icon: PackageOpen, color: "text-blue-400", action: () => handleNewProject("react") },
-                { title: "Voice Build", icon: Cpu, color: "text-amber-400", action: () => navigate("/workspace?voice=1") },
+                { title: "Voice Build", icon: Cpu, color: "text-amber-400", action: () => {
+                  if (isGuestMode()) {
+                    toast({
+                      title: "Guest Mode",
+                      description: "Please sign in to use voice build.",
+                      variant: "destructive",
+                    });
+                    return;
+                  }
+                  navigate("/workspace?voice=1");
+                } },
                 { title: "Import Code", icon: Code2, color: "text-emerald-400", action: () => handleNewProject("blank") },
-                { title: "Design Studio", icon: PenTool, color: "text-cyan-400", action: () => navigate("/design") },
-                { title: "Templates", icon: Zap, color: "text-purple-400", action: () => navigate("/design?mode=templates") },
+                { title: "Design Studio", icon: PenTool, color: "text-cyan-400", action: () => {
+                  navigate("/design");
+                } },
+                { title: "Templates", icon: Zap, color: "text-purple-400", action: () => {
+                  if (isGuestMode()) {
+                    toast({
+                      title: "Guest Mode",
+                      description: "Please sign in to view templates.",
+                      variant: "destructive",
+                    });
+                    return;
+                  }
+                  navigate("/design?mode=templates");
+                } },
               ].map((actionItem, i) => (
                 <button
                   key={i}

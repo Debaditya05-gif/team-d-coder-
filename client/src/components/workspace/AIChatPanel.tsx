@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequest, isGuestMode } from "@/lib/queryClient";
 import { getAuthToken } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 import localforage from "localforage";
 import {
   Send,
@@ -561,6 +562,8 @@ export default function AIChatPanel({
   const chipSubmitTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastSuggestedAssistantIdRef = useRef<string | null>(null);
 
+  const { toast } = useToast();
+
   const speakAssistantReply = (text: string) => {
     if (typeof window === "undefined" || !voiceOutputEnabled || !("speechSynthesis" in window)) {
       return;
@@ -820,6 +823,15 @@ export default function AIChatPanel({
   }, []);
 
   const sendMessage = useCallback(async (forcedContent?: string) => {
+    if (isGuestMode()) {
+      toast({
+        title: "Guest Mode",
+        description: "Please sign in to send messages and generate code.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     const content = (forcedContent ?? inputValue).trim();
     if (!content || isSending || isStreaming) {
       return;

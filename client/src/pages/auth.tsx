@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequest, setGuestMode, isGuestMode } from "@/lib/queryClient";
 import { setAuthToken, clearAuthToken, getAuthToken } from "@/lib/queryClient";
 import {
 
@@ -35,6 +35,14 @@ export default function Auth() {
         let mounted = true;
 
         async function checkSession() {
+            const params = new URLSearchParams(window.location.search);
+            const noRedirect = params.get("no_redirect") === "1";
+
+            if (isGuestMode() && !noRedirect) {
+                navigate("/dashboard");
+                return;
+            }
+
             const token = getAuthToken();
             if (!token) {
                 return;
@@ -42,7 +50,7 @@ export default function Auth() {
 
             try {
                 const response = await apiRequest("GET", "/api/auth/session");
-                if (response.ok && mounted) {
+                if (response.ok && mounted && !noRedirect) {
                     navigate("/dashboard");
                 }
             } catch {
@@ -335,6 +343,17 @@ export default function Auth() {
                             >
                                 <Github className="w-4 h-4" />
                                 Continue with GitHub
+                            </button>
+                            <button
+                                onClick={() => {
+                                    setGuestMode(true);
+                                    navigate("/dashboard");
+                                }}
+                                disabled={isLoading}
+                                className="w-full flex items-center justify-center gap-3 h-11 rounded-xl border border-white/10 bg-white/3 hover:bg-white/6 text-foreground text-sm font-medium transition-all hover:border-white/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                                <User className="w-4 h-4" />
+                                Continue as Guest
                             </button>
                         </div>
                     )}

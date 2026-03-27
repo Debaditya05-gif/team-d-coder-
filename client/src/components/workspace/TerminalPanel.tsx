@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, forwardRef, useImperativeHandle } from "re
 import { Terminal as TerminalIcon, Plus, X, RotateCcw } from "lucide-react";
 import { Terminal } from "@xterm/xterm";
 import { FitAddon } from "@xterm/addon-fit";
-import { getAuthToken } from "@/lib/queryClient";
+import { getAuthToken, isGuestMode } from "@/lib/queryClient";
 import "@xterm/xterm/css/xterm.css";
 
 interface TerminalTab {
@@ -95,6 +95,13 @@ const TerminalPanel = forwardRef<TerminalPanelHandle>(function TerminalPanel(_pr
 
         terminalInstance.current = term;
         fitAddon.current = fit;
+
+        if (isGuestMode()) {
+            term.writeln("");
+            term.writeln("\x1b[1;33m⚠ Guest Mode: Terminal access is restricted.\x1b[0m");
+            term.writeln("\x1b[1;36mPlease sign in to execute commands.\x1b[0m");
+            return;
+        }
 
         // Connect to WebSocket
         let ws: WebSocket | null = null;

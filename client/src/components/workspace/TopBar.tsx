@@ -6,7 +6,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
-import { apiRequest, clearAuthToken } from "@/lib/queryClient";
+import { apiRequest, clearAuthToken, isGuestMode } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -89,6 +90,8 @@ export default function TopBar({
     const [shareToast, setShareToast] = useState(false);
     const [downloadingFiles, setDownloadingFiles] = useState(false);
 
+    const { toast } = useToast();
+
     const userInitial = username.charAt(0).toUpperCase();
 
     const handleLogout = async () => {
@@ -103,6 +106,14 @@ export default function TopBar({
     };
 
     const startEditing = () => {
+        if (isGuestMode()) {
+            toast({
+                title: "Guest Mode",
+                description: "Please sign in to rename the project.",
+                variant: "destructive",
+            });
+            return;
+        }
         setEditValue(projectName);
         setIsEditing(true);
     };
@@ -133,6 +144,14 @@ export default function TopBar({
     };
 
     const handleDownloadProject = async () => {
+        if (isGuestMode()) {
+            toast({
+                title: "Guest Mode",
+                description: "Please sign in to download project files.",
+                variant: "destructive",
+            });
+            return;
+        }
         setDownloadingFiles(true);
         try {
             const projectId = new URLSearchParams(window.location.search).get("project");

@@ -7,6 +7,7 @@ import {
     AlignLeft, AlignCenter, AlignRight, AlignStartVertical,
     AlignCenterVertical, AlignEndVertical, Grid3X3, Download, Share2,
     Play, Plus, Search, MoreHorizontal, Bold, Italic, Underline, Move, Code2,
+    ChevronLeft
 } from "lucide-react";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
@@ -957,7 +958,14 @@ ${elHtmlParts.join("\n")}
             {/* Top Bar */}
             <div className="h-12 bg-[hsl(240,10%,5%)] border-b border-[hsl(240,5%,12%)] flex items-center justify-between px-3 select-none shrink-0">
                 <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity" onClick={() => navigate("/")}>
+                    <button
+                        onClick={() => navigate("/auth?no_redirect=1")}
+                        className="p-1.5 rounded-md hover:bg-[hsl(240,5%,12%)] text-muted-foreground hover:text-foreground transition-colors"
+                        title="Back to Sign In"
+                    >
+                        <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <div className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity" onClick={() => navigate("/auth?no_redirect=1")}>
                         <img src="/logo.png" alt="Synapse" className="w-6 h-6 rounded-md object-cover" />
                         <span className="font-display font-semibold text-sm">Synapse</span>
                     </div>

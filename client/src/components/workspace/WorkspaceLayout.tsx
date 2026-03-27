@@ -24,7 +24,8 @@ import {
     ChevronDown,
     ChevronRight,
 } from "lucide-react";
-import { apiRequest, getAuthToken } from "@/lib/queryClient";
+import { apiRequest, getAuthToken, isGuestMode } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 interface WorkspaceLayoutProps {
     projectId: string;
@@ -617,6 +618,13 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
         let mounted = true;
 
         async function loadProject() {
+            if (isGuestMode() && projectId === "00000000-0000-0000-0000-000000000000") {
+                setFiles(DEFAULT_FILE_CONTENTS);
+                setProjectName("Demo Project (Guest)");
+                setIsLoading(false);
+                return;
+            }
+
             try {
                 const res = await apiRequest("GET", `/api/projects/${projectId}`);
                 const project = await res.json();
@@ -673,6 +681,10 @@ export default function WorkspaceLayout({ projectId, initialVoiceMode = false }:
 
     // Fetch username from session
     useEffect(() => {
+        if (isGuestMode()) {
+            setUsername("Guest");
+            return;
+        }
         async function fetchUser() {
             try {
                 const res = await apiRequest("GET", "/api/auth/session");

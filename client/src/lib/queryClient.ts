@@ -1,6 +1,26 @@
 import { QueryClient, QueryFunction } from "@tanstack/react-query";
 
 const AUTH_TOKEN_KEY = "synapse.auth.token";
+const GUEST_MODE_KEY = "synapse.guest.mode";
+
+export function isGuestMode(): boolean {
+  if (typeof window === "undefined") {
+    return false;
+  }
+  return window.localStorage.getItem(GUEST_MODE_KEY) === "true";
+}
+
+export function setGuestMode(isGuest: boolean): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+  if (isGuest) {
+    window.localStorage.setItem(GUEST_MODE_KEY, "true");
+    window.localStorage.removeItem(AUTH_TOKEN_KEY);
+  } else {
+    window.localStorage.removeItem(GUEST_MODE_KEY);
+  }
+}
 
 export function getAuthToken(): string | null {
   if (typeof window === "undefined") {
@@ -24,6 +44,7 @@ export function clearAuthToken(): void {
   }
 
   window.localStorage.removeItem(AUTH_TOKEN_KEY);
+  window.localStorage.removeItem(GUEST_MODE_KEY);
 }
 
 function getAuthHeaders(): Record<string, string> {

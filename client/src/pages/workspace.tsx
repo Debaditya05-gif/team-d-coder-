@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useSearch } from "wouter";
 import WorkspaceLayout from "@/components/workspace/WorkspaceLayout";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequest, isGuestMode } from "@/lib/queryClient";
 
 export default function Workspace() {
     const [, navigate] = useLocation();
@@ -21,19 +21,35 @@ export default function Workspace() {
 
         async function initWorkspace() {
             // 1. Check auth
-            try {
-                await apiRequest("GET", "/api/auth/session");
-            } catch {
-                if (mounted) {
-                    navigate("/auth");
+            if (!isGuestMode()) {
+                try {
+                    await apiRequest("GET", "/api/auth/session");
+                } catch {
+                    if (mounted) {
+                        navigate("/auth");
+                    }
+                    return;
                 }
-                return;
             }
 
             // 2. Resolve project ID from query param or create a new project
             const params = new URLSearchParams(searchString);
             let pid = params.get("project");
             const shouldStartVoice = params.get("voice") === "1";
+
+            if (isGuestMode()) {
+                // If guest, use a demo ID if none provided.
+                if (!pid) {
+                    pid = "00000000-0000-0000-0000-000000000000"; // Dummy demo ID
+                    window.history.replaceState({}, "", `/workspace?project=${pid}`);
+                }
+                if (mounted) {
+                    setProjectId(pid);
+                    setVoiceMode(shouldStartVoice);
+                    setIsCheckingAuth(false);
+                }
+                return;
+            }
 
             if (pid) {
                 // Verify project exists
